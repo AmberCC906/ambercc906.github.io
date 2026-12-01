@@ -1,4 +1,5 @@
 site_title: 个人主页
+site_name: 李润驰的个人主页
 nav:
   home: 关于我
   cv: 个人简历
@@ -22,8 +23,8 @@ person:
 pages:
   home:
     title: 关于我
-    description: 李润驰（AmberCC），山东科技大学安全工程专业本科生，方向为矿业安全，关注编程、机器学习与自然语言处理。
-    intro: 我是李润驰，网上常用 AmberCC 这个名字。我在山东科技大学读安全工程本科，方向是矿业安全。
+    description: 李润驰（Runchi Li，网名 AmberCC）是山东科技大学安全工程专业本科生，方向为矿业安全，关注编程、机器学习与自然语言处理。
+    intro: 我是李润驰（Runchi Li），网上常用 AmberCC 这个名字。我在山东科技大学读安全工程本科，方向是矿业安全。
     interests: 学习兴趣
     machine_learning: 机器学习
     machine_learning_text: 我关心模型从一组数据里学到了什么，换一批数据后，它的判断又能不能成立。比较两种方法时，我喜欢从它们各自出错的例子看起。
@@ -33,7 +34,7 @@ pages:
     programming_text: 我喜欢用代码回答具体的问题。平时用 C++ 练图搜索、贪心和动态规划，用 Python 整理数据、画图，再比较不同方法的结果。
   cv:
     title: 个人简历
-    description: 李润驰的教育背景、编程技能与自主学习经历。
+    description: 李润驰的个人简历，涵盖在山东科技大学学习安全工程（矿业安全方向）的教育背景、C++ 和 Python 编程技能，以及机器学习与自然语言处理的自学经历。
     education: 教育背景
     degree: 安全工程专业本科在读，矿业安全方向。
     skills: 编程技能

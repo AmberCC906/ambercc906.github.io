@@ -1,28 +1,31 @@
 {% include base_path %}
 
-{% if page.author and site.data.authors[page.author] %}
-  {% assign author = site.data.authors[page.author] %}{% else %}{% assign author = site.author %}
+{% assign profile_lang = page.lang | default: site.locale %}
+{% if page.author %}
+  {% assign author = site.data.authors[page.author] | default: page.author %}
+  {% assign person = author.translations[profile_lang] %}
+  {% assign profile_name = person.name | default: author.name | default: page.author %}
+{% else %}
+  {% assign author = site.author %}
+  {% assign person = site.data.locales[profile_lang].person %}
+  {% assign profile_name = person.name | default: author.name %}
 {% endif %}
-
-{% assign person = site.data.locales[page.lang].person %}
-{% if page.author and site.data.authors[page.author] %}
-  {% assign person = author.translations[page.lang] %}
-{% endif %}
-{% assign profile_name = person.name | default: author.name %}
 {% assign biography = person.role | default: author.bio %}
 {% assign school = person.institution | default: author.employer %}
 {% assign location = person.location | default: author.location %}
 
-<div class="author-identity" itemscope itemtype="https://schema.org/Person">
+<div class="author-identity" itemscope itemtype="https://schema.org/Person"{% unless page.author %} itemid="{{ '/#person' | absolute_url }}"{% endunless %}>
 
-  <div class="author__avatar">
-    {% assign avatar_url = author.avatar %}
-    {% unless avatar_url contains "://" %}{% assign avatar_url = avatar_url | prepend: "/images/" | relative_url %}{% endunless %}
-    <picture>
-      {% if author.avatar_webp %}<source type="image/webp" srcset="{{ author.avatar_webp | prepend: '/images/' | relative_url }}">{% endif %}
-      <img src="{{ avatar_url | escape }}" alt="{{ profile_name | escape }}" fetchpriority="high" />
-    </picture>
-  </div>
+  {% if author.avatar %}
+    <div class="author__avatar">
+      {% assign avatar_url = author.avatar %}
+      {% unless avatar_url contains "://" %}{% assign avatar_url = avatar_url | prepend: "/images/" | relative_url %}{% endunless %}
+      <picture>
+        {% if author.avatar_webp %}<source type="image/webp" srcset="{{ author.avatar_webp | prepend: '/images/' | relative_url }}">{% endif %}
+        <img src="{{ avatar_url | escape }}" alt="{{ profile_name | escape }}" fetchpriority="high" />
+      </picture>
+    </div>
+  {% endif %}
 
   <div class="author__content">
     {% if page.layout == "profile" %}

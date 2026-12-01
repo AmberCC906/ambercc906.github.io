@@ -1,14 +1,18 @@
 # 李润驰 · Runchi Li
 
-李润驰（AmberCC）的个人主页，使用 Jekyll 构建并托管在 GitHub Pages。
+我是李润驰（Runchi Li），网名 AmberCC，在山东科技大学读安全工程本科，方向是矿业安全。
 
-[中文首页](https://ambercc906.github.io/) · [English homepage](https://ambercc906.github.io/en/)
+I’m Runchi Li (李润驰, AmberCC), a safety engineering undergraduate at Shandong University of Science and Technology with a focus on mine safety.
+
+[李润驰的个人主页](https://ambercc906.github.io/) · [Runchi Li’s homepage](https://ambercc906.github.io/en/) · [GitHub · AmberCC906](https://github.com/AmberCC906)
 
 ## 维护中英文内容
 
 `_data/locales/zh-CN.yml` 和 `_data/locales/en.yml` 分别保存两版的姓名、个人资料、正文与界面文案。同名字段对应同一段内容。章节顺序和排版在 `_layouts/profile.html`、`_layouts/resume.html` 等共享布局中维护。修改一段内容时一起更新各语言的译文，运行 `ruby scripts/check_locales.rb` 可检查缺少的字段和页面。
 
 `_pages/` 里的语言页面用 `lang`、`translation_key` 和 `permalink` 声明语言、栏目和网址。导航、语言菜单、站点地图与搜索引擎的语言链接都从实际页面生成。原有网址和重定向继续可用。
+
+站点根目录的 `6177b8e748c1cca91cd92d67fc5edf36.txt` 是 IndexNow 公开验证文件，供参与协议的搜索引擎核验网址更新通知。
 
 ## 增加一种语言
 

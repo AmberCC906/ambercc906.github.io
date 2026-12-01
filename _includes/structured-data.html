@@ -1,0 +1,90 @@
+{% assign page_type = nil %}
+{% case page.translation_key %}
+  {% when 'home' %}{% assign page_type = 'ProfilePage' %}
+  {% when 'cv' %}{% assign page_type = 'AboutPage' %}
+  {% when 'blog' %}{% assign page_type = 'CollectionPage' %}
+{% endcase %}
+{% if page.collection == 'posts' %}{% assign page_type = 'BlogPosting' %}{% endif %}
+
+{% if page_type %}
+  {% capture page_schema %}
+  {
+    "@context": "https://schema.org",
+    "@type": {{ page_type | jsonify }},
+    "@id": {{ canonical_url | jsonify }},
+    "url": {{ canonical_url | jsonify }},
+    "name": {{ seo_title | jsonify }},
+    "description": {{ seo_description | jsonify }},
+    "inLanguage": {{ page_lang | jsonify }},
+    "isPartOf": {"@id": {{ website_id | jsonify }}}
+    {% case page_type %}
+      {% when 'ProfilePage' %}
+        {% assign alternate_names = '' | split: '' %}
+        {% for version in site.data.navigation.languages %}
+          {% assign localized_name = site.data.locales[version.lang].person.name %}
+          {% if localized_name and localized_name != locale.person.name %}{% assign alternate_names = alternate_names | push: localized_name %}{% endif %}
+        {% endfor %}
+        {% assign alternate_names = alternate_names | push: site.author.nickname | push: site.author.github | compact | uniq %}
+        ,"mainEntity": {
+          "@type": "Person",
+          "@id": {{ person_id | jsonify }},
+          "name": {{ locale.person.name | jsonify }},
+          "alternateName": {{ alternate_names | jsonify }},
+          "url": {{ website_url | jsonify }},
+          "description": {{ locale.pages.home.description | jsonify }},
+          "affiliation": {"@type": "CollegeOrUniversity", "name": {{ locale.person.institution | jsonify }}},
+          "knowsAbout": [
+            {{ locale.pages.home.programming | jsonify }},
+            {{ locale.pages.home.machine_learning | jsonify }},
+            {{ locale.pages.home.language_processing | jsonify }}
+          ],
+          "sameAs": {{ site.social.links | jsonify }}
+          {% if seo_image %},"image": {{ seo_image | jsonify }}{% endif %}
+        }
+      {% when 'AboutPage' %}
+        ,"about": {"@type": "Person", "@id": {{ person_id | jsonify }}, "name": {{ locale.person.name | jsonify }}}
+      {% when 'BlogPosting' %}
+        ,"headline": {{ plain_title | jsonify }},
+        "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+        "author": {
+          "@type": "Person",
+          {% if page.author %}
+            {% assign guest = site.data.authors[page.author] | default: page.author %}
+            "name": {{ guest.translations[page_lang].name | default: guest.name | default: page.author | jsonify }}
+            {% if guest.uri %},"url": {{ guest.uri | absolute_url | jsonify }}{% endif %}
+          {% else %}
+            "@id": {{ person_id | jsonify }},
+            "name": {{ locale.person.name | jsonify }},
+            "url": {{ website_url | jsonify }}
+          {% endif %}
+        }
+        {% assign modified_at = page.last_modified_at | default: page.modified %}
+        {% if modified_at %},"dateModified": {{ modified_at | date_to_xmlschema | jsonify }}{% endif %}
+        {% if seo_image %},"image": {{ seo_image | jsonify }}{% endif %}
+    {% endcase %}
+  }
+  {% endcapture %}
+  <script type="application/ld+json">{{ page_schema | replace: '</', '<\/' }}</script>
+{% endif %}
+
+{% if page.translation_key == 'home' and canonical_url == website_url %}
+  {% assign other_site_names = '' | split: '' %}
+  {% assign site_languages = site.data.navigation.languages | map: 'lang' %}
+  {% for lang in site_languages %}
+    {% assign edition = site.data.locales[lang] %}
+    {% assign edition_name = edition.site_name | default: edition.person.name %}
+    {% if edition_name and edition_name != site_name %}{% assign other_site_names = other_site_names | push: edition_name %}{% endif %}
+  {% endfor %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": {{ website_id | jsonify }},
+      "url": {{ website_url | jsonify }},
+      "name": {{ site_name | jsonify }},
+      "alternateName": {{ other_site_names | uniq | jsonify }},
+      "inLanguage": {{ site_languages | jsonify }},
+      "publisher": {"@id": {{ person_id | jsonify }}}
+    }
+  </script>
+{% endif %}

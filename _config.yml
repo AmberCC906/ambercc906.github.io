@@ -12,7 +12,7 @@ site_theme               : "default" # The available themes options are "default
 title                    : "李润驰的个人主页"
 title_separator          : "-"
 name                     : &name "李润驰"
-description              : "李润驰（AmberCC），山东科技大学安全工程专业本科生，学习方向为矿业安全。"
+description              : "李润驰（Runchi Li，网名 AmberCC），山东科技大学安全工程专业本科生，方向为矿业安全。"
 url                      : https://ambercc906.github.io # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
                                                            # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
