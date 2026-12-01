@@ -48,6 +48,27 @@ layout: default
         </header>
       {% endunless %}
 
+      {% if page.collection == 'posts' %}
+        {% include locale-context.html %}
+        {% if page.author %}
+          {% assign guest = site.data.authors[page.author] | default: page.author %}
+          {% assign guest_translation = guest.translations[page_lang] %}
+          {% assign byline_name = guest_translation.name | default: guest.name | default: page.author %}
+          {% assign byline_url = guest_translation.uri | default: guest.uri %}
+        {% else %}
+          {% assign byline_name = locale.person.name | default: site.author.name %}
+          {% assign byline_url = home_page.url | default: '/' %}
+        {% endif %}
+        <p class="page__meta" itemprop="author" itemscope itemtype="https://schema.org/Person">
+          {{ locale.ui.byline | escape }}
+          {% if byline_url %}
+            <a rel="author" itemprop="url" href="{{ byline_url | relative_url | escape }}"><span itemprop="name">{{ byline_name | escape }}</span></a>
+          {% else %}
+            <span itemprop="name">{{ byline_name | escape }}</span>
+          {% endif %}
+        </p>
+      {% endif %}
+
       <section class="page__content" itemprop="text">
         {{ content }}
 

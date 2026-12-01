@@ -25,4 +25,6 @@ I’m Runchi Li (李润驰, AmberCC), a safety engineering undergraduate at Shan
 
 模板示例保留在原路径。公开范围由 `_config.yml` 的 `exclude` 控制。可按需启用栏目，并将其加入导航。
 
+简历的科研经历、项目与作品、校园与社会服务、荣誉与竞赛在 `_data/cv_sections.yml` 中维护。按栏目和语言添加条目，每条填写 `title`，可选填 `detail`。有内容的栏目会出现在对应语言的简历正文，其余名称列在页末的预留栏目中。
+
 主题基于 [Academic Pages](https://github.com/academicpages/academicpages.github.io) 和 [Minimal Mistakes](https://github.com/mmistakes/minimal-mistakes)。授权信息见 [LICENSE](LICENSE)。

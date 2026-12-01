@@ -120,7 +120,7 @@
         <li><a href="https://dribbble.com/{{ author.dribbble }}"><i class="fab fa-fw fa-dribbble icon-pad-right" aria-hidden="true"></i>Dribbble</a></li>
       {% endif %}      
       {% if author.github %}
-        <li><a rel="me" href="https://github.com/{{ author.github }}">{% include icon.html name='github' %}GitHub</a></li>
+        <li><a rel="me" href="https://github.com/{{ author.github | escape }}">{% include icon.html name='github' %}GitHub · @{{ author.github | escape }}</a></li>
       {% endif %}
       {% if owner_home and profile_cv %}
         <li><a class="profile-cv-link" href="{{ profile_cv.url | relative_url }}">{% include icon.html name='document' %}{{ locale.pages.home.view_cv | escape }}</a></li>

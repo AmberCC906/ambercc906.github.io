@@ -226,6 +226,22 @@ html[data-theme="dark"] {
   h2 { margin-bottom: .85rem; }
   .institution-name { margin-bottom: .25rem; color: var(--ink); font-weight: 600; }
 }
+.cv-study {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem 1.25rem; margin: 0;
+  dt { margin: 0; color: var(--muted); }
+  dd { margin: 0; }
+  strong { color: var(--ink); font-weight: 600; }
+}
+.cv-records {
+  margin: 0; padding: 0; list-style: none;
+  li + li { margin-block-start: 1rem; }
+  h3 { margin: 0; color: var(--ink); font-size: 1em; font-weight: 600; }
+}
+.cv-planned {
+  margin-block-start: 2.1rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); color: var(--muted);
+  summary { cursor: pointer; font-weight: 550; }
+  ul { margin: .5rem 0 0; padding-inline-start: 1.35rem; }
+}
 .skills-table {
   width: 100%; margin: 0; border: 0; border-collapse: collapse; font: inherit;
   thead { background: transparent; }

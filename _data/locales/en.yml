@@ -12,6 +12,7 @@ ui:
   language_home: Go to this language’s homepage
   appearance: Switch color theme
   profile_links: Profile links
+  byline: By
   sitemap: Sitemap
   xml_map: XML sitemap
   back_home: Back to homepage
@@ -23,32 +24,43 @@ person:
 pages:
   home:
     title: About me
-    description: Runchi Li (李润驰, AmberCC) is a safety engineering undergraduate at Shandong University of Science and Technology with interests in mine safety, programming, machine learning and natural language processing.
-    intro: I’m a safety engineering undergraduate at Shandong University of Science and Technology, focusing on mine safety. I also write code and study machine learning and natural language processing.
+    description: Runchi Li (李润驰, AmberCC) studies safety engineering at Shandong University of Science and Technology, with interests in mine safety, machine learning and natural language processing. GitHub username – AmberCC906.
+    intro: I’m Runchi Li, a safety engineering undergraduate at Shandong University of Science and Technology, specializing in mine safety. Beyond my degree, my interests include model evaluation in machine learning and reasoning about meaning in natural language.
     view_cv: View CV
-    interests: Interests
+    interests: Areas of interest
     machine_learning: Machine learning
-    machine_learning_text: I’m interested in what a model learns from one dataset and whether its judgments hold up on another. When comparing two methods, I like to start with the examples each one gets wrong.
+    machine_learning_text: Two models with similar overall error rates can fail on different examples. I’m interested in those differences and whether they persist on a new dataset.
     language_processing: Natural language processing
-    language_processing_text: I’m curious about the logic that connects sentences. Does a change in wording preserve the meaning? If one sentence implies another, does the reverse also hold?
+    language_processing_text: I’m interested in how a change in wording can preserve the meaning of a sentence, weaken a claim or reverse what one statement implies about another.
     programming: Programming
-    programming_text: I like using code to answer concrete questions. I use C++ to practice graph search, greedy algorithms and dynamic programming. In Python, I organize data, plot it and compare results across methods.
+    programming_text: I use C++ for graph search and dynamic programming, and Python to prepare data, visualize results and compare models.
   cv:
     title: CV
-    description: Runchi Li’s CV covers safety engineering at Shandong University of Science and Technology, C++ and Python skills, and independent study in machine learning and natural language processing.
+    description: Runchi Li’s education at Shandong University of Science and Technology, programming and data analysis skills, and selected coursework and reading in machine learning.
     education: Education
-    degree: Undergraduate in safety engineering, with a focus on mine safety.
-    skills: Programming skills
+    degree: Safety Engineering · Undergraduate, specializing in mine safety
+    skills: Technical skills
     skill_language: Language
-    skill_use: What I use it for
-    cpp: Using the Standard Template Library (STL) and practicing graph search, dynamic programming and greedy algorithms.
-    python: Preparing data, making plots and comparing machine learning models.
-    study: Independent study
-    study_text: Outside my degree, I study machine learning through Andrew Ng’s course and Zhi-Hua Zhou’s book Machine Learning. In natural language processing, I’m especially interested in semantics and natural language inference.
+    skill_use: Applications
+    cpp: Standard library containers and algorithms for graph search, greedy algorithms and dynamic programming.
+    python: Data preparation, visualization and model error analysis.
+    study: Coursework and reading
+    course_label: Course
+    course_title: "Supervised Machine Learning: Regression and Classification"
+    course_detail: The first course in Andrew Ng’s Machine Learning Specialization.
+    reading_label: Book
+    reading_title: 机器学习 (Machine Learning)
+    reading_detail: Zhi-Hua Zhou · Chinese edition
+    planned_sections: Planned sections
+    sections:
+      research: Research experience
+      projects: Selected projects
+      service: Campus and community service
+      honors: Honors and competitions
   blog:
     title: Blog
     description: Runchi Li’s personal blog.
-    empty: I haven’t published a post here yet.
+    empty: No published posts yet.
   sitemap:
     title: Sitemap
     description: Browse the sections and language editions of Runchi Li’s personal website.

@@ -12,6 +12,7 @@ ui:
   language_home: 前往该语言首页
   appearance: 切换明暗模式
   profile_links: 个人链接
+  byline: 作者
   sitemap: 站点地图
   xml_map: XML 站点地图
   back_home: 返回首页
@@ -23,34 +24,43 @@ person:
 pages:
   home:
     title: 关于我
-    description: 李润驰（Runchi Li，网名 AmberCC）是山东科技大学安全工程专业本科生，方向为矿业安全，关注编程、机器学习与自然语言处理。
-    intro: |-
-      我在山东科技大学读安全工程本科，关注矿业安全。
-      课余喜欢写代码，也在自学机器学习和自然语言处理。
+    description: 李润驰（Runchi Li，AmberCC）的个人主页。山东科技大学安全工程专业本科在读，关注矿业安全、机器学习与自然语言处理。GitHub 账号为 AmberCC906。
+    intro: 我是李润驰，就读于山东科技大学安全工程专业，方向为矿业安全。在专业学习之外，我也关注机器学习中的模型评估，以及自然语言处理中的语义推理。
     view_cv: 查看简历
-    interests: 学习兴趣
+    interests: 关注方向
     machine_learning: 机器学习
-    machine_learning_text: 我关心模型从一组数据里学到了什么，换一批数据后，它的判断又能不能成立。比较两种方法时，我喜欢从它们各自出错的例子看起。
+    machine_learning_text: 总体误差接近的模型，可能在不同样本上出错。我关注这些差异，以及换用一组数据后，原有的判断能否成立。
     language_processing: 自然语言处理
-    language_processing_text: 我对句子之间的逻辑关系很感兴趣。换一种说法，意思还一样吗？如果一句话能推出另一句，反过来也成立吗？
+    language_processing_text: 我关注句子之间的蕴含关系，尤其是措辞变化如何保留原意、弱化一个判断，或改变推理的方向。
     programming: 编程
-    programming_text: 我喜欢用代码回答具体的问题。平时用 C++ 练图搜索、贪心和动态规划，用 Python 整理数据、画图，再比较不同方法的结果。
+    programming_text: 我用 C++ 实现图搜索和动态规划算法，用 Python 整理数据、绘图和比较模型结果。
   cv:
     title: 个人简历
-    description: 李润驰的个人简历，涵盖在山东科技大学学习安全工程（矿业安全方向）的教育背景、C++ 和 Python 编程技能，以及机器学习与自然语言处理的自学经历。
+    description: 李润驰的个人简历，包括山东科技大学安全工程专业的教育背景、编程与数据分析技能，以及机器学习课程与阅读记录。
     education: 教育背景
-    degree: 安全工程专业本科在读，矿业安全方向。
-    skills: 编程技能
+    degree: 安全工程 · 本科在读（矿业安全方向）
+    skills: 技术技能
     skill_language: 语言
-    skill_use: 平时的用途
-    cpp: 使用标准模板库（STL），练习图搜索、动态规划和贪心算法。
-    python: 整理数据、绘图、比较机器学习模型。
-    study: 自主学习
-    study_text: 在专业课之外，我通过吴恩达的机器学习课程和周志华的《机器学习》自学机器学习。自然语言处理方面，我尤其关注语义和自然语言推理。
+    skill_use: 应用
+    cpp: 使用标准库容器与算法，实现图搜索、贪心算法和动态规划。
+    python: 数据整理与可视化、模型误差分析。
+    study: 课程与阅读
+    course_label: 课程
+    course_title: 监督机器学习：回归与分类
+    course_detail: 吴恩达主讲，机器学习专项课程第一门。
+    reading_label: 书籍
+    reading_title: 《机器学习》
+    reading_detail: 周志华 著
+    planned_sections: 预留栏目
+    sections:
+      research: 科研经历
+      projects: 项目与作品
+      service: 校园与社会服务
+      honors: 荣誉与竞赛
   blog:
     title: 博客
     description: 李润驰的个人博客。
-    empty: 目前还没有公开的博文。
+    empty: 暂无公开文章。
   sitemap:
     title: 站点地图
     description: 浏览李润驰个人主页的各个栏目与语言版本。
