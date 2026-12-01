@@ -86,11 +86,17 @@
   <link rel="next" href="{{ paginator.next_page_path | prepend: seo_url }}">
 {% endif %}
 
-{% if page.layout == "profile" %}
-  {% for version in site.data.navigation.languages %}
-    <link rel="alternate" hreflang="{{ version.lang }}" href="{{ version.url | absolute_url }}">
+{% if translations %}
+  {% for translated in translations %}
+    <link rel="alternate" hreflang="{{ translated.lang }}" href="{{ translated.url | absolute_url }}">
   {% endfor %}
-  <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
+  {% assign default_translation = translations | where: "lang", site.locale | first %}
+  {% if default_translation %}
+    <link rel="alternate" hreflang="x-default" href="{{ default_translation.url | absolute_url }}">
+  {% endif %}
+{% endif %}
+
+{% if page.layout == "profile" %}
   {% if page_lang == "en" %}
     {% assign other_name = site.name %}
   {% else %}

@@ -29,8 +29,11 @@ author:
   nickname         : "AmberCC"
   pronouns         : # example: "she/her"  
   bio              : "安全工程专业本科生"
-  location         : "China"
+  bio_en           : "Safety engineering undergraduate"
+  location         : "中国"
+  location_en      : "China"
   employer         : "山东科技大学"
+  employer_en      : "Shandong University of Science and Technology"
   uri              : # URL
   email            : 
 
@@ -127,7 +130,7 @@ staticman:
       options:
         format           : "iso8601" # "iso8601" (default), "timestamp-seconds", "timestamp-milliseconds"
 atom_feed:
-  hide                   : true
+  hide                   : false
   path                   : # blank (default) uses feed.xml
 
 
@@ -169,6 +172,44 @@ include:
   - _pages
   - files
 exclude:
+  # Keep the upstream examples in Git, outside the published site.
+  - "_publications/*-paper-title-number-*.md"
+  - "_talks/2012-03-01-talk-1.md"
+  - "_talks/2013-03-01-tutorial-1.md"
+  - "_talks/2014-02-01-talk-2.md"
+  - "_talks/2014-03-01-talk-3.md"
+  - "_teaching/2014-spring-teaching-1.md"
+  - "_teaching/2015-spring-teaching-2.md"
+  - _portfolio/portfolio-1.md
+  - _portfolio/portfolio-2.html
+  - _posts/2199-01-01-future-post.md
+  - _drafts/post-draft.md
+  - "files/paper[123].pdf"
+  - "files/slides[123].pdf"
+  - files/bibtex1.bib
+  - images/500x300.png
+  - images/bio-photo.jpg
+  - images/bio-photo-2.jpg
+  - images/profile.png
+  - images/editing-talk.png
+  - images/themes
+  - images/wiki
+  # Stock page sources. Public profiles, CVs and blog archives live alongside them.
+  - _pages/archive-layout-with-content.md
+  - _pages/category-archive.html
+  - _pages/collection-archive.html
+  - _pages/cv-json.md
+  - _pages/cv.md
+  - _pages/markdown.md
+  - _pages/non-menu-page.md
+  - _pages/page-archive.html
+  - _pages/portfolio.html
+  - _pages/publications.html
+  - _pages/tag-archive.html
+  - _pages/talks.html
+  - _pages/teaching.html
+  - _pages/terms.md
+  - _pages/year-archive.html
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache

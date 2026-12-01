@@ -1,19 +1,33 @@
 <header class="masthead">
   <div class="masthead__inner-wrap">
-    <nav class="profile-nav" aria-label="{{ language.menu_label }}">
-      <a class="profile-nav__home" href="{{ language.url | relative_url }}"{% if page.url == language.url %} aria-current="page"{% endif %}>{{ language.title }}</a>
-      {% for link in site.data.navigation.main %}
-        {% if link.lang and link.lang != page_lang %}{% continue %}{% endif %}
-        <a href="{{ link.url | relative_url }}">{{ link.title | escape }}</a>
-      {% endfor %}
-      {% for version in site.data.navigation.languages %}
-        {% unless version.lang == page_lang %}
-          <a lang="{{ version.lang }}" hreflang="{{ version.lang }}" href="{{ version.url | relative_url }}">{{ version.label }}</a>
-        {% endunless %}
-      {% endfor %}
-      <button type="button" id="theme-toggle" aria-label="{{ language.theme_label }}" title="{{ language.theme_label }}">
-        <i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true"></i>
-      </button>
-    </nav>
+    <div class="masthead__menu">
+      <nav class="greedy-nav" aria-label="{{ language.menu_label }}">
+        <ul class="visible-links">
+          <li class="masthead__menu-item masthead__menu-item--lg{% if page.url == language.url %} selected{% endif %}">
+            <a href="{{ language.url | relative_url }}"{% if page.url == language.url %} aria-current="page"{% endif %}>{{ language.title }}</a>
+          </li>
+          {% for link in site.data.navigation.main %}
+            {% assign href = link.url %}
+            {% assign label = link.title %}
+            {% if page_lang == "en" %}
+              {% assign href = link.url_en | default: href %}
+              {% assign label = link.title_en | default: label %}
+            {% endif %}
+            <li class="masthead__menu-item{% if page.url == href %} selected{% endif %}">
+              <a href="{{ href | relative_url }}"{% if page.url == href %} aria-current="page"{% endif %}>{{ label | escape }}</a>
+            </li>
+          {% endfor %}
+          {% for version in site.data.navigation.languages %}
+            {% unless version.lang == page_lang %}
+              {% assign translated = translations | where: "lang", version.lang | first %}
+              <li class="masthead__menu-item">
+                <a lang="{{ version.lang }}" hreflang="{{ version.lang }}" href="{{ translated.url | default: version.url | relative_url }}">{{ version.label }}</a>
+              </li>
+            {% endunless %}
+          {% endfor %}
+        </ul>
+      </nav>
+      <button type="button" id="theme-toggle" aria-label="{{ language.theme_label }}" title="{{ language.theme_label }}"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true"></i></button>
+    </div>
   </div>
 </header>

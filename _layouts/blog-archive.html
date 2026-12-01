@@ -1,0 +1,16 @@
+---
+layout: archive
+---
+
+{% assign current_year = "" %}
+{% for post in site.posts %}
+  {% assign post_lang = post.lang | default: site.locale %}
+  {% unless post_lang == page.lang %}{% continue %}{% endunless %}
+  {% assign year = post.date | date: "%Y" %}
+  {% if year != current_year %}
+    <h2 class="archive__subtitle">{{ year }}</h2>
+    {% assign current_year = year %}
+  {% endif %}
+  {% include archive-single.html %}
+{% endfor %}
+{% if current_year == "" %}{{ content }}{% endif %}

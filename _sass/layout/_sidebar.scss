@@ -192,6 +192,14 @@
   font-size: $type-size-5;
 }
 
+.sidebar .author__name { font-size: 1.35rem; margin-bottom: 0; }
+.author__nickname {
+  display: block;
+  margin: 0.25rem 0 0.5rem;
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+
 .sidebar .author__desktop {
   display: none;
   @media screen and (min-width: 1024px) {
@@ -237,6 +245,7 @@
   }
 
   button {
+    --global-text-color-light: var(--global-text-color);
     margin-bottom: 0;
 
     @include breakpoint($large) {

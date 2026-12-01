@@ -5,6 +5,9 @@ layout: compress
 {% include base_path %}
 {% assign page_lang = page.lang | default: site.locale %}
 {% assign language = site.data.navigation.languages | where: "lang", page_lang | first %}
+{% if page.translation_key %}
+  {% assign translations = site.pages | where: "translation_key", page.translation_key %}
+{% endif %}
 
 <!doctype html>
 <html lang="{{ page_lang | escape }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>

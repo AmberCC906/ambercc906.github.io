@@ -1,4 +1,12 @@
-main: []
+main:
+  - title: 个人简历
+    url: /cv/
+    title_en: CV
+    url_en: /en/cv/
+  - title: 博客
+    url: /year-archive/
+    title_en: Blog
+    url_en: /en/blog/
 
 languages:
   - lang: zh-CN
@@ -7,11 +15,13 @@ languages:
     url: /
     og_locale: zh_CN
     theme_label: 切换明暗模式
-    menu_label: 菜单
+    menu_label: 导航菜单
+    sitemap_label: 站点地图
   - lang: en
     label: English
     title: Personal homepage
     url: /en/
     og_locale: en_US
     theme_label: Switch color theme
-    menu_label: Menu
+    menu_label: Navigation menu
+    sitemap_label: Sitemap
