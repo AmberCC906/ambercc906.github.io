@@ -8,9 +8,7 @@ layout: default
     {% include author-profile.html %}
   </aside>
   <article class="site-article" data-section="{{ page.translation_key }}">
-    <header class="article-heading">
-      {% if page.translation_key == "home" %}<h2>{{ copy.title }}</h2>{% else %}<h1>{{ copy.title }}</h1>{% endif %}
-    </header>
+    <header class="article-heading"><h1>{{ copy.title }}</h1></header>
     {{ content }}
   </article>
 </main>

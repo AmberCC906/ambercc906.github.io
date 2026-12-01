@@ -11,6 +11,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <script>
+  const connection = navigator.connection;
+  if (connection && (connection.saveData || connection.effectiveType === '2g' || connection.effectiveType === 'slow-2g')) {
+    document.documentElement.dataset.saveData = 'true';
+  }
   try {
     const mode = localStorage.getItem('theme');
     if (mode === 'dark' || (mode !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) {
@@ -20,5 +24,5 @@
   document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
 </script>
 
-<!-- For all browsers -->
-<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.github.build_revision | default: site.time | url_encode }}">
+{% if copy %}{% assign stylesheet = '/assets/css/profile.css' %}{% else %}{% assign stylesheet = '/assets/css/main.css' %}{% endif %}
+<link rel="stylesheet" href="{{ stylesheet | relative_url }}">

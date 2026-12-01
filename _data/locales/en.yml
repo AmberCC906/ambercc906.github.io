@@ -24,7 +24,8 @@ pages:
   home:
     title: About me
     description: Runchi Li (李润驰, AmberCC) is a safety engineering undergraduate at Shandong University of Science and Technology with interests in mine safety, programming, machine learning and natural language processing.
-    intro: I’m Runchi Li (李润驰), and I go by AmberCC online. I study safety engineering at Shandong University of Science and Technology, where I focus on mine safety.
+    intro: I’m a safety engineering undergraduate at Shandong University of Science and Technology, focusing on mine safety. I also write code and study machine learning and natural language processing.
+    view_cv: View CV
     interests: Interests
     machine_learning: Machine learning
     machine_learning_text: I’m interested in what a model learns from one dataset and whether its judgments hold up on another. When comparing two methods, I like to start with the examples each one gets wrong.

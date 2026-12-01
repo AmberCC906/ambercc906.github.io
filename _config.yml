@@ -25,6 +25,9 @@ author:
   # Biographic information
   avatar           : "AmberCC.png"
   avatar_webp      : "AmberCC-480.webp"
+  avatar_webp_small: "AmberCC-256.webp"
+  avatar_width     : 1024
+  avatar_height    : 1024
   name             : *name
   nickname         : "AmberCC"
   pronouns         : # example: "she/her"  

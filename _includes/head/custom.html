@@ -1,17 +1,10 @@
-{% include base_path %}
-
-<!-- start custom head snippets -->
-
-{% unless copy %}
-<!-- Support for Academicons -->
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css"></noscript>
-
-{% endunless %}
-
-<!-- Support for Font Awesome -->
- <link rel="preload" href="{{ site.baseurl }}/assets/css/fontawesome.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="{{ site.baseurl }}/assets/css/fontawesome.css"></noscript>
+{% comment %}Archived theme templates and custom page markup can still use their icon sets.{% endcomment %}
+{% if content contains 'fa-fw' or content contains 'class="fa ' or content contains 'class="fas ' or content contains 'class="fab ' or content contains 'class="far ' %}
+  <link rel="stylesheet" href="{{ '/assets/css/fontawesome.css' | relative_url }}">
+{% endif %}
+{% if content contains 'class="ai ' %}
+  <link rel="stylesheet" href="{{ '/assets/css/academicons.min.css' | relative_url }}">
+{% endif %}
 
 <!-- favicon from https://commons.wikimedia.org/wiki/File:OOjs_UI_icon_academic-progressive.svg -->
 <link rel="apple-touch-icon" sizes="180x180" href="{{ site.baseurl }}/images/apple-touch-icon-180x180.png"/>
@@ -21,5 +14,3 @@
 <link rel="manifest" href="{{ site.baseurl }}/images/manifest.json"/>
 <link rel="icon" href="{{ site.baseurl }}/images/favicon.ico"/>
 <meta name="color-scheme" content="light dark"/>
-
-<!-- end custom head snippets -->

@@ -1,8 +1,7 @@
 <header class="site-header">
   <div class="site-bar site-width">
     <a class="site-brand" href="{{ home_page.url | relative_url }}">
-      <span class="monogram" aria-hidden="true">RL</span>
-      <span>{{ locale.person.name | escape }}</span>
+      {{ site.author.nickname | default: locale.person.name | escape }}
     </a>
     <nav class="primary-nav" aria-label="{{ locale.ui.navigation | escape }}">
       <ul>
