@@ -11,19 +11,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <script>
+(() => {
   const connection = navigator.connection;
   if (connection && (connection.saveData || connection.effectiveType === '2g' || connection.effectiveType === 'slow-2g')) {
     document.documentElement.dataset.saveData = 'true';
   }
-  try {
-    const mode = localStorage.getItem('theme');
-    if (mode === 'dark' || (mode !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) {
-      document.documentElement.dataset.theme = 'dark';
-    }
-  } catch (_) {}
+  let mode;
+  try { mode = localStorage.getItem('theme'); } catch (_) {}
+  if (mode === 'dark' || (mode !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.dataset.theme = 'dark';
+  }
   document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+})();
 </script>
 
-{% if copy %}{% assign stylesheet = '/assets/css/profile.css' %}{% else %}{% assign stylesheet = '/assets/css/main.css' %}{% endif %}
+{% if layout.personal_site_page %}{% assign stylesheet = '/assets/css/profile.css' %}{% else %}{% assign stylesheet = '/assets/css/main.css' %}{% endif %}
 {% assign css_revision = site.github.build_revision | default: '2' | slice: 0, 12 %}
 <link rel="stylesheet" href="{{ stylesheet | relative_url }}?v={{ css_revision | escape }}">

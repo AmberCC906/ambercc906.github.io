@@ -4,7 +4,7 @@
 {% assign website_id = website_url | append: '#website' %}
 {% assign site_name = site.title %}
 {% assign plain_title = page_title | default: locale.site_title | strip_html | strip_newlines %}
-{% if page.translation_key == "home" %}
+{% if is_home %}
   {% capture seo_title %}{{ locale.person.name }} ({{ site.author.nickname }}) – {{ locale.person.institution }}{% endcapture %}
 {% else %}
   {% capture seo_title %}{{ plain_title }} {{ site.title_separator }} {{ locale.person.name }}{% endcapture %}
@@ -14,7 +14,7 @@
 {% endif %}
 {% assign seo_description = page.description | default: copy.description | default: page.excerpt | default: locale.pages.home.description | strip_html | strip_newlines | strip %}
 {% assign seo_image = page.header.image | default: page.header.overlay_image | default: site.og_image %}
-{% if page.translation_key == 'home' %}{% assign seo_image = site.author.avatar %}{% endif %}
+{% if is_home %}{% assign seo_image = site.author.avatar %}{% endif %}
 {% if seo_image %}
   {% assign first_character = seo_image | slice: 0 %}
   {% unless seo_image contains '://' or first_character == '/' %}{% assign seo_image = seo_image | prepend: '/images/' %}{% endunless %}
@@ -50,7 +50,7 @@
 <meta property="og:title" content="{{ seo_title | escape_once }}">
 <meta property="og:description" content="{{ seo_description | escape_once }}">
 <meta property="og:url" content="{{ canonical_url | escape }}">
-{% if page.translation_key == 'home' %}
+{% if is_home %}
   <meta property="og:type" content="profile">
 {% elsif page.date %}
   <meta property="og:type" content="article">

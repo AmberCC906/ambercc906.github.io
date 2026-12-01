@@ -6,9 +6,19 @@
 {% assign map_page = local_pages | where: "translation_key", "sitemap" | first %}
 {% assign edition_feed = local_pages | where: "layout", "language-feed" | first %}
 {% assign feed_url = site.atom_feed.path | default: edition_feed.url | default: '/feed.xml' %}
-{% assign copy = locale.pages[page.translation_key] %}
+{% assign copy = nil %}
+{% assign peers = site.pages %}
+{% if page.collection %}
+  {% assign peers = site[page.collection] %}
+{% else %}
+  {% assign copy = locale.pages[page.translation_key] %}
+{% endif %}
 {% assign page_title = page.title | default: copy.title %}
-{% if page.translation_key == "home" %}{% assign page_title = locale.person.name %}{% endif %}
+{% assign is_home = false %}
+{% if page.url == home_page.url %}
+  {% assign is_home = true %}
+  {% assign page_title = locale.person.name %}
+{% endif %}
 {% if page.translation_key %}
-  {% assign translations = site.pages | concat: site.documents | where: "translation_key", page.translation_key %}
+  {% assign translations = peers | where: "translation_key", page.translation_key %}
 {% endif %}

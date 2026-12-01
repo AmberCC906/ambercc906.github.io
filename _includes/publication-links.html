@@ -1,0 +1,17 @@
+{% assign entry = include.entry %}
+{% assign labels = site.data.locales[page.lang].ui %}
+{% if entry.citation or entry.paperurl or entry.slidesurl or entry.bibtexurl %}
+  <p class="publication-links">
+    {% if entry.citation %}<strong>{{ labels.citation | escape }}</strong> {{ entry.citation }}{% endif %}
+    {% assign resources = 'paper,slides,bibtex' | split: ',' %}
+    {% assign separator = '' %}
+    {% if entry.citation %}{% assign separator = '<br>' %}{% endif %}
+    {% for resource in resources %}
+      {% assign field = resource | append: 'url' %}
+      {% if entry[field] %}
+        {{ separator }}<a href="{{ entry[field] | escape }}">{{ labels[resource] | escape }}</a>
+        {% assign separator = ' · ' %}
+      {% endif %}
+    {% endfor %}
+  </p>
+{% endif %}

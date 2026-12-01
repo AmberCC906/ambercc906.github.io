@@ -1,0 +1,172 @@
+# Display order follows this list. Without a URL pattern the author field is the full address.
+uri:
+  label: Website
+  label_key: website_label
+  icon: link
+email:
+  label: Email
+  label_key: email_label
+  url: 'mailto:{value}'
+  icon: email
+academia:
+  label: Academia
+  icon_class: ai ai-academia ai-fw
+arxiv:
+  label: arXiv
+  icon_class: ai ai-arxiv ai-fw
+googlescholar:
+  label: Google Scholar
+  icon_class: ai ai-google-scholar ai-fw
+inspire-hep:
+  label: INSPIRE-HEP
+  icon_class: ai ai-inspire ai-fw
+impactstory:
+  label: Impactstory
+  icon_class: ai ai-impactstory ai-fw
+orcid:
+  label: ORCID
+  icon_class: ai ai-orcid ai-fw
+pubmed:
+  label: PubMed
+  icon_class: ai ai-pubmed ai-fw
+researchgate:
+  label: ResearchGate
+  icon_class: fab fa-fw fa-researchgate
+scopus:
+  label: Scopus
+  icon_class: ai ai-scopus ai-fw
+semantic:
+  label: Semantic Scholar
+  icon_class: ai ai-semantic-scholar ai-fw
+ssrn:
+  label: SSRN
+  icon_class: ai ai-ssrn ai-fw
+zotero:
+  label: Zotero
+  icon_class: ai ai-zotero ai-fw
+bitbucket:
+  label: Bitbucket
+  url: 'https://bitbucket.org/{value}'
+  icon_class: fab fa-fw fa-bitbucket
+codepen:
+  label: CodePen
+  url: 'https://codepen.io/{value}'
+  icon_class: fab fa-fw fa-codepen
+dribbble:
+  label: Dribbble
+  url: 'https://dribbble.com/{value}'
+  icon_class: fab fa-fw fa-dribbble
+github:
+  label: GitHub
+  url: 'https://github.com/{value}'
+  icon: github
+  show_handle: true
+  rel: me
+# The CV points to the current language edition on the owner’s homepage.
+cv:
+  icon: document
+kaggle:
+  label: Kaggle
+  url: 'https://kaggle.com/{value}'
+  icon_class: fab fa-fw fa-kaggle
+stackoverflow:
+  label: Stackoverflow
+  url: 'https://www.stackoverflow.com/users/{value}'
+  icon_class: fab fa-fw fa-stack-overflow
+artstation:
+  label: Artstation
+  url: 'https://www.artstation.com/{value}'
+  icon_class: fab fa-fw fa-artstation
+bluesky:
+  label: Bluesky
+  url: 'https://bsky.app/profile/{value}'
+  icon_class: fab fa-fw fa-bluesky
+facebook:
+  label: Facebook
+  url: 'https://www.facebook.com/{value}'
+  icon_class: fab fa-fw fa-facebook-f
+flickr:
+  label: Flickr
+  url: 'https://www.flickr.com/{value}'
+  icon_class: fab fa-fw fa-flickr
+foursquare:
+  label: Foursquare
+  url: 'https://foursquare.com/{value}'
+  icon_class: fab fa-fw fa-foursquare
+goodreads:
+  label: Goodreads
+  url: 'https://www.goodreads.com/{value}'
+  icon_class: fab fa-fw fa-goodreads
+google_plus:
+  label: Google+
+  url: 'https://plus.google.com/+{value}'
+  icon_class: fab fa-fw fa-google-plus-g
+keybase:
+  label: Keybase
+  url: 'https://keybase.io/{value}'
+  icon_class: fas fa-fw fa-key
+instagram:
+  label: Instagram
+  url: 'https://instagram.com/{value}'
+  icon_class: fab fa-fw fa-instagram
+lastfm:
+  label: Last.fm
+  url: 'https://last.fm/user/{value}'
+  icon_class: fab fa-fw fa-lastfm
+linkedin:
+  label: LinkedIn
+  url: 'https://www.linkedin.com/in/{value}'
+  icon_class: fab fa-fw fa-linkedin
+mastodon:
+  label: Mastodon
+  icon_class: fab fa-fw fa-mastodon
+medium:
+  label: Medium
+  icon_class: fab fa-fw fa-medium
+pinterest:
+  label: Pinterest
+  url: 'https://www.pinterest.com/{value}'
+  icon_class: fab fa-fw fa-pinterest
+soundcloud:
+  label: Soundcloud
+  url: 'https://soundcloud.com/{value}'
+  icon_class: fab fa-fw fa-soundcloud
+steam:
+  label: Steam
+  url: 'https://steamcommunity.com/id/{value}'
+  icon_class: fab fa-fw fa-steam
+telegram:
+  label: Telegram
+  icon_class: fab fa-fw fa-telegram
+tumblr:
+  label: Tumblr
+  url: 'https://{value}.tumblr.com'
+  icon_class: fab fa-fw fa-tumblr
+twitter:
+  label: X (formerly Twitter)
+  url: 'https://twitter.com/{value}'
+  icon_class: fab fa-fw fa-x-twitter
+vine:
+  label: Vine
+  url: 'https://vine.co/u/{value}'
+  icon_class: fab fa-fw fa-vine
+weibo:
+  label: Weibo
+  url: 'https://www.weibo.com/{value}'
+  icon_class: fab fa-fw fa-weibo
+wikipedia:
+  label: Wikipedia
+  url: 'https://en.wikipedia.org/wiki/User:{value}'
+  icon_class: fab fa-fw fa-wikipedia-w
+xing:
+  label: XING
+  url: 'https://www.xing.com/profile/{value}'
+  icon_class: fab fa-fw fa-xing
+youtube:
+  label: YouTube
+  url: 'https://www.youtube.com/@{value}'
+  icon_class: fab fa-fw fa-youtube
+zhihu:
+  label: Zhihu
+  url: 'https://www.zhihu.com/people/{value}'
+  icon_class: fab fa-fw fa-zhihu

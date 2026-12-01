@@ -3,21 +3,29 @@ name: Check translations
 on:
   push:
     paths:
-      - '_data/locales/**'
-      - '_data/navigation.yml'
+      - '_data/**'
       - '_config.yml'
       - '_pages/**'
+      - '_posts/**'
       - '_layouts/**'
-      - 'scripts/check_locales.rb'
+      - '_includes/**'
+      - '_sass/**'
+      - 'assets/css/**'
+      - 'Gemfile'
+      - 'scripts/check_*.rb'
       - '.github/workflows/locales.yml'
   pull_request:
     paths:
-      - '_data/locales/**'
-      - '_data/navigation.yml'
+      - '_data/**'
       - '_config.yml'
       - '_pages/**'
+      - '_posts/**'
       - '_layouts/**'
-      - 'scripts/check_locales.rb'
+      - '_includes/**'
+      - '_sass/**'
+      - 'assets/css/**'
+      - 'Gemfile'
+      - 'scripts/check_*.rb'
       - '.github/workflows/locales.yml'
 
 permissions:
@@ -28,4 +36,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: ruby scripts/check_locales.rb
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - run: bundle exec ruby scripts/check_locales.rb
+      - run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+          PAGES_REPO_NWO: ${{ github.repository }}
+      - run: bundle exec ruby scripts/check_rendered_site.rb _site

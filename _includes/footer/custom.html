@@ -1,8 +1,4 @@
-<!-- start custom footer snippets -->
-
-<!-- Support for MathJax -->
-{% unless copy %}
+{% comment %}Check the rendered HTML because Markdown engines can rewrite the original TeX delimiters.{% endcomment %}
+{% if page.mathjax or page.math or content contains '$$' or content contains '\(' or content contains '\[' or content contains '\begin{' or content contains '\ref{' or content contains '\eqref{' or content contains '<math' or content contains 'math/tex' or content contains 'MathJax' %}
 <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.js"></script>
-{% endunless %}
-
-<!-- end custom footer snippets -->
+{% endif %}

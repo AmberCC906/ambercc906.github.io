@@ -13,6 +13,48 @@ def string_fields(node, path = "")
   end
 end
 
+# Core records are translated together. Keys identify records across editions and
+# become fragment IDs for home topics; presentation order is the YAML order.
+RECORD_FIELDS = {
+  "home" => {"topics" => %w[title detail]},
+  "cv" => {
+    "education_records" => %w[institution degree],
+    "skill_records" => %w[name detail],
+    "study_records" => %w[label title detail]
+  }
+}.freeze
+
+def check_record_keys(catalog, lang, errors)
+  RECORD_FIELDS.each do |page, groups|
+    groups.each do |group, required|
+      path = "pages.#{page}.#{group}"
+      records = catalog.dig("pages", page, group)
+      unless records.is_a?(Hash)
+        errors << "#{lang} #{path} must be a mapping of record IDs to fields"
+        next
+      end
+      records.each do |id, record|
+        unless id.is_a?(String) && id.match?(/\A[a-z0-9][a-z0-9_-]*\z/)
+          errors << "#{lang} #{path} has an invalid record ID: #{id.inspect}"
+        end
+        if group == "topics" && %w[site-content interests interest-title profile-name].include?(id)
+          errors << "#{lang} #{path}.#{id} conflicts with a page anchor"
+        end
+        unless record.is_a?(Hash)
+          errors << "#{lang} #{path}.#{id} must be a mapping"
+          next
+        end
+        required.each do |field|
+          value = record[field]
+          unless value.is_a?(String) && !value.strip.empty?
+            errors << "#{lang} needs text for #{path}.#{id}.#{field}"
+          end
+        end
+      end
+    end
+  end
+end
+
 config = YAML.safe_load_file("_config.yml", aliases: true)
 navigation = YAML.safe_load_file("_data/navigation.yml")
 languages = navigation.fetch("languages").map { |item| item.fetch("lang") }
@@ -23,7 +65,7 @@ catalogs = languages.to_h { |lang| [lang, YAML.safe_load_file("_data/locales/#{l
 
 base = catalogs.fetch(default)
 fields = string_fields(base).keys
-sections = [*base.fetch("pages").keys, "feed"]
+sections = (base.fetch("pages").keys + navigation.fetch("main") + ["feed"]).uniq
 errors = []
 routes = {}
 permalinks = {}
@@ -42,7 +84,26 @@ Dir.glob("_pages/**/*.{md,html,xml}").each do |file|
   permalinks[url] = file
 end
 
+# Optional CV records may exist in just one language. Their section labels are shared.
+cv_sections = YAML.safe_load_file("_data/cv_sections.yml")
+abort "_data/cv_sections.yml must map section IDs to language records" unless cv_sections.is_a?(Hash)
+cv_sections.each do |key, editions|
+  unless editions.is_a?(Hash)
+    errors << "cv_sections.#{key} must group its records by language"
+    next
+  end
+  editions.each do |lang, records|
+    errors << "cv_sections.#{key} has an unregistered language #{lang}" unless languages.include?(lang)
+    errors << "cv_sections.#{key}.#{lang} must be a list" unless records.is_a?(Array)
+  end
+end
+
 catalogs.each do |lang, catalog|
+  cv_headings = catalog.dig("pages", "cv", "sections")
+  unless cv_headings.is_a?(Hash) && cv_headings.keys.sort == cv_sections.keys.sort
+    errors << "#{lang} pages.cv.sections must name the sections in _data/cv_sections.yml"
+  end
+  check_record_keys(catalog, lang, errors)
   entries = string_fields(catalog)
   (fields - entries.keys).each { |key| errors << "#{lang} is missing #{key}" }
   (entries.keys - fields).each { |key| errors << "#{lang} has an unmatched key #{key}" }

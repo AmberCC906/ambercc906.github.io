@@ -48,12 +48,12 @@
   const appearance = document.querySelector('[data-theme-toggle]');
   if (!appearance) return;
   const root = document.documentElement;
-  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  const system = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
   let preference;
   try { preference = localStorage.getItem('theme'); } catch (_) { /* use the system preference */ }
 
   function applyTheme() {
-    const dark = preference === 'dark' || (preference !== 'light' && system.matches);
+    const dark = preference === 'dark' || (preference !== 'light' && system && system.matches);
     if (dark) root.dataset.theme = 'dark';
     else root.removeAttribute('data-theme');
   }
@@ -63,5 +63,6 @@
     try { localStorage.setItem('theme', preference); } catch (_) { /* keep the choice for this page */ }
     applyTheme();
   });
-  system.addEventListener('change', applyTheme);
+  if (system && system.addEventListener) system.addEventListener('change', applyTheme);
+  else if (system && system.addListener) system.addListener(applyTheme);
 })();

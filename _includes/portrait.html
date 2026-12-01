@@ -1,14 +1,25 @@
 {% if include.author.avatar %}
-  {% assign avatar_url = include.author.avatar %}
+  {% assign avatar_url = include.author.avatar_fallback | default: include.author.avatar %}
+  {% assign portrait_sizes = include.sizes | default: '(max-width: 48rem) 76px, 138px' %}
   {% unless avatar_url contains '://' %}{% assign avatar_url = avatar_url | prepend: '/images/' | relative_url %}{% endunless %}
   <picture>
+    {% if include.author.avatar_avif %}
+      {% capture avif_srcset -%}
+        {%- for candidate in include.author.avatar_avif -%}
+          {%- assign src = candidate.file -%}
+          {%- unless src contains '://' -%}{%- assign src = src | prepend: '/images/' | relative_url -%}{%- endunless -%}
+          {{ src }} {{ candidate.width }}w{% unless forloop.last %}, {% endunless %}
+        {%- endfor -%}
+      {%- endcapture %}
+      <source type="image/avif" sizes="{{ portrait_sizes | escape }}" srcset="{{ avif_srcset | strip | escape }}">
+    {% endif %}
     {% if include.author.avatar_webp %}
       {% assign webp_url = include.author.avatar_webp %}
       {% unless webp_url contains '://' %}{% assign webp_url = webp_url | prepend: '/images/' | relative_url %}{% endunless %}
       {% if include.author.avatar_webp_small %}
         {% assign small_url = include.author.avatar_webp_small %}
         {% unless small_url contains '://' %}{% assign small_url = small_url | prepend: '/images/' | relative_url %}{% endunless %}
-        <source type="image/webp" sizes="{{ include.sizes | default: '(max-width: 48rem) 76px, 138px' | escape }}" srcset="{{ small_url | escape }} 256w, {{ webp_url | escape }} 480w">
+        <source type="image/webp" sizes="{{ portrait_sizes | escape }}" srcset="{{ small_url | escape }} 256w, {{ webp_url | escape }} 480w">
       {% else %}
         <source type="image/webp" srcset="{{ webp_url | escape }}">
       {% endif %}

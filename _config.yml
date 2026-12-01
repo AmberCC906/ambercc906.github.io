@@ -24,6 +24,11 @@ repository               : "AmberCC906/ambercc906.github.io"
 author:
   # Biographic information
   avatar           : "AmberCC.png"
+  avatar_fallback  : "AmberCC-480.jpg"
+  avatar_avif:
+    - {file: "AmberCC-160.avif", width: 160}
+    - {file: "AmberCC-288.avif", width: 288}
+    - {file: "AmberCC-480.avif", width: 480}
   avatar_webp      : "AmberCC-480.webp"
   avatar_webp_small: "AmberCC-256.webp"
   avatar_width     : 1024

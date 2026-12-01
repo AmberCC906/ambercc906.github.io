@@ -5,17 +5,18 @@ layout: site-page
 {% assign home = site.data.locales[page.lang].pages.home %}
 <p class="article-intro">{{ home.intro | escape | newline_to_br }}</p>
 <div class="journal-landscape" aria-hidden="true"></div>
-<section class="interest-section" id="interests" aria-labelledby="interest-title">
-  <h2 id="interest-title">{{ home.interests }}</h2>
-  <div class="interest-list">
-    {% assign topics = 'machine_learning,language_processing,programming' | split: ',' %}
-    {% for topic in topics %}
-      {% assign body = topic | append: '_text' %}
-      <div class="interest-row"{% if topic == 'programming' %} id="programming"{% endif %}>
-        <h3>{% include icon.html name=topic %}<span>{{ home[topic] }}</span></h3>
-        <p>{{ home[body] }}</p>
-      </div>
-    {% endfor %}
-  </div>
-</section>
+{% if home.topics.size > 0 %}
+  <section class="interest-section" id="interests" aria-labelledby="interest-title">
+    <h2 id="interest-title">{{ home.interests | escape }}</h2>
+    <div class="interest-list">
+      {% for item in home.topics %}
+        {% assign topic = item[1] %}
+        <div class="interest-row" id="{{ item[0] | escape }}">
+          <h3>{% if topic.icon %}{% include icon.html name=topic.icon %}{% endif %}<span>{{ topic.title | escape }}</span></h3>
+          <p>{{ topic.detail | escape }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
 {{ content }}

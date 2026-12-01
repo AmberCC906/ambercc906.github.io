@@ -8,9 +8,18 @@ I’m Runchi Li (李润驰, AmberCC), a safety engineering undergraduate at Shan
 
 ## 维护中英文内容
 
-`_data/locales/zh-CN.yml` 和 `_data/locales/en.yml` 分别保存两版的姓名、个人资料、正文与界面文案。同名字段对应同一段内容。章节顺序和排版在 `_layouts/profile.html`、`_layouts/resume.html` 等共享布局中维护。修改一段内容时一起更新各语言的译文，运行 `ruby scripts/check_locales.rb` 可检查缺少的字段和页面。
+`_data/locales/zh-CN.yml` 和 `_data/locales/en.yml` 保存两版的姓名、正文和界面文案。首页和简历按词典中的条目顺序显示。添加条目时在各语言中使用同一个简短键，运行 `ruby scripts/check_locales.rb` 检查字段和页面是否齐全。
 
-`_pages/` 里的语言页面用 `lang`、`translation_key` 和 `permalink` 声明语言、栏目和网址。导航、语言菜单、站点地图与搜索引擎的语言链接都从实际页面生成。原有网址和重定向继续可用。
+| 要添加的内容 | 词典位置 | 条目字段 |
+| --- | --- | --- |
+| 首页关注方向 | `pages.home.topics` | `title`、`detail`，可选 `icon`。键同时用作页内锚点，标题也用于人物搜索标记。 |
+| 教育背景 | `pages.cv.education_records` | `institution`、`degree` |
+| 技能 | `pages.cv.skill_records` | `name`、`detail` |
+| 课程与阅读 | `pages.cv.study_records` | `label`、`title`、`detail` |
+
+`_pages/` 里的语言页面用 `lang`、`translation_key` 和 `permalink` 声明语言、栏目和网址。新增普通栏目可直接使用 `layout: site-page`，用 `title` 填标题，在 Markdown 正文中写内容。要在主导航展示，可将栏目键加入 `_data/navigation.yml` 并在每种语言的 `nav` 中填写名称。语言菜单和搜索标记在同一类内容中匹配译本。
+
+作者账号写在 `_config.yml` 的 `author` 或 `_data/authors.yml` 的客座作者条目中。平台的顺序、链接和图标集中在 `_data/profile_links.yml`。新增平台可用 `url` 中的 `{value}` 代入账号，也可以直接使用作者填写的完整链接。
 
 站点根目录的 `6177b8e748c1cca91cd92d67fc5edf36.txt` 是 IndexNow 公开验证文件，供参与协议的搜索引擎核验网址更新通知。
 
@@ -19,9 +28,11 @@ I’m Runchi Li (李润驰, AmberCC), a safety engineering undergraduate at Shan
 1. 在 `_data/navigation.yml` 的 `languages` 中登记语言代码、自称和 Open Graph locale。自右向左书写的语言可以设置 `dir: rtl`。
 2. 以现有词典为底稿建立 `_data/locales/<语言代码>.yml` 并完成翻译。
 3. 复制现有语言的首页、简历、博客、站点地图、404 和订阅源入口，为它们设置新的 `lang` 和 `permalink`。译本沿用相同的 `translation_key` 和布局，旧语言的 `redirect_from` 只保留在原入口。
-4. 运行 `ruby scripts/check_locales.rb`。本地预览使用 `bundle install` 和 `bundle exec jekyll serve`。
+4. 运行 `ruby scripts/check_locales.rb`。本地预览使用 `bundle install` 和 `bundle exec jekyll serve`。运行 `bundle exec jekyll build` 后可用 `bundle exec ruby scripts/check_rendered_site.rb _site` 核对实际生成的导航、语言链接和人物搜索标记。
 
 博客文章放在 `_posts/`，默认中文。其他语言在文件头写明 `lang`，同一篇文章的各译本再设置相同的 `translation_key`。语言菜单优先打开对应译本，缺少译本时会标明该选项通往相应语言的首页。各语言的博客和订阅源按 `lang` 筛选，原有的 `/feed.xml` 仍可订阅全站文章。
+
+公式页会自动加载 MathJax。通过脚本动态插入公式的页面可在文件头设置 `mathjax: true`。常用页面采用轻量样式，沿用学术模板的文章和集合继续使用完整主题。
 
 模板示例保留在原路径。公开范围由 `_config.yml` 的 `exclude` 控制。可按需启用栏目，并将其加入导航。
 

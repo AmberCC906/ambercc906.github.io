@@ -1,5 +1,6 @@
 ---
 layout: default
+personal_site_page: true
 ---
 
 {% include locale-context.html %}
@@ -9,7 +10,7 @@ layout: default
   </aside>
   <article class="site-article" data-section="{{ page.translation_key }}">
     <header class="article-heading">
-      {% if page.translation_key == 'home' %}<h2>{{ copy.title }}</h2>{% else %}<h1>{{ copy.title }}</h1>{% endif %}
+      {% if is_home %}<h2>{{ copy.title | escape }}</h2>{% else %}<h1>{{ page_title | escape }}</h1>{% endif %}
     </header>
     {{ content }}
   </article>

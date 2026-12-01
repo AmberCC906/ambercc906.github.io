@@ -13,6 +13,12 @@ ui:
   appearance: Switch color theme
   profile_links: Profile links
   byline: By
+  permalink: Permalink
+  read_more: Read more
+  citation: Recommended citation
+  paper: Paper
+  slides: Slides
+  bibtex: BibTeX
   sitemap: Sitemap
   xml_map: XML sitemap
   back_home: Back to homepage
@@ -28,29 +34,47 @@ pages:
     intro: I’m Runchi Li, a safety engineering undergraduate at Shandong University of Science and Technology, specializing in mine safety. Beyond my degree, my interests include model evaluation in machine learning and reasoning about meaning in natural language.
     view_cv: View CV
     interests: Areas of interest
-    machine_learning: Machine learning
-    machine_learning_text: Two models with similar overall error rates can fail on different examples. I’m interested in those differences and whether they persist on a new dataset.
-    language_processing: Natural language processing
-    language_processing_text: I’m interested in how a change in wording can preserve the meaning of a sentence, weaken a claim or reverse what one statement implies about another.
-    programming: Programming
-    programming_text: I use C++ for graph search and dynamic programming, and Python to prepare data, visualize results and compare models.
+    topics:
+      machine_learning:
+        title: Machine learning
+        detail: Two models with similar overall error rates can fail on different examples. I’m interested in those differences and whether they persist on a new dataset.
+        icon: machine_learning
+      language_processing:
+        title: Natural language processing
+        detail: I’m interested in how a change in wording can preserve the meaning of a sentence, weaken a claim or reverse what one statement implies about another.
+        icon: language_processing
+      programming:
+        title: Programming
+        detail: I use C++ for graph search and dynamic programming, and Python to prepare data, visualize results and compare models.
+        icon: programming
   cv:
     title: CV
     description: Runchi Li’s education at Shandong University of Science and Technology, programming and data analysis skills, and selected coursework and reading in machine learning.
     education: Education
-    degree: Safety Engineering · Undergraduate, specializing in mine safety
+    education_records:
+      sdust_safety_engineering:
+        institution: Shandong University of Science and Technology
+        degree: Safety Engineering · Undergraduate, specializing in mine safety
     skills: Technical skills
     skill_language: Language
     skill_use: Applications
-    cpp: Standard library containers and algorithms for graph search, greedy algorithms and dynamic programming.
-    python: Data preparation, visualization and model error analysis.
+    skill_records:
+      cpp:
+        name: C++
+        detail: Standard library containers and algorithms for graph search, greedy algorithms and dynamic programming.
+      python:
+        name: Python
+        detail: Data preparation, visualization and model error analysis.
     study: Coursework and reading
-    course_label: Course
-    course_title: "Supervised Machine Learning: Regression and Classification"
-    course_detail: The first course in Andrew Ng’s Machine Learning Specialization.
-    reading_label: Book
-    reading_title: 机器学习 (Machine Learning)
-    reading_detail: Zhi-Hua Zhou · Chinese edition
+    study_records:
+      supervised_machine_learning:
+        label: Course
+        title: "Supervised Machine Learning: Regression and Classification"
+        detail: The first course in Andrew Ng’s Machine Learning Specialization.
+      zhou_machine_learning:
+        label: Book
+        title: 机器学习 (Machine Learning)
+        detail: Zhi-Hua Zhou · Chinese edition
     planned_sections: Planned sections
     sections:
       research: Research experience

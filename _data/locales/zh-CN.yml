@@ -13,6 +13,12 @@ ui:
   appearance: 切换明暗模式
   profile_links: 个人链接
   byline: 作者
+  permalink: 文章永久链接
+  read_more: 阅读全文
+  citation: 推荐引用
+  paper: 论文
+  slides: 幻灯片
+  bibtex: BibTeX
   sitemap: 站点地图
   xml_map: XML 站点地图
   back_home: 返回首页
@@ -28,29 +34,47 @@ pages:
     intro: 我是李润驰，就读于山东科技大学安全工程专业，方向为矿业安全。在专业学习之外，我也关注机器学习中的模型评估，以及自然语言处理中的语义推理。
     view_cv: 查看简历
     interests: 关注方向
-    machine_learning: 机器学习
-    machine_learning_text: 总体误差接近的模型，可能在不同样本上出错。我关注这些差异，以及换用一组数据后，原有的判断能否成立。
-    language_processing: 自然语言处理
-    language_processing_text: 我关注句子之间的蕴含关系，尤其是措辞变化如何保留原意、弱化一个判断，或改变推理的方向。
-    programming: 编程
-    programming_text: 我用 C++ 实现图搜索和动态规划算法，用 Python 整理数据、绘图和比较模型结果。
+    topics:
+      machine_learning:
+        title: 机器学习
+        detail: 总体误差接近的模型，可能在不同样本上出错。我关注这些差异，以及换用一组数据后，原有的判断能否成立。
+        icon: machine_learning
+      language_processing:
+        title: 自然语言处理
+        detail: 我关注句子之间的蕴含关系，尤其是措辞变化如何保留原意、弱化一个判断，或改变推理的方向。
+        icon: language_processing
+      programming:
+        title: 编程
+        detail: 我用 C++ 实现图搜索和动态规划算法，用 Python 整理数据、绘图和比较模型结果。
+        icon: programming
   cv:
     title: 个人简历
     description: 李润驰的个人简历，包括山东科技大学安全工程专业的教育背景、编程与数据分析技能，以及机器学习课程与阅读记录。
     education: 教育背景
-    degree: 安全工程 · 本科在读（矿业安全方向）
+    education_records:
+      sdust_safety_engineering:
+        institution: 山东科技大学
+        degree: 安全工程 · 本科在读（矿业安全方向）
     skills: 技术技能
     skill_language: 语言
     skill_use: 应用
-    cpp: 使用标准库容器与算法，实现图搜索、贪心算法和动态规划。
-    python: 数据整理与可视化、模型误差分析。
+    skill_records:
+      cpp:
+        name: C++
+        detail: 使用标准库容器与算法，实现图搜索、贪心算法和动态规划。
+      python:
+        name: Python
+        detail: 数据整理与可视化、模型误差分析。
     study: 课程与阅读
-    course_label: 课程
-    course_title: 监督机器学习：回归与分类
-    course_detail: 吴恩达主讲，机器学习专项课程第一门。
-    reading_label: 书籍
-    reading_title: 《机器学习》
-    reading_detail: 周志华 著
+    study_records:
+      supervised_machine_learning:
+        label: 课程
+        title: 监督机器学习：回归与分类
+        detail: 吴恩达主讲，机器学习专项课程第一门。
+      zhou_machine_learning:
+        label: 书籍
+        title: 《机器学习》
+        detail: 周志华 著
     planned_sections: 预留栏目
     sections:
       research: 科研经历

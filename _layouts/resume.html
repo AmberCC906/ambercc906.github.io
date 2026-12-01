@@ -4,30 +4,43 @@ layout: site-page
 
 {% assign locale = site.data.locales[page.lang] %}
 {% assign cv = locale.pages.cv %}
-<section class="article-section" id="education">
-  <h2>{{ cv.education }}</h2>
-  <p class="institution-name">{{ locale.person.institution }}</p>
-  <p>{{ cv.degree }}</p>
-</section>
-<section class="article-section" id="skills">
-  <h2>{{ cv.skills }}</h2>
-  <table class="skills-table">
-    <thead><tr><th scope="col">{{ cv.skill_language }}</th><th scope="col">{{ cv.skill_use }}</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">C++</th><td>{{ cv.cpp }}</td></tr>
-      <tr><th scope="row">Python</th><td>{{ cv.python }}</td></tr>
-    </tbody>
-  </table>
-</section>
-<section class="article-section" id="study">
-  <h2>{{ cv.study }}</h2>
-  <dl class="cv-study">
-    <dt>{{ cv.course_label | escape }}</dt>
-    <dd><strong>{{ cv.course_title | escape }}</strong><p>{{ cv.course_detail | escape }}</p></dd>
-    <dt>{{ cv.reading_label | escape }}</dt>
-    <dd><strong>{{ cv.reading_title | escape }}</strong><p>{{ cv.reading_detail | escape }}</p></dd>
-  </dl>
-</section>
+{% if cv.education_records.size > 0 %}
+  <section class="article-section" id="education">
+    <h2>{{ cv.education | escape }}</h2>
+    <ul class="cv-records">
+      {% for item in cv.education_records %}
+        {% assign record = item[1] %}
+        <li><p class="institution-name">{{ record.institution | escape }}</p><p>{{ record.degree | escape }}</p></li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}
+{% if cv.skill_records.size > 0 %}
+  <section class="article-section" id="skills">
+    <h2>{{ cv.skills | escape }}</h2>
+    <table class="skills-table">
+      <thead><tr><th scope="col">{{ cv.skill_language | escape }}</th><th scope="col">{{ cv.skill_use | escape }}</th></tr></thead>
+      <tbody>
+        {% for item in cv.skill_records %}
+          {% assign record = item[1] %}
+          <tr><th scope="row">{{ record.name | escape }}</th><td>{{ record.detail | escape }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endif %}
+{% if cv.study_records.size > 0 %}
+  <section class="article-section" id="study">
+    <h2>{{ cv.study | escape }}</h2>
+    <dl class="cv-study">
+      {% for item in cv.study_records %}
+        {% assign record = item[1] %}
+        <dt>{{ record.label | escape }}</dt>
+        <dd><strong>{{ record.title | escape }}</strong><p>{{ record.detail | escape }}</p></dd>
+      {% endfor %}
+    </dl>
+  </section>
+{% endif %}
 {{ content }}
 
 {% assign planned = '' | split: '' %}
