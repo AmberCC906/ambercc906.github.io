@@ -2,6 +2,8 @@
 layout: site-page
 ---
 
+{% assign blog = site.data.locales[page.lang].pages.blog %}
+<p class="article-intro">{{ blog.description | escape }}</p>
 {% assign current_year = "" %}
 {% for post in site.posts %}
   {% assign post_lang = post.lang | default: site.locale %}
@@ -13,5 +15,5 @@ layout: site-page
   {% endif %}
   {% include archive-single.html %}
 {% endfor %}
-{% if current_year == "" %}<p class="article-intro">{{ site.data.locales[page.lang].pages.blog.empty }}</p>{% endif %}
+{% if current_year == "" %}<p class="utility-link">{{ blog.empty | escape }}</p>{% endif %}
 {{ content }}

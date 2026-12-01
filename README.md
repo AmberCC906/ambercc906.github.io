@@ -6,6 +6,8 @@ I’m Runchi Li (李润驰, AmberCC), a safety engineering undergraduate at Shan
 
 [李润驰的个人主页](https://ambercc906.github.io/) · [Runchi Li’s homepage](https://ambercc906.github.io/en/) · [GitHub · AmberCC906](https://github.com/AmberCC906)
 
+[AmberCC 的个人博客](https://ambercc906.github.io/year-archive/) · [AmberCC’s blog in English](https://ambercc906.github.io/en/blog/)
+
 ## 维护中英文内容
 
 `_data/locales/zh-CN.yml` 和 `_data/locales/en.yml` 保存两版的姓名、正文和界面文案。首页和简历按词典中的条目顺序显示。添加条目时在各语言中使用同一个简短键，运行 `ruby scripts/check_locales.rb` 检查字段和页面是否齐全。

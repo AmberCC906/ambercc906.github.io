@@ -82,8 +82,8 @@ pages:
       service: Campus and community service
       honors: Honors and competitions
   blog:
-    title: Blog
-    description: Runchi Li’s personal blog.
+    title: AmberCC’s blog
+    description: I’m Runchi Li. I write here as AmberCC and host this blog on GitHub Pages. My GitHub username is AmberCC906.
     empty: No published posts yet.
   sitemap:
     title: Sitemap

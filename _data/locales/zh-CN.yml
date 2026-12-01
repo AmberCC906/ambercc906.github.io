@@ -82,8 +82,8 @@ pages:
       service: 校园与社会服务
       honors: 荣誉与竞赛
   blog:
-    title: 博客
-    description: 李润驰的个人博客。
+    title: AmberCC 的博客
+    description: 我是李润驰。这个博客用 AmberCC 署名，托管在 GitHub Pages 上。我的 GitHub 用户名是 AmberCC906。
     empty: 暂无公开文章。
   sitemap:
     title: 站点地图
