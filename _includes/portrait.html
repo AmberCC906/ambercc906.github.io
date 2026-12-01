@@ -8,7 +8,7 @@
       {% if include.author.avatar_webp_small %}
         {% assign small_url = include.author.avatar_webp_small %}
         {% unless small_url contains '://' %}{% assign small_url = small_url | prepend: '/images/' | relative_url %}{% endunless %}
-        <source type="image/webp" sizes="{{ include.sizes | default: '(max-width: 44rem) 64px, 112px' | escape }}" srcset="{{ small_url | escape }} 256w, {{ webp_url | escape }} 480w">
+        <source type="image/webp" sizes="{{ include.sizes | default: '(max-width: 48rem) 76px, 138px' | escape }}" srcset="{{ small_url | escape }} 256w, {{ webp_url | escape }} 480w">
       {% else %}
         <source type="image/webp" srcset="{{ webp_url | escape }}">
       {% endif %}

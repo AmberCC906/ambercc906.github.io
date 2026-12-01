@@ -13,6 +13,22 @@
 {% assign biography = person.role | default: author.bio %}
 {% assign school = person.institution | default: author.employer %}
 {% assign location = person.location | default: author.location %}
+{% assign owner_home = false %}
+{% if page.translation_key == 'home' and page.author == nil %}
+  {% assign owner_home = true %}
+  {% assign profile_cv = local_pages | where: 'translation_key', 'cv' | first %}
+{% endif %}
+
+{% unless page.author %}
+  {% for edition in site.data.navigation.languages %}
+    {% assign other_name = site.data.locales[edition.lang].person.name %}
+    {% if other_name and other_name != profile_name and other_name != author.nickname %}
+      {% assign secondary_name = other_name %}
+      {% assign secondary_lang = edition.lang %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+{% endunless %}
 
 <div class="author-identity" itemscope itemtype="https://schema.org/Person"{% unless page.author %} itemid="{{ '/#person' | absolute_url }}"{% endunless %}>
 
@@ -23,12 +39,17 @@
   {% endif %}
 
   <div class="author__content">
-    {% if page.layout == "profile" %}
-      <h1 class="author__name" itemprop="name">{{ profile_name | escape }}</h1>
+    {% if owner_home %}
+      <h1 id="profile-name" class="author__name" itemprop="name">{{ profile_name | escape }}</h1>
     {% else %}
       <p class="author__name" itemprop="name">{{ profile_name | escape }}</p>
     {% endif %}
-    {% if author.nickname %}<small class="author__nickname" itemprop="alternateName">{{ author.nickname | escape }}</small>{% endif %}
+    {% if author.nickname or secondary_name %}
+      <div class="author__aliases">
+        {% if author.nickname %}<small class="author__nickname" itemprop="alternateName">{{ author.nickname | escape }}</small>{% endif %}
+        {% if secondary_name %}<span class="author__other-name" itemprop="alternateName" lang="{{ secondary_lang | escape }}">{{ secondary_name | escape }}</span>{% endif %}
+      </div>
+    {% endif %}
     {% if author.pronouns %}<p class="author__pronouns">{{ author.pronouns }}</p>{% endif %}
     {% if biography %}<p class="author__bio">{{ biography }}</p>{% endif %}
   </div>
@@ -37,11 +58,11 @@
     {% unless copy %}<button type="button" class="btn btn--inverse">{{ site.data.locales[page.lang].ui.profile_links }}</button>{% endunless %}
     <ul class="author__urls social-icons">
       <!-- Biographic information -->
-      {% if location %}
-        <li class="author__desktop">{% include icon.html name='location' %}{{ location }}</li>
-      {% endif %}
       {% if school %}
-        <li class="author__desktop">{% include icon.html name='university' %}{{ school }}</li>
+        <li class="author__desktop author__school">{% include icon.html name='university' %}{{ school }}</li>
+      {% endif %}
+      {% if location %}
+        <li class="author__desktop author__location">{% include icon.html name='location' %}{{ location }}</li>
       {% endif %}
       {% if author.uri %}
         <li><a href="{{ author.uri }}">{% include icon.html name='link' %}{{ site.data.ui-text[page.lang].website_label | default: "Website" }}</a></li>
@@ -100,6 +121,9 @@
       {% endif %}      
       {% if author.github %}
         <li><a rel="me" href="https://github.com/{{ author.github }}">{% include icon.html name='github' %}GitHub</a></li>
+      {% endif %}
+      {% if owner_home and profile_cv %}
+        <li><a class="profile-cv-link" href="{{ profile_cv.url | relative_url }}">{% include icon.html name='document' %}{{ locale.pages.home.view_cv | escape }}</a></li>
       {% endif %}
       {% if author.kaggle %}
         <li><a href="https://kaggle.com/{{ author.kaggle }}"><i class="fab fa-fw fa-kaggle icon-pad-right" aria-hidden="true"></i>Kaggle</a></li>

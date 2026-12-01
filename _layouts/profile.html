@@ -1,46 +1,21 @@
 ---
-layout: default
+layout: site-page
 ---
 
-{% include locale-context.html %}
-{% assign home = locale.pages.home %}
-{% assign cv_page = local_pages | where: 'translation_key', 'cv' | first %}
-<main class="home-layout">
-  <article data-section="home">
-    <header class="profile-hero" aria-labelledby="profile-name">
-      <div class="hero-grid site-width">
-        <div class="hero-identity">
-          <h1 id="profile-name">{{ locale.person.name | escape }}</h1>
-          <p class="hero-alias"><span>{{ site.author.nickname | escape }}</span>
-            {% for version in site.data.navigation.languages %}{% assign other_name = site.data.locales[version.lang].person.name %}{% if version.lang != page_lang and other_name != locale.person.name %}<span lang="{{ version.lang }}">{{ other_name | escape }}</span>{% break %}{% endif %}{% endfor %}
-          </p>
-        </div>
-        <p class="hero-intro">{{ home.intro }}</p>
-        <div class="hero-links">
-          {% if cv_page %}<a class="hero-cv" href="{{ cv_page.url | relative_url }}">{{ home.view_cv }}</a>{% endif %}
-          {% if site.author.github %}<a class="hero-github" rel="me" href="https://github.com/{{ site.author.github }}">{% include icon.html name='github' %}GitHub</a>{% endif %}
-          {% if locale.person.location %}<span class="hero-location">{% include icon.html name='location' %}{{ locale.person.location }}</span>{% endif %}
-        </div>
-        <div class="hero-visual">
-          <div class="hero-portrait">
-            {% include portrait.html author=site.author name=locale.person.name sizes='(max-width: 44rem) 96px, 184px' %}
-          </div>
-        </div>
+{% assign home = site.data.locales[page.lang].pages.home %}
+<p class="article-intro">{{ home.intro | escape | newline_to_br }}</p>
+<div class="journal-landscape" aria-hidden="true"></div>
+<section class="interest-section" id="interests" aria-labelledby="interest-title">
+  <h2 id="interest-title">{{ home.interests }}</h2>
+  <div class="interest-list">
+    {% assign topics = 'machine_learning,language_processing,programming' | split: ',' %}
+    {% for topic in topics %}
+      {% assign body = topic | append: '_text' %}
+      <div class="interest-row"{% if topic == 'programming' %} id="programming"{% endif %}>
+        <h3>{% include icon.html name=topic %}<span>{{ home[topic] }}</span></h3>
+        <p>{{ home[body] }}</p>
       </div>
-    </header>
-    <section class="interest-section site-width" id="interests" aria-labelledby="interest-title">
-      <h2 id="interest-title">{{ home.interests }}</h2>
-      <div class="interest-list">
-        {% assign topics = 'machine_learning,language_processing,programming' | split: ',' %}
-        {% for topic in topics %}
-          {% assign body = topic | append: '_text' %}
-          <div class="interest-row"{% if topic == 'programming' %} id="programming"{% endif %}>
-            <h3>{{ home[topic] }}</h3>
-            <p>{{ home[body] }}</p>
-          </div>
-        {% endfor %}
-      </div>
-    </section>
-    {{ content }}
-  </article>
-</main>
+    {% endfor %}
+  </div>
+</section>
+{{ content }}
