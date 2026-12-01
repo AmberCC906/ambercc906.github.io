@@ -1,0 +1,17 @@
+---
+layout: default
+---
+
+<main id="main" class="profile-home">
+  <header class="profile-home__identity">
+    <img src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" width="112" height="112" alt="" fetchpriority="high">
+    <div>
+      <h1>{{ page.title | escape }}</h1>
+      <small class="profile-home__nickname">{{ site.author.nickname | escape }}</small>
+    </div>
+  </header>
+  {{ content }}
+  <a class="profile-home__github" href="https://github.com/{{ site.author.github }}" rel="me">
+    <i class="fab fa-github" aria-hidden="true"></i> GitHub · {{ site.author.github }}
+  </a>
+</main>

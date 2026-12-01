@@ -7,7 +7,7 @@
 {% assign seo_url = seo_url | default: site.github.url %}
 
 {% if page.title %}
-  {% assign seo_title = page.title | append: " " | append: site.title_separator | append: " " | append: site.title %}
+  {% assign seo_title = page.title | append: " " | append: site.title_separator | append: " " | append: language.title %}
 {% endif %}
 
 {% if seo_title %}
@@ -86,7 +86,33 @@
   <link rel="next" href="{{ paginator.next_page_path | prepend: seo_url }}">
 {% endif %}
 
-{% if site.social %}
+{% if page.layout == "profile" %}
+  {% for version in site.data.navigation.languages %}
+    <link rel="alternate" hreflang="{{ version.lang }}" href="{{ version.url | absolute_url }}">
+  {% endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
+  {% if page_lang == "en" %}
+    {% assign other_name = site.name %}
+  {% else %}
+    {% assign other_name = site.author.english_name %}
+  {% endif %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "url": {{ page.url | absolute_url | jsonify }},
+      "inLanguage": {{ page_lang | jsonify }},
+      "mainEntity": {
+        "@type": "Person",
+        "@id": {{ '/#person' | absolute_url | jsonify }},
+        "name": {{ page.title | jsonify }},
+        "alternateName": [{{ other_name | jsonify }}, {{ site.author.nickname | jsonify }}],
+        "url": {{ '/' | absolute_url | jsonify }},
+        "sameAs": {{ site.social.links | jsonify }}
+      }
+    }
+  </script>
+{% elsif site.social and page.sitemap != false %}
   <script type="application/ld+json">
     {
       "@context" : "http://schema.org",
@@ -113,16 +139,18 @@
 <!-- end SEO -->
 
 <!-- Open Graph protocol data (https://ogp.me/), used by social media -->
-<meta property="og:locale" content="{{ site.locale | default: "en" }}">
-<meta property="og:site_name" content="{{ site.title }}"> 
+<meta property="og:locale" content="{{ language.og_locale }}">
+<meta property="og:site_name" content="{{ language.title | escape }}">
 <meta property="og:title" content="{{ page.title | default: site.title | markdownify | strip_html | strip_newlines | escape_once }}">
-{% if page.date %}
+{% if page.layout == "profile" %}
+  <meta property="og:type" content="profile">
+{% elsif page.date %}
   <meta property="og:type" content="article">
 {% endif %}
-{% if page.excerpt %}
-  <meta property="og:description" name="description" content="{{ seo_description }}">
+{% if page.description or page.excerpt %}
+  <meta property="og:description" content="{{ seo_description }}">
 {% elsif site.og_description %}
-  <meta property="og:description" name="description" content="{{ site.og_description }}">
+  <meta property="og:description" content="{{ site.og_description }}">
 {% endif %}
 {% if seo_url %}
   <meta property="og:url" content="{{ page.url | prepend: seo_url | replace: "/index.html", "/" }}">
@@ -139,7 +167,9 @@
   </script>
 {% endif %}
 
-{% if page.header.image %}
+{% if page.layout == "profile" %}
+  <meta property="og:image" content="{{ site.author.avatar | prepend: '/images/' | absolute_url }}">
+{% elsif page.header.image %}
   <meta property="og:image" content="{% if page.header.image contains "://" %}{{ page.header.image }}{% else %}{{ page.header.image | prepend: "/images/" | prepend: base_path }}{% endif %}">
 {% elsif page.header.overlay_image %}
   <meta property="og:image" content="{% if page.header.overlay_image contains "://" %}{{ page.header.overlay_image }}{% else %}{{ page.header.overlay_image | prepend: "/images/" | prepend: base_path }}{% endif %}">

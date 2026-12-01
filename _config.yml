@@ -9,10 +9,10 @@
 # Basic Site Settings
 locale                   : "zh-CN"
 site_theme               : "default" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
-title                    : "AmberCC's personal Blog"
+title                    : "李润驰的个人主页"
 title_separator          : "-"
-name                     : &name "AmberCC"
-description              : &description "Your Name's academic portfolio"   # Update this with a general description of your site, this is the default if not overridden by a page
+name                     : &name "李润驰"
+description              : "李润驰（AmberCC），山东科技大学安全工程专业本科生，学习方向为矿业安全。"
 url                      : https://ambercc906.github.io # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
                                                            # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
@@ -24,11 +24,13 @@ repository               : "AmberCC906/ambercc906.github.io"
 author:
   # Biographic information
   avatar           : "AmberCC.png"
-  name             : "AmberCC"
+  name             : *name
+  english_name     : "Runchi Li"
+  nickname         : "AmberCC"
   pronouns         : # example: "she/her"  
-  bio              : "Short biography for the left-hand sidebar"
+  bio              : "安全工程专业本科生"
   location         : "China"
-  employer         : "Shandong University of Science and Technology"
+  employer         : "山东科技大学"
   uri              : # URL
   email            : 
 
@@ -125,7 +127,7 @@ staticman:
       options:
         format           : "iso8601" # "iso8601" (default), "timestamp-seconds", "timestamp-milliseconds"
 atom_feed:
-  hide                   : false     # change to true to hide the RSS feed in the footer
+  hide                   : true
   path                   : # blank (default) uses feed.xml
 
 
@@ -150,7 +152,8 @@ og_description           :  # Social media default site image description
 social:
   type                   : # Person or Organization (defaults to Person)
   name                   : # If the user or organization name differs from the site's name
-  links: # An array of links to social media profiles
+  links:
+    - "https://github.com/AmberCC906"
 
 
 # Analytics
@@ -189,7 +192,10 @@ exclude:
   - node_modules
   - package.json*
   - Rakefile
-  - README
+  - README.md
+  - docker-compose.yaml
+  - markdown_generator
+  - scripts
   - tmp
   - vendor
 keep_files:

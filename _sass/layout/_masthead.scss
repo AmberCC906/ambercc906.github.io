@@ -79,3 +79,23 @@
   border-bottom: 2px solid var(--global-text-color);
   /* No need to repeat pointer-events and cursor here */
 }
+
+.profile-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem;
+  min-height: 2rem;
+
+  a, button { color: var(--global-text-color); }
+  a:hover { text-decoration: underline; }
+  &__home { margin-right: auto; font-weight: 600; }
+
+  button {
+    padding: 0.3rem;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+  }
+}

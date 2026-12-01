@@ -399,3 +399,48 @@
   font-size: $type-size-6;
   text-transform: uppercase;
 }
+
+#main.profile-home {
+  max-width: 40rem;
+  margin: 4rem auto 6rem;
+  padding: 0 1.5rem;
+  line-height: 1.8;
+
+  p { margin: 0 0 1rem; }
+}
+
+.profile-home__identity {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.6rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--global-border-color);
+
+  img { width: 5.5rem; height: 5.5rem; border-radius: 50%; }
+  h1 { margin: 0; font-size: 2.5rem; }
+}
+
+.profile-home__nickname {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  opacity: 0.78;
+}
+
+.profile-home__github {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: var(--global-text-color);
+  text-underline-offset: 0.2em;
+  i { margin-right: 0.25em; }
+}
+
+@media (max-width: 40rem) {
+  #main.profile-home { margin-top: 2.5rem; margin-bottom: 3rem; }
+  .profile-home__identity {
+    gap: 1rem;
+    img { width: 4.5rem; height: 4.5rem; }
+    h1 { font-size: 2rem; }
+  }
+}
