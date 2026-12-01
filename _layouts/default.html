@@ -3,34 +3,22 @@ layout: compress
 ---
 
 {% include base_path %}
-{% assign page_lang = page.lang | default: site.locale %}
-{% assign language = site.data.navigation.languages | where: "lang", page_lang | first %}
-{% if page.translation_key %}
-  {% assign translations = site.pages | where: "translation_key", page.translation_key %}
-{% endif %}
-
+{% include locale-context.html %}
 <!doctype html>
-<html lang="{{ page_lang | escape }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
+<html lang="{{ page_lang | escape }}" dir="{{ language.dir | default: 'ltr' }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
   <head>
     {% include head.html %}
     {% include head/custom.html %}
   </head>
-
-  <body>
-
+  <body class="personal-site">
+    <a class="skip-link" href="#site-content">{{ locale.ui.skip }}</a>
     {% include browser-upgrade.html %}
     {% include masthead.html %}
-
-    {{ content }}
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div>
-
+    <div class="site-content" id="site-content" tabindex="-1">{{ content }}</div>
+    <footer class="site-footer">
+      {% include footer.html %}
+    </footer>
+    {% include footer/custom.html %}
     {% include scripts.html %}
-
   </body>
 </html>

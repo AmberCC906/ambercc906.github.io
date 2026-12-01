@@ -3,9 +3,10 @@ layout: compress
 ---
 
 {% include base_path %}
+{% include locale-context.html %}
 
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 | default: "en" }}" class="no-js">
+<html lang="{{ page_lang }}" class="no-js">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -16,7 +17,7 @@ layout: compress
     <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/cv-layout.css">
   </head>
 
-  <body class="cv-layout">
+  <body class="cv-layout personal-site">
     {% include browser-upgrade.html %}
     {% include masthead.html %}
 

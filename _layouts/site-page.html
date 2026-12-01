@@ -1,0 +1,16 @@
+---
+layout: default
+---
+
+{% include locale-context.html %}
+<main class="site-grid site-width">
+  <aside class="profile-rail" aria-label="{{ locale.person.name | escape }}">
+    {% include author-profile.html %}
+  </aside>
+  <article class="site-article" data-section="{{ page.translation_key }}">
+    <header class="article-heading">
+      {% if page.translation_key == "home" %}<h2>{{ copy.title }}</h2>{% else %}<h1>{{ copy.title }}</h1>{% endif %}
+    </header>
+    {{ content }}
+  </article>
+</main>

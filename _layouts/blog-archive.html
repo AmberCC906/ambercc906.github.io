@@ -1,5 +1,5 @@
 ---
-layout: archive
+layout: site-page
 ---
 
 {% assign current_year = "" %}
@@ -13,4 +13,5 @@ layout: archive
   {% endif %}
   {% include archive-single.html %}
 {% endfor %}
-{% if current_year == "" %}{{ content }}{% endif %}
+{% if current_year == "" %}<p class="article-intro">{{ site.data.locales[page.lang].pages.blog.empty }}</p>{% endif %}
+{{ content }}

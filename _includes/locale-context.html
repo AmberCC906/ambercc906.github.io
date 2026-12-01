@@ -1,0 +1,14 @@
+{% assign page_lang = page.lang | default: site.locale %}
+{% assign locale = site.data.locales[page_lang] %}
+{% assign language = site.data.navigation.languages | where: "lang", page_lang | first %}
+{% assign local_pages = site.pages | where: "lang", page_lang %}
+{% assign home_page = local_pages | where: "translation_key", "home" | first %}
+{% assign map_page = local_pages | where: "translation_key", "sitemap" | first %}
+{% assign edition_feed = local_pages | where: "layout", "language-feed" | first %}
+{% assign feed_url = site.atom_feed.path | default: edition_feed.url | default: '/feed.xml' %}
+{% assign copy = locale.pages[page.translation_key] %}
+{% assign page_title = page.title | default: copy.title %}
+{% if page.translation_key == "home" %}{% assign page_title = locale.person.name %}{% endif %}
+{% if page.translation_key %}
+  {% assign translations = site.pages | concat: site.documents | where: "translation_key", page.translation_key %}
+{% endif %}

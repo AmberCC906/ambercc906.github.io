@@ -1,26 +1,10 @@
-{% include base_path %}
-
-{% if site.author.github or site.author.bitbucket or site.atom_feed.hide != true %}
-<div class="page__footer-follow">
-  <ul class="social-icons">
-    {% if site.data.ui-text[page_lang].follow_label %}
-      <li><strong>{{ site.data.ui-text[page_lang].follow_label }}</strong></li>
-    {% endif %}
-    {% if site.author.github %}
-      <li><a href="https://github.com/{{ site.author.github }}"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
-    {% endif %}
-    {% if site.author.bitbucket %}
-      <li><a href="https://bitbucket.org/{{ site.author.bitbucket }}"><i class="fab fa-bitbucket" aria-hidden="true"></i> Bitbucket</a></li>
-    {% endif %}
-    {% if site.atom_feed.hide != true %}
-    <li><a href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}"><i class="fa fa-fw fa-rss-square" aria-hidden="true"></i> RSS</a></li>
-    {% endif %}
-  </ul>
-</div>
-{% endif %}
-
-<div class="page__footer-copyright">
-  &copy; {{ site.time | date: '%Y' }} {% if page_lang == "en" %}{{ site.author.english_name }}{% else %}{{ site.name }}{% endif %} ·
-  <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://github.com/academicpages/academicpages.github.io">Academic Pages</a> ·
-  <a href="{{ '/sitemap/' | relative_url }}">{{ language.sitemap_label }}</a>
+<div class="site-footer-inner site-width">
+  <div class="footer-owner">&copy; {{ site.time | date: '%Y' }} {{ locale.person.name }}</div>
+  <div class="footer-credits"><a href="https://jekyllrb.com">Jekyll</a> &amp; <a href="https://github.com/academicpages/academicpages.github.io">Academic Pages</a></div>
+  <div class="footer-links">
+    {% if site.author.github %}<a href="https://github.com/{{ site.author.github }}">GitHub</a>{% endif %}
+    {% if site.author.bitbucket %}<a href="https://bitbucket.org/{{ site.author.bitbucket }}">Bitbucket</a>{% endif %}
+    {% unless site.atom_feed.hide %}<a href="{{ feed_url | relative_url }}">RSS</a>{% endunless %}
+    {% if map_page %}<a href="{{ map_page.url | relative_url }}">{{ locale.ui.sitemap }}</a>{% endif %}
+  </div>
 </div>

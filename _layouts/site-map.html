@@ -1,0 +1,19 @@
+---
+layout: site-page
+---
+
+{% for version in site.data.navigation.languages %}
+  {% assign edition = site.data.locales[version.lang] %}
+  {% assign pages_in_edition = site.pages | where: "lang", version.lang %}
+  <section class="article-section" lang="{{ version.lang }}" dir="{{ version.dir | default: 'ltr' }}">
+    <h2>{{ version.label }}</h2>
+    <ul class="map-links">
+      {% for key in site.data.navigation.main %}
+        {% assign target = pages_in_edition | where: "translation_key", key | first %}
+        {% if target %}<li><a href="{{ target.url | relative_url }}">{{ edition.nav[key] }}</a></li>{% endif %}
+      {% endfor %}
+    </ul>
+  </section>
+{% endfor %}
+<p class="utility-link"><a href="{{ '/sitemap.xml' | relative_url }}">{{ site.data.locales[page.lang].ui.xml_map }}</a></p>
+{{ content }}

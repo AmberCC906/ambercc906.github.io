@@ -1,0 +1,26 @@
+---
+layout: site-page
+---
+
+{% assign locale = site.data.locales[page.lang] %}
+{% assign cv = locale.pages.cv %}
+<section class="article-section" id="education">
+  <h2>{{ cv.education }}</h2>
+  <p class="institution-name">{{ locale.person.institution }}</p>
+  <p>{{ cv.degree }}</p>
+</section>
+<section class="article-section" id="skills">
+  <h2>{{ cv.skills }}</h2>
+  <table class="skills-table">
+    <thead><tr><th scope="col">{{ cv.skill_language }}</th><th scope="col">{{ cv.skill_use }}</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">C++</th><td>{{ cv.cpp }}</td></tr>
+      <tr><th scope="row">Python</th><td>{{ cv.python }}</td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="article-section" id="study">
+  <h2>{{ cv.study }}</h2>
+  <p>{{ cv.study_text }}</p>
+</section>
+{{ content }}

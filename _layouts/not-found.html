@@ -1,0 +1,8 @@
+---
+layout: site-page
+---
+
+{% include locale-context.html %}
+<p class="article-intro">{{ copy.description }}</p>
+<p class="utility-link"><a href="{{ home_page.url | relative_url }}">{{ locale.ui.back_home }}</a></p>
+{{ content }}

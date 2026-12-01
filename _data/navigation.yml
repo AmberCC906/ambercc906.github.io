@@ -1,27 +1,12 @@
 main:
-  - title: 个人简历
-    url: /cv/
-    title_en: CV
-    url_en: /en/cv/
-  - title: 博客
-    url: /year-archive/
-    title_en: Blog
-    url_en: /en/blog/
+  - home
+  - cv
+  - blog
 
 languages:
   - lang: zh-CN
-    label: 中文
-    title: 个人主页
-    url: /
+    label: 简体中文
     og_locale: zh_CN
-    theme_label: 切换明暗模式
-    menu_label: 导航菜单
-    sitemap_label: 站点地图
   - lang: en
     label: English
-    title: Personal homepage
-    url: /en/
     og_locale: en_US
-    theme_label: Switch color theme
-    menu_label: Navigation menu
-    sitemap_label: Sitemap

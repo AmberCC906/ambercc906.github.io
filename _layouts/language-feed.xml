@@ -1,0 +1,24 @@
+---
+---
+{% assign locale = site.data.locales[page.lang] -%}
+{% assign posts = site.posts | where: "lang", page.lang -%}
+{% assign homepage = site.pages | where: "lang", page.lang | where: "translation_key", "home" | first -%}
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ page.lang }}">
+  <id>{{ page.url | absolute_url | xml_escape }}</id>
+  <title>{{ locale.person.name | xml_escape }} · {{ locale.pages.blog.title | xml_escape }}</title>
+  <link rel="self" href="{{ page.url | absolute_url | xml_escape }}"/>
+  <link href="{{ homepage.url | absolute_url | xml_escape }}"/>
+  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  <author><name>{{ locale.person.name | xml_escape }}</name></author>
+  {% for post in posts limit:10 %}
+  <entry>
+    <id>{{ post.url | absolute_url | xml_escape }}</id>
+    <title>{{ post.title | smartify | strip_html | xml_escape }}</title>
+    <link href="{{ post.url | absolute_url | xml_escape }}"/>
+    <updated>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</updated>
+    <summary type="html">{{ post.excerpt | xml_escape }}</summary>
+    <content type="html" xml:base="{{ post.url | absolute_url | xml_escape }}">{{ post.content | xml_escape }}</content>
+  </entry>
+  {% endfor %}
+</feed>

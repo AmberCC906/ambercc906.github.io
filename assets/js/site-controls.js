@@ -1,0 +1,67 @@
+(() => {
+  const picker = document.querySelector('.language-picker');
+  if (!picker) return;
+
+  const trigger = picker.querySelector('summary');
+  const choices = Array.from(picker.querySelectorAll('a'));
+
+  function closePicker(restoreFocus) {
+    if (!picker.open) return;
+    picker.open = false;
+    if (restoreFocus) trigger.focus();
+  }
+
+  document.addEventListener('click', event => {
+    if (!picker.contains(event.target)) closePicker(false);
+  });
+  document.addEventListener('focusin', event => {
+    if (!picker.contains(event.target)) closePicker(false);
+  });
+  picker.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && picker.open) {
+      event.preventDefault();
+      closePicker(true);
+      return;
+    }
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    if (!choices.length) return;
+    event.preventDefault();
+    picker.open = true;
+    const index = choices.indexOf(document.activeElement);
+    const next = index < 0
+      ? (event.key === 'ArrowDown' ? 0 : choices.length - 1)
+      : (index + (event.key === 'ArrowDown' ? 1 : -1) + choices.length) % choices.length;
+    choices[next].focus();
+  });
+  function linkToSection() {
+    for (const link of picker.querySelectorAll('[data-same-section]')) {
+      link.hash = window.location.hash;
+    }
+  }
+  linkToSection();
+  window.addEventListener('hashchange', linkToSection);
+  window.addEventListener('pageshow', () => closePicker(false));
+  picker.addEventListener('click', event => {
+    if (event.target.closest('a')) closePicker(true);
+  });
+
+  const appearance = document.querySelector('[data-theme-toggle]');
+  if (!appearance) return;
+  const root = document.documentElement;
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  let preference;
+  try { preference = localStorage.getItem('theme'); } catch (_) { /* use the system preference */ }
+
+  function applyTheme() {
+    const dark = preference === 'dark' || (preference !== 'light' && system.matches);
+    if (dark) root.dataset.theme = 'dark';
+    else root.removeAttribute('data-theme');
+  }
+  applyTheme();
+  appearance.addEventListener('click', () => {
+    preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', preference); } catch (_) { /* keep the choice for this page */ }
+    applyTheme();
+  });
+  system.addEventListener('change', applyTheme);
+})();

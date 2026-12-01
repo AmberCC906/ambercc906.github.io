@@ -1,5 +1,24 @@
 ---
-layout: single
+layout: site-page
 ---
 
+{% assign home = site.data.locales[page.lang].pages.home %}
+<p class="article-intro">{{ home.intro }}</p>
+<section class="article-section" id="interests">
+  <h2>{{ home.interests }}</h2>
+  <div class="topic-columns">
+    <div>
+      <h3>{{ home.machine_learning }}</h3>
+      <p>{{ home.machine_learning_text }}</p>
+    </div>
+    <div>
+      <h3>{{ home.language_processing }}</h3>
+      <p>{{ home.language_processing_text }}</p>
+    </div>
+  </div>
+</section>
+<section class="article-section" id="programming">
+  <h2>{{ home.programming }}</h2>
+  <p>{{ home.programming_text }}</p>
+</section>
 {{ content }}

@@ -7,7 +7,7 @@
 # server process.
 
 # Basic Site Settings
-locale                   : "zh-CN"
+locale                   : &default_locale "zh-CN"
 site_theme               : "default" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
 title                    : "李润驰的个人主页"
 title_separator          : "-"
@@ -24,16 +24,10 @@ repository               : "AmberCC906/ambercc906.github.io"
 author:
   # Biographic information
   avatar           : "AmberCC.png"
+  avatar_webp      : "AmberCC-480.webp"
   name             : *name
-  english_name     : "Runchi Li"
   nickname         : "AmberCC"
   pronouns         : # example: "she/her"  
-  bio              : "安全工程专业本科生"
-  bio_en           : "Safety engineering undergraduate"
-  location         : "中国"
-  location_en      : "China"
-  employer         : "山东科技大学"
-  employer_en      : "Shandong University of Science and Technology"
   uri              : # URL
   email            : 
 
@@ -284,6 +278,10 @@ collections:
 
 # These settings control how pages and collections are included in the site
 defaults:
+  - scope:
+      path: ""
+    values:
+      lang: *default_locale
   # _posts
   - scope:
       path: ""
