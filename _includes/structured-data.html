@@ -1,7 +1,6 @@
 {% assign page_type = nil %}
 {% case page.translation_key %}
   {% when 'home' %}{% assign page_type = 'ProfilePage' %}
-  {% when 'cv' %}{% assign page_type = 'AboutPage' %}
   {% when 'blog' %}{% assign page_type = 'CollectionPage' %}
 {% endcase %}
 {% if page.collection == 'posts' %}{% assign page_type = 'BlogPosting' %}{% endif %}
@@ -41,8 +40,6 @@
           "sameAs": {{ site.social.links | jsonify }}
           {% if seo_image %},"image": {{ seo_image | jsonify }}{% endif %}
         }
-      {% when 'AboutPage' %}
-        ,"about": {"@type": "Person", "@id": {{ person_id | jsonify }}, "name": {{ locale.person.name | jsonify }}}
       {% when 'BlogPosting' %}
         ,"headline": {{ plain_title | jsonify }},
         "datePublished": {{ page.date | date_to_xmlschema | jsonify }},

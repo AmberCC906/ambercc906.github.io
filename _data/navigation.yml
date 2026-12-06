@@ -1,6 +1,5 @@
 main:
   - home
-  - cv
   - blog
 
 languages:

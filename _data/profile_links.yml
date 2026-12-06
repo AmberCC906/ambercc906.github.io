@@ -62,9 +62,6 @@ github:
   icon: github
   show_handle: true
   rel: me
-# The CV points to the current language edition on the owner’s homepage.
-cv:
-  icon: document
 kaggle:
   label: Kaggle
   url: 'https://kaggle.com/{value}'

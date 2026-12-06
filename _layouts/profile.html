@@ -3,20 +3,29 @@ layout: site-page
 ---
 
 {% assign home = site.data.locales[page.lang].pages.home %}
-<p class="article-intro">{{ home.intro | escape | newline_to_br }}</p>
-<div class="journal-landscape" aria-hidden="true"></div>
-{% if home.topics.size > 0 %}
-  <section class="interest-section" id="interests" aria-labelledby="interest-title">
-    <h2 id="interest-title">{{ home.interests | escape }}</h2>
-    <div class="interest-list">
-      {% for item in home.topics %}
-        {% assign topic = item[1] %}
-        <div class="interest-row" id="{{ item[0] | escape }}">
-          <h3>{% if topic.icon %}{% include icon.html name=topic.icon %}{% endif %}<span>{{ topic.title | escape }}</span></h3>
-          <p>{{ topic.detail | escape }}</p>
-        </div>
-      {% endfor %}
-    </div>
-  </section>
-{% endif %}
-{{ content }}
+{% assign toc = '' %}
+{% assign about_content = '' %}
+{% for section in home.sections %}
+  {% assign key = section[0] %}
+  {% assign label = section[1] %}
+  {% capture body %}{% include about-section.html %}{% endcapture %}
+  {% assign body = body | strip %}
+  {% if body == empty %}{% continue %}{% endif %}
+  {% capture toc %}{{ toc }}<li><a href="#{{ key | escape }}">{{ label | escape }}</a></li>{% endcapture %}
+  {% capture about_content %}
+    {{ about_content }}
+    <section class="{% if key == 'overview' %}about-intro{% else %}article-section{% endif %}" id="{{ key | escape }}" tabindex="-1">
+      <h2{% if key == 'interests' %} id="interest-title"{% endif %}>{{ label | escape }}</h2>
+      {{ body }}
+    </section>
+  {% endcapture %}
+{% endfor %}
+<div class="about-layout">
+  <nav class="about-toc" aria-label="{{ home.contents | escape }}">
+    <details open>
+      <summary>{{ home.contents | escape }}</summary>
+      <ul>{{ toc }}</ul>
+    </details>
+  </nav>
+  <div class="about-body">{{ about_content }}{{ content }}</div>
+</div>

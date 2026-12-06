@@ -10,14 +10,14 @@ I’m Runchi Li (李润驰, AmberCC), a safety engineering undergraduate at Shan
 
 ## 维护中英文内容
 
-`_data/locales/zh-CN.yml` 和 `_data/locales/en.yml` 保存两版的姓名、正文和界面文案。首页和简历按词典中的条目顺序显示。添加条目时在各语言中使用同一个简短键，运行 `ruby scripts/check_locales.rb` 检查字段和页面是否齐全。
+`_data/locales/zh-CN.yml` 和 `_data/locales/en.yml` 保存两版的姓名、正文和界面文案。关于页将个人资料集中展示，正文与页内目录共用各语言的 `pages.home.sections` 顺序。添加条目时在各语言中使用同一个简短键，运行 `ruby scripts/check_locales.rb` 检查字段和页面是否齐全。
 
 | 要添加的内容 | 词典位置 | 条目字段 |
 | --- | --- | --- |
 | 首页关注方向 | `pages.home.topics` | `title`、`detail`，可选 `icon`。键同时用作页内锚点，标题也用于人物搜索标记。 |
-| 教育背景 | `pages.cv.education_records` | `institution`、`degree` |
-| 技能 | `pages.cv.skill_records` | `name`、`detail` |
-| 课程与阅读 | `pages.cv.study_records` | `label`、`title`、`detail` |
+| 教育背景 | `pages.home.education_records` | `institution`、`degree` |
+| 技能 | `pages.home.skill_records` | `name`、`detail` |
+| 课程与阅读 | `pages.home.study_records` | `label`、`title`、`detail` |
 
 `_pages/` 里的语言页面用 `lang`、`translation_key` 和 `permalink` 声明语言、栏目和网址。新增普通栏目可直接使用 `layout: site-page`，用 `title` 填标题，在 Markdown 正文中写内容。要在主导航展示，可将栏目键加入 `_data/navigation.yml` 并在每种语言的 `nav` 中填写名称。语言菜单和搜索标记在同一类内容中匹配译本。
 
@@ -29,7 +29,7 @@ I’m Runchi Li (李润驰, AmberCC), a safety engineering undergraduate at Shan
 
 1. 在 `_data/navigation.yml` 的 `languages` 中登记语言代码、自称和 Open Graph locale。自右向左书写的语言可以设置 `dir: rtl`。
 2. 以现有词典为底稿建立 `_data/locales/<语言代码>.yml` 并完成翻译。
-3. 复制现有语言的首页、简历、博客、站点地图、404 和订阅源入口，为它们设置新的 `lang` 和 `permalink`。译本沿用相同的 `translation_key` 和布局，旧语言的 `redirect_from` 只保留在原入口。
+3. 复制现有语言的首页、博客、站点地图、404 和订阅源入口，为它们设置新的 `lang` 和 `permalink`。译本沿用相同的 `translation_key` 和布局，旧语言的 `redirect_from` 只保留在原入口。
 4. 运行 `ruby scripts/check_locales.rb`。本地预览使用 `bundle install` 和 `bundle exec jekyll serve`。运行 `bundle exec jekyll build` 后可用 `bundle exec ruby scripts/check_rendered_site.rb _site` 核对实际生成的导航、语言链接和人物搜索标记。
 
 博客文章放在 `_posts/`，默认中文。其他语言在文件头写明 `lang`，同一篇文章的各译本再设置相同的 `translation_key`。语言菜单优先打开对应译本，缺少译本时会标明该选项通往相应语言的首页。各语言的博客和订阅源按 `lang` 筛选，原有的 `/feed.xml` 仍可订阅全站文章。
@@ -38,6 +38,6 @@ I’m Runchi Li (李润驰, AmberCC), a safety engineering undergraduate at Shan
 
 模板示例保留在原路径。公开范围由 `_config.yml` 的 `exclude` 控制。可按需启用栏目，并将其加入导航。
 
-简历的科研经历、项目与作品、校园与社会服务、荣誉与竞赛在 `_data/cv_sections.yml` 中维护。按栏目和语言添加条目，每条填写 `title`，可选填 `detail`。有内容的栏目会出现在对应语言的简历正文，其余名称列在页末的预留栏目中。
+动态、论文、科研经历、项目、社会服务和荣誉保存在 `_data/about_entries.yml`。每条提供 `title`，可选 `detail` 和 `url`。动态与论文常设，其余栏目在有公开条目时自动出现在正文与目录。中英文使用相同锚点，例如 `/#publications` 和 `/en/#publications`。旧简历地址会转至对应语言的关于页。
 
 主题基于 [Academic Pages](https://github.com/academicpages/academicpages.github.io) 和 [Minimal Mistakes](https://github.com/mmistakes/minimal-mistakes)。授权信息见 [LICENSE](LICENSE)。

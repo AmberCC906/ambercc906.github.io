@@ -53,6 +53,14 @@ expected.each do |lang, section|
   abort "#{url}: language links must lead to each edition of this page" unless links.sort == translated.sort
 
   next unless section == "home"
+  abort "#{url}: missing directory enhancement" unless doc.css("script[src]").any? { |el| URI.parse(el["src"]).path.end_with?("/assets/js/about-toc.js") }
+  headings = doc.css(".about-body > section[id]").map { |el| ["##{el['id']}", el.at_css("h2").text.strip] }
+  toc = doc.css(".about-toc a").map { |a| [a["href"], a.text.strip] }
+  abort "#{url}: directory links and headings must match" unless toc == headings && !toc.empty?
+  anchors = headings.map(&:first)
+  abort "#{url}: missing news or publications" unless %w[#news #publications].all? { |id| anchors.include?(id) }
+  ids = doc.css("[id]").map { |el| el["id"] }
+  abort "#{url}: duplicate fragment IDs" unless ids == ids.uniq
   begin
     schemas = doc.css('script[type="application/ld+json"]').map { |el| JSON.parse(el.content) }
   rescue JSON::ParserError => e

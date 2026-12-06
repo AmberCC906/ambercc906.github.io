@@ -16,7 +16,6 @@
 {% assign owner_home = false %}
 {% if page.collection == nil and page.translation_key == 'home' and page.author == nil %}
   {% assign owner_home = true %}
-  {% assign profile_cv = local_pages | where: 'translation_key', 'cv' | first %}
 {% endif %}
 
 {% unless page.author %}
@@ -67,12 +66,6 @@
       {% for entry in site.data.profile_links %}
         {% assign key = entry[0] %}
         {% assign provider = entry[1] %}
-        {% if key == 'cv' %}
-          {% if owner_home and profile_cv %}
-            <li><a class="profile-cv-link" href="{{ profile_cv.url | relative_url | escape }}">{% include icon.html name=provider.icon %}{{ locale.pages.home.view_cv | escape }}</a></li>
-          {% endif %}
-          {% continue %}
-        {% endif %}
         {% assign value = author[key] %}
         {% unless value %}{% continue %}{% endunless %}
         {% assign link = provider.url | default: '{value}' | replace: '{value}', value %}

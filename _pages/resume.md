@@ -2,7 +2,7 @@
 layout: resume
 permalink: /cv/
 lang: zh-CN
-translation_key: cv
+sitemap: false
 redirect_from:
   - /resume
 ---

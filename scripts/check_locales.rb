@@ -16,8 +16,8 @@ end
 # Core records are translated together. Keys identify records across editions and
 # become fragment IDs for home topics; presentation order is the YAML order.
 RECORD_FIELDS = {
-  "home" => {"topics" => %w[title detail]},
-  "cv" => {
+  "home" => {
+    "topics" => %w[title detail],
     "education_records" => %w[institution degree],
     "skill_records" => %w[name detail],
     "study_records" => %w[label title detail]
@@ -37,7 +37,7 @@ def check_record_keys(catalog, lang, errors)
         unless id.is_a?(String) && id.match?(/\A[a-z0-9][a-z0-9_-]*\z/)
           errors << "#{lang} #{path} has an invalid record ID: #{id.inspect}"
         end
-        if group == "topics" && %w[site-content interests interest-title profile-name].include?(id)
+        if group == "topics" && (%w[site-content interest-title profile-name] + catalog.dig("pages", "home", "sections").keys).include?(id)
           errors << "#{lang} #{path}.#{id} conflicts with a page anchor"
         end
         unless record.is_a?(Hash)
@@ -84,24 +84,26 @@ Dir.glob("_pages/**/*.{md,html,xml}").each do |file|
   permalinks[url] = file
 end
 
-# Optional CV records may exist in just one language. Their section labels are shared.
-cv_sections = YAML.safe_load_file("_data/cv_sections.yml")
-abort "_data/cv_sections.yml must map section IDs to language records" unless cv_sections.is_a?(Hash)
-cv_sections.each do |key, editions|
+# Optional entries may exist in just one language. The two editions share section anchors.
+about_entries = YAML.safe_load_file("_data/about_entries.yml")
+abort "_data/about_entries.yml must map section IDs to language records" unless about_entries.is_a?(Hash)
+about_entries.each do |key, editions|
   unless editions.is_a?(Hash)
-    errors << "cv_sections.#{key} must group its records by language"
+    errors << "about_entries.#{key} must group its records by language"
     next
   end
   editions.each do |lang, records|
-    errors << "cv_sections.#{key} has an unregistered language #{lang}" unless languages.include?(lang)
-    errors << "cv_sections.#{key}.#{lang} must be a list" unless records.is_a?(Array)
+    errors << "about_entries.#{key} has an unregistered language #{lang}" unless languages.include?(lang)
+    unless records.is_a?(Array) && records.all? { |entry| entry.is_a?(Hash) && entry["title"].is_a?(String) && !entry["title"].strip.empty? }
+      errors << "about_entries.#{key}.#{lang} must be a list of entries with titles"
+    end
   end
 end
 
 catalogs.each do |lang, catalog|
-  cv_headings = catalog.dig("pages", "cv", "sections")
-  unless cv_headings.is_a?(Hash) && cv_headings.keys.sort == cv_sections.keys.sort
-    errors << "#{lang} pages.cv.sections must name the sections in _data/cv_sections.yml"
+  headings = catalog.dig("pages", "home", "sections")
+  unless headings.is_a?(Hash) && headings.keys.sort == (about_entries.keys + %w[overview education interests skills study]).sort
+    errors << "#{lang} pages.home.sections must name each built-in and optional section"
   end
   check_record_keys(catalog, lang, errors)
   entries = string_fields(catalog)

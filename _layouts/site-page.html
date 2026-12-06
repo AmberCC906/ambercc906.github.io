@@ -4,14 +4,12 @@ personal_site_page: true
 ---
 
 {% include locale-context.html %}
-<main class="site-grid site-width">
+<main class="site-grid site-width{% if is_home %} site-grid--about{% endif %}">
   <aside class="profile-rail" aria-label="{{ locale.person.name | escape }}">
     {% include author-profile.html %}
   </aside>
   <article class="site-article" data-section="{{ page.translation_key }}">
-    <header class="article-heading">
-      {% if is_home %}<h2>{{ copy.title | escape }}</h2>{% else %}<h1>{{ page_title | escape }}</h1>{% endif %}
-    </header>
+    {% unless is_home %}<header class="article-heading"><h1>{{ page_title | escape }}</h1></header>{% endunless %}
     {{ content }}
   </article>
 </main>

@@ -1,0 +1,58 @@
+{% case key %}
+  {% when 'overview' %}
+    <p class="article-intro">{{ home.intro | escape | newline_to_br }}</p>
+    <div class="journal-landscape" aria-hidden="true"></div>
+  {% when 'interests' %}
+    {% if home.topics.size > 0 %}
+      <div class="interest-list">
+        {% for item in home.topics %}
+          {% assign topic = item[1] %}
+          <div class="interest-row" id="{{ item[0] | escape }}">
+            <h3>{% if topic.icon %}{% include icon.html name=topic.icon %}{% endif %}<span>{{ topic.title | escape }}</span></h3>
+            <p>{{ topic.detail | escape }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% when 'education' %}
+    {% if home.education_records.size > 0 %}
+      <ul class="cv-records">
+        {% for item in home.education_records %}
+          <li><p class="institution-name">{{ item[1].institution | escape }}</p><p>{{ item[1].degree | escape }}</p></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% when 'skills' %}
+    {% if home.skill_records.size > 0 %}
+      <table class="skills-table">
+        <thead><tr><th scope="col">{{ home.skill_language | escape }}</th><th scope="col">{{ home.skill_use | escape }}</th></tr></thead>
+        <tbody>{% for item in home.skill_records %}
+          <tr><th scope="row">{{ item[1].name | escape }}</th><td>{{ item[1].detail | escape }}</td></tr>
+        {% endfor %}</tbody>
+      </table>
+    {% endif %}
+  {% when 'study' %}
+    {% if home.study_records.size > 0 %}
+      <dl class="cv-study">
+        {% for item in home.study_records %}
+          {% assign record = item[1] %}
+          <dt>{{ record.label | escape }}</dt>
+          <dd><strong>{{ record.title | escape }}</strong><p>{{ record.detail | escape }}</p></dd>
+        {% endfor %}
+      </dl>
+    {% endif %}
+  {% else %}
+    {% assign entries = site.data.about_entries[key][page.lang] %}
+    {% if entries.size > 0 %}
+      <ul class="cv-records">
+        {% for entry in entries %}
+          <li>
+            <h3>{% if entry.url %}<a href="{{ entry.url | relative_url | escape }}">{{ entry.title | escape }}</a>{% else %}{{ entry.title | escape }}{% endif %}</h3>
+            {% if entry.detail %}<p>{{ entry.detail | escape }}</p>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% elsif home.empty[key] %}
+      <p class="section-empty">{{ home.empty[key] | escape }}</p>
+    {% endif %}
+{% endcase %}

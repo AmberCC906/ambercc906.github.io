@@ -1,78 +1,16 @@
 ---
-layout: site-page
+layout: null
 ---
-
-{% assign locale = site.data.locales[page.lang] %}
-{% assign cv = locale.pages.cv %}
-{% if cv.education_records.size > 0 %}
-  <section class="article-section" id="education">
-    <h2>{{ cv.education | escape }}</h2>
-    <ul class="cv-records">
-      {% for item in cv.education_records %}
-        {% assign record = item[1] %}
-        <li><p class="institution-name">{{ record.institution | escape }}</p><p>{{ record.degree | escape }}</p></li>
-      {% endfor %}
-    </ul>
-  </section>
-{% endif %}
-{% if cv.skill_records.size > 0 %}
-  <section class="article-section" id="skills">
-    <h2>{{ cv.skills | escape }}</h2>
-    <table class="skills-table">
-      <thead><tr><th scope="col">{{ cv.skill_language | escape }}</th><th scope="col">{{ cv.skill_use | escape }}</th></tr></thead>
-      <tbody>
-        {% for item in cv.skill_records %}
-          {% assign record = item[1] %}
-          <tr><th scope="row">{{ record.name | escape }}</th><td>{{ record.detail | escape }}</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </section>
-{% endif %}
-{% if cv.study_records.size > 0 %}
-  <section class="article-section" id="study">
-    <h2>{{ cv.study | escape }}</h2>
-    <dl class="cv-study">
-      {% for item in cv.study_records %}
-        {% assign record = item[1] %}
-        <dt>{{ record.label | escape }}</dt>
-        <dd><strong>{{ record.title | escape }}</strong><p>{{ record.detail | escape }}</p></dd>
-      {% endfor %}
-    </dl>
-  </section>
-{% endif %}
-{{ content }}
-
-{% assign planned = '' | split: '' %}
-{% for section in site.data.cv_sections %}
-  {% assign key = section[0] %}
-  {% assign heading = cv.sections[key] %}
-  {% unless heading %}{% continue %}{% endunless %}
-  {% capture rows %}
-    {% for entry in section[1][page.lang] %}
-      {% assign title = entry.title | strip %}
-      {% if title != '' %}
-        <li>
-          <h3>{{ title | escape }}</h3>
-          {% assign detail = entry.detail | strip %}
-          {% if detail != '' %}<p>{{ detail | escape }}</p>{% endif %}
-        </li>
-      {% endif %}
-    {% endfor %}
-  {% endcapture %}
-  {% assign rows = rows | strip %}
-  {% if rows == '' %}
-    {% assign planned = planned | push: heading %}
-  {% else %}
-    <section class="article-section" id="{{ key | escape }}">
-      <h2>{{ heading | escape }}</h2>
-      <ul class="cv-records">{{ rows }}</ul>
-    </section>
-  {% endif %}
-{% endfor %}
-{% if planned.size > 0 %}
-  <details class="cv-planned" open>
-    <summary>{{ cv.planned_sections | escape }}</summary>
-    <ul>{% for heading in planned %}<li>{{ heading | escape }}</li>{% endfor %}</ul>
-  </details>
-{% endif %}
+{%- assign home = site.pages | where: 'lang', page.lang | where: 'translation_key', 'home' | first -%}
+{%- assign target = home.url | relative_url -%}
+<!doctype html>
+<html lang="{{ page.lang }}">
+<head>
+  <meta charset="utf-8">
+  <title>{{ site.data.locales[page.lang].pages.home.title | escape }}</title>
+  <link rel="canonical" href="{{ home.url | absolute_url | escape }}">
+  <script>location.replace({{ target | jsonify }} + (location.hash || '#education'));</script>
+  <meta http-equiv="refresh" content="0; url={{ target | escape }}#education">
+</head>
+<body><a href="{{ target | escape }}#education">{{ site.data.locales[page.lang].pages.home.sections.education | escape }}</a></body>
+</html>

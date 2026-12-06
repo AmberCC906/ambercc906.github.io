@@ -1,9 +1,8 @@
 site_title: 个人主页
 site_name: 李润驰的个人主页
 nav:
-  home: 关于我
-  cv: 个人简历
-  blog: 博客
+  home: 关于
+  blog: 博客文章
 ui:
   date_format: "%Y年%-m月%-d日"
   navigation: 主导航
@@ -29,11 +28,25 @@ person:
   location: 中国
 pages:
   home:
-    title: 关于我
+    title: 关于
     description: 李润驰（Runchi Li，AmberCC）的个人主页。山东科技大学安全工程专业本科在读，关注矿业安全、机器学习与自然语言处理。GitHub 账号为 AmberCC906。
     intro: 我是李润驰，就读于山东科技大学安全工程专业，方向为矿业安全。在专业学习之外，我也关注机器学习中的模型评估，以及自然语言处理中的语义推理。
-    view_cv: 查看简历
-    interests: 关注方向
+    contents: 本页目录
+    sections:
+      overview: 个人简介
+      news: 动态
+      education: 教育背景
+      interests: 关注方向
+      publications: 论文
+      research: 科研经历
+      projects: 项目与作品
+      skills: 技术技能
+      study: 课程与阅读
+      service: 校园与社会服务
+      honors: 荣誉与竞赛
+    empty:
+      news: 暂无公开动态。
+      publications: 暂无公开论文。
     topics:
       machine_learning:
         title: 机器学习
@@ -47,15 +60,10 @@ pages:
         title: 编程
         detail: 我用 C++ 实现图搜索和动态规划算法，用 Python 整理数据、绘图和比较模型结果。
         icon: programming
-  cv:
-    title: 个人简历
-    description: 李润驰的个人简历，包括山东科技大学安全工程专业的教育背景、编程与数据分析技能，以及机器学习课程与阅读记录。
-    education: 教育背景
     education_records:
       sdust_safety_engineering:
         institution: 山东科技大学
         degree: 安全工程 · 本科在读（矿业安全方向）
-    skills: 技术技能
     skill_language: 语言
     skill_use: 应用
     skill_records:
@@ -65,7 +73,6 @@ pages:
       python:
         name: Python
         detail: 数据整理与可视化、模型误差分析。
-    study: 课程与阅读
     study_records:
       supervised_machine_learning:
         label: 课程
@@ -75,12 +82,6 @@ pages:
         label: 书籍
         title: 《机器学习》
         detail: 周志华 著
-    planned_sections: 预留栏目
-    sections:
-      research: 科研经历
-      projects: 项目与作品
-      service: 校园与社会服务
-      honors: 荣誉与竞赛
   blog:
     title: AmberCC 的博客
     description: 我是李润驰。这个博客用 AmberCC 署名，托管在 GitHub Pages 上。我的 GitHub 用户名是 AmberCC906。

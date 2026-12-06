@@ -1,9 +1,8 @@
 site_title: Personal homepage
 site_name: Runchi Li’s personal website
 nav:
-  home: About
-  cv: CV
-  blog: Blog
+  home: ABOUT
+  blog: BLOG
 ui:
   date_format: "%B %-d, %Y"
   navigation: Main navigation
@@ -29,11 +28,25 @@ person:
   location: China
 pages:
   home:
-    title: About me
+    title: About
     description: Runchi Li (李润驰, AmberCC) studies safety engineering at Shandong University of Science and Technology, with interests in mine safety, machine learning and natural language processing. GitHub username – AmberCC906.
     intro: I’m Runchi Li, a safety engineering undergraduate at Shandong University of Science and Technology, specializing in mine safety. Beyond my degree, my interests include model evaluation in machine learning and reasoning about meaning in natural language.
-    view_cv: View CV
-    interests: Areas of interest
+    contents: On this page
+    sections:
+      overview: Profile
+      news: News
+      education: Education
+      interests: Areas of interest
+      publications: Publications
+      research: Research experience
+      projects: Selected projects
+      skills: Technical skills
+      study: Coursework and reading
+      service: Campus and community service
+      honors: Honors and competitions
+    empty:
+      news: No updates yet.
+      publications: No publications listed yet.
     topics:
       machine_learning:
         title: Machine learning
@@ -47,15 +60,10 @@ pages:
         title: Programming
         detail: I use C++ for graph search and dynamic programming, and Python to prepare data, visualize results and compare models.
         icon: programming
-  cv:
-    title: CV
-    description: Runchi Li’s education at Shandong University of Science and Technology, programming and data analysis skills, and selected coursework and reading in machine learning.
-    education: Education
     education_records:
       sdust_safety_engineering:
         institution: Shandong University of Science and Technology
         degree: Safety Engineering · Undergraduate, specializing in mine safety
-    skills: Technical skills
     skill_language: Language
     skill_use: Applications
     skill_records:
@@ -65,7 +73,6 @@ pages:
       python:
         name: Python
         detail: Data preparation, visualization and model error analysis.
-    study: Coursework and reading
     study_records:
       supervised_machine_learning:
         label: Course
@@ -75,12 +82,6 @@ pages:
         label: Book
         title: 机器学习 (Machine Learning)
         detail: Zhi-Hua Zhou · Chinese edition
-    planned_sections: Planned sections
-    sections:
-      research: Research experience
-      projects: Selected projects
-      service: Campus and community service
-      honors: Honors and competitions
   blog:
     title: AmberCC’s blog
     description: I’m Runchi Li. I write here as AmberCC and host this blog on GitHub Pages. My GitHub username is AmberCC906.
