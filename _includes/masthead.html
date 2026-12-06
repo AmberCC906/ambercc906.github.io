@@ -1,6 +1,9 @@
+{% assign build_id = site.github.build_revision | slice: 0, 12 %}
+{% assign nav_version = '' %}
+{% if build_id and build_id != empty %}{% assign nav_version = build_id | prepend: '?v=' %}{% endif %}
 <header class="site-header">
   <div class="site-bar site-width">
-    <a class="site-brand" href="{{ home_page.url | relative_url }}">
+    <a class="site-brand" href="{{ home_page.url | relative_url | append: nav_version | escape }}">
       {{ site.author.nickname | default: locale.person.name | escape }}
     </a>
     <nav class="primary-nav" aria-label="{{ locale.ui.navigation | escape }}">
@@ -8,7 +11,7 @@
         {% for key in site.data.navigation.main %}
           {% assign target = local_pages | where: "translation_key", key | first %}
           {% if target %}
-            <li><a href="{{ target.url | relative_url }}"{% if page.url == target.url %} aria-current="page"{% elsif key == "blog" and page.collection == "posts" %} aria-current="location"{% endif %}>{{ locale.nav[key] }}</a></li>
+            <li><a href="{{ target.url | relative_url | append: nav_version | escape }}"{% if page.url == target.url %} aria-current="page"{% elsif key == "blog" and page.collection == "posts" %} aria-current="location"{% endif %}>{{ locale.nav[key] }}</a></li>
           {% endif %}
         {% endfor %}
       </ul>
@@ -30,7 +33,7 @@
             {% endunless %}
             {% if destination %}
               <li>
-                <a href="{{ destination.url | relative_url }}" hreflang="{{ version.lang }}"{% if match and copy %} data-same-section{% endif %}{% if version.lang == page_lang %} aria-current="true"{% endif %}>
+                <a href="{{ destination.url | relative_url | append: nav_version | escape }}" hreflang="{{ version.lang }}"{% if match and copy %} data-same-section{% endif %}{% if version.lang == page_lang %} aria-current="true"{% endif %}>
                   <span>
                     <span lang="{{ version.lang }}" dir="{{ version.dir | default: 'ltr' }}">{{ version.label | escape }}</span>
                     {% unless match %}<small>{{ locale.ui.language_home }}</small>{% endunless %}

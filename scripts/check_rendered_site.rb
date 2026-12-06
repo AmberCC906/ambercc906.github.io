@@ -38,17 +38,28 @@ abort "Missing generated assets/css/profile.css" unless File.file?(File.join(bui
 
 expected.each do |lang, section|
   url, doc = pages.fetch([lang, section])
-  styles = doc.css('link[rel~="stylesheet"][href]').map { |el| URI.join(url, el["href"]).path }
+  styles = doc.css('link[rel~="stylesheet"][href]').map { |el| URI.join(url, el["href"]) }
   profile_css = URI.join(base_url, "assets/css/profile.css").path
-  unless styles.include?(profile_css) && !styles.include?(URI.join(base_url, "assets/css/main.css").path)
+  profile_style = styles.find { |uri| uri.path == profile_css }
+  unless profile_style && styles.none? { |uri| uri.path == URI.join(base_url, "assets/css/main.css").path }
     abort "#{url}: expected the lightweight profile stylesheet"
   end
 
-  nav = doc.css("nav.primary-nav a[href]").map { |a| URI.join(url, a["href"]).to_s }
+  # GitHub Pages caches HTML per URL. Header links should request the same release as this page.
+  release = profile_style.query.to_s[/\Av=[0-9a-f]{12}\z/]
+  destination = lambda do |link|
+    uri = URI.join(url, link["href"])
+    abort "#{url}: header link #{uri} has the wrong release" unless uri.query == release
+    uri.query = nil
+    uri.to_s
+  end
+  brand = doc.at_css(".site-brand[href]")
+  abort "#{url}: incorrect home link" unless brand && destination.call(brand) == pages.fetch([lang, "home"]).first
+  nav = doc.css("nav.primary-nav a[href]").map(&destination)
   abort "#{url}: incorrect main navigation" unless nav == sections.map { |key| pages.fetch([lang, key]).first }
   picker = doc.at_css("details.language-picker")
   abort "#{url}: missing native language selector" unless picker&.at_css("summary")
-  links = picker.css("a[hreflang][href]").map { |a| [a["hreflang"], URI.join(url, a["href"]).to_s] }
+  links = picker.css("a[hreflang][href]").map { |a| [a["hreflang"], destination.call(a)] }
   translated = languages.map { |other| [other, pages.fetch([other, section]).first] }
   abort "#{url}: language links must lead to each edition of this page" unless links.sort == translated.sort
 
