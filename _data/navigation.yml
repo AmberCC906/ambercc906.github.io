@@ -2,6 +2,19 @@ main:
   - home
   - blog
 
+about_sections:
+  - overview
+  - news
+  - education
+  - interests
+  - publications
+  - research
+  - projects
+  - skills
+  - study
+  - service
+  - honors
+
 languages:
   - lang: zh-CN
     label: 简体中文

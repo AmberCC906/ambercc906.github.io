@@ -100,9 +100,14 @@ about_entries.each do |key, editions|
   end
 end
 
+about_order = navigation.fetch("about_sections")
+unless about_order.sort == (about_entries.keys + %w[overview education interests skills study]).sort
+  errors << "navigation.about_sections must list every built-in and optional section exactly once"
+end
+
 catalogs.each do |lang, catalog|
   headings = catalog.dig("pages", "home", "sections")
-  unless headings.is_a?(Hash) && headings.keys.sort == (about_entries.keys + %w[overview education interests skills study]).sort
+  unless headings.is_a?(Hash) && headings.keys.sort == about_order.sort
     errors << "#{lang} pages.home.sections must name each built-in and optional section"
   end
   check_record_keys(catalog, lang, errors)

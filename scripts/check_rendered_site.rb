@@ -58,6 +58,8 @@ expected.each do |lang, section|
   toc = doc.css(".about-toc a").map { |a| [a["href"], a.text.strip] }
   abort "#{url}: directory links and headings must match" unless toc == headings && !toc.empty?
   anchors = headings.map(&:first)
+  shared_order = navigation.fetch("about_sections").map { |id| "##{id}" }
+  abort "#{url}: incorrect section order" unless anchors == shared_order.select { |anchor| anchors.include?(anchor) }
   abort "#{url}: missing news or publications" unless %w[#news #publications].all? { |id| anchors.include?(id) }
   ids = doc.css("[id]").map { |el| el["id"] }
   abort "#{url}: duplicate fragment IDs" unless ids == ids.uniq

@@ -10,7 +10,7 @@ I’m Runchi Li (李润驰, AmberCC), a safety engineering undergraduate at Shan
 
 ## 维护中英文内容
 
-`_data/locales/zh-CN.yml` 和 `_data/locales/en.yml` 保存两版的姓名、正文和界面文案。关于页将个人资料集中展示，正文与页内目录共用各语言的 `pages.home.sections` 顺序。添加条目时在各语言中使用同一个简短键，运行 `ruby scripts/check_locales.rb` 检查字段和页面是否齐全。
+`_data/locales/zh-CN.yml` 和 `_data/locales/en.yml` 保存两版的姓名、正文和界面文案。关于页将个人资料集中展示，两种语言的正文和页内目录都按 `_data/navigation.yml` 的 `about_sections` 排列，小标题从各语言的 `pages.home.sections` 读取。添加条目时在各语言中使用同一个简短键，运行 `ruby scripts/check_locales.rb` 检查字段和页面是否齐全。
 
 | 要添加的内容 | 词典位置 | 条目字段 |
 | --- | --- | --- |

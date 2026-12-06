@@ -5,9 +5,8 @@ layout: site-page
 {% assign home = site.data.locales[page.lang].pages.home %}
 {% assign toc = '' %}
 {% assign about_content = '' %}
-{% for section in home.sections %}
-  {% assign key = section[0] %}
-  {% assign label = section[1] %}
+{% for key in site.data.navigation.about_sections %}
+  {% assign label = home.sections[key] %}
   {% capture body %}{% include about-section.html %}{% endcapture %}
   {% assign body = body | strip %}
   {% if body == empty %}{% continue %}{% endif %}
