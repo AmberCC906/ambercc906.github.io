@@ -22,10 +22,12 @@ layout: site-page
 {% endfor %}
 <div class="about-layout">
   <nav class="about-toc" aria-label="{{ home.contents | escape }}">
-    <details open>
-      <summary>{{ home.contents | escape }}</summary>
-      <ul>{{ toc }}</ul>
-    </details>
+    <button type="button" class="about-toc-toggle" hidden aria-label="{{ home.contents | escape }}" aria-expanded="false" aria-controls="about-sections">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+        <path d="M8.5 6h11M8.5 12h11M8.5 18h11M4 6h.1M4 12h.1M4 18h.1"/>
+      </svg>
+    </button>
+    <ul id="about-sections">{{ toc }}</ul>
   </nav>
   <div class="about-body">{{ about_content }}{{ content }}</div>
 </div>

@@ -1,5 +1,5 @@
 <script defer src="{{ '/assets/js/site-controls.js' | relative_url }}"></script>
-{% if is_home %}<script defer src="{{ '/assets/js/about-toc.js' | relative_url }}"></script>{% endif %}
+{% if is_home %}<script defer src="{{ '/assets/js/about-toc.js' | relative_url }}?v={{ site.github.build_revision | default: '3' | slice: 0, 12 }}"></script>{% endif %}
 {% unless layout.personal_site_page %}<script type="module" src="{{ '/assets/js/main.min.js' | relative_url }}"></script>{% endunless %}
 {% include analytics.html %}
 {% include comments-providers/scripts.html %}

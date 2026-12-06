@@ -2,21 +2,36 @@
   const nav = document.querySelector('.about-toc');
   if (!nav) return;
 
-  const details = nav.querySelector('details');
+  const toggle = nav.querySelector('.about-toc-toggle');
   const wide = window.matchMedia('(min-width: 64rem)');
   const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
   const sections = links.map(link => document.getElementById(link.hash.slice(1)));
   if (!sections.length) return;
 
-  function setDisclosure() {
-    details.open = wide.matches;
+  if (toggle) {
+    const close = () => toggle.setAttribute('aria-expanded', 'false');
+    toggle.hidden = false;
+    nav.dataset.enhanced = '';
+    toggle.addEventListener('click', () => {
+      toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+    });
+    nav.addEventListener('click', event => {
+      if (!wide.matches && event.target.closest('a')) close();
+    });
+    nav.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        close();
+        toggle.focus();
+      }
+    });
+    function closeOutside(event) {
+      if (!nav.contains(event.target) && toggle.getAttribute('aria-expanded') === 'true') close();
+    }
+    document.addEventListener('click', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    if (wide.addEventListener) wide.addEventListener('change', close);
+    else wide.addListener(close);
   }
-  setDisclosure();
-  if (wide.addEventListener) wide.addEventListener('change', setDisclosure);
-  else wide.addListener(setDisclosure);
-  nav.addEventListener('click', event => {
-    if (!wide.matches && event.target.closest('a')) details.open = false;
-  });
 
   let active;
   let pending = false;
@@ -50,6 +65,5 @@
   window.addEventListener('resize', schedule);
   window.addEventListener('hashchange', schedule);
   window.addEventListener('pageshow', schedule);
-  details.addEventListener('toggle', schedule);
   update();
 })();
