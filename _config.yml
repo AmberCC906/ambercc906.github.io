@@ -10,6 +10,7 @@
 locale                   : &default_locale "zh-CN"
 site_theme               : "default" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
 title                    : "李润驰的个人主页"
+blog_date_format          : "%Y.%m.%d"
 title_separator          : "-"
 name                     : &name "李润驰"
 description              : "李润驰（Runchi Li，网名 AmberCC），山东科技大学安全工程专业本科生，方向为矿业安全。"

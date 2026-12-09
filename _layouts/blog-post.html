@@ -16,9 +16,9 @@ personal_site_page: true
       {% if page.description %}<p class="post-deck">{{ page.description | escape }}</p>{% endif %}
       <div class="blog-meta">
         <span>{{ author.translations[page_lang].name | default: author.name | default: page.author | default: locale.person.name | escape }}</span>
-        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: locale.ui.date_format }}</time>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: site.blog_date_format }}</time>
         {% assign modified = page.last_modified_at | default: page.modified %}
-        {% if modified %}<span>{{ blog.updated }} <time datetime="{{ modified | date_to_xmlschema }}">{{ modified | date: locale.ui.date_format }}</time></span>{% endif %}
+        {% if modified %}<span>{{ blog.updated }} <time datetime="{{ modified | date_to_xmlschema }}">{{ modified | date: site.blog_date_format }}</time></span>{% endif %}
         <span data-post-views hidden><span></span> {{ blog.views }}</span>
       </div>
     </header>

@@ -106,7 +106,6 @@ pages:
     older: Older post
     newer: Newer post
     related: Related posts
-    date_short: "%b %-d"
     categories:
       essays: Essays
   sitemap:

@@ -106,7 +106,6 @@ pages:
     older: 上一篇
     newer: 下一篇
     related: 相关文章
-    date_short: "%m-%d"
     categories:
       essays: 杂谈
   sitemap:
