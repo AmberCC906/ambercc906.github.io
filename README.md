@@ -1,6 +1,6 @@
 # 李润驰 · Runchi Li
 
-[李润驰（AmberCC）的个人主页](https://ambercc906.github.io/) · [李润驰的博客](https://ambercc906.github.io/year-archive/)
+[李润驰（AmberCC）的个人主页](https://ambercc906.github.io/) · [李润驰的博客](https://ambercc906.github.io/blog/)
 
 [Runchi Li’s homepage](https://ambercc906.github.io/en/) · [Runchi Li’s blog](https://ambercc906.github.io/en/blog/) · [GitHub @AmberCC906](https://github.com/AmberCC906)
 

@@ -211,7 +211,6 @@ exclude:
   - _pages/talks.html
   - _pages/teaching.html
   - _pages/terms.md
-  - _pages/year-archive.html
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache

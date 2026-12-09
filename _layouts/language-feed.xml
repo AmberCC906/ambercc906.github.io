@@ -2,13 +2,13 @@
 ---
 {% assign locale = site.data.locales[page.lang] -%}
 {%- include blog-catalog.html -%}
-{% assign homepage = site.pages | where: "lang", page.lang | where: "translation_key", "home" | first -%}
+{% assign archive = site.pages | where: "lang", page.lang | where: "translation_key", "blog" | first -%}
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ page.lang }}">
   <id>{{ page.url | absolute_url | xml_escape }}</id>
   <title>{{ locale.person.name | xml_escape }} · {{ locale.pages.blog.title | xml_escape }}</title>
   <link rel="self" href="{{ page.url | absolute_url | xml_escape }}"/>
-  <link href="{{ homepage.url | absolute_url | xml_escape }}"/>
+  <link href="{{ archive.url | absolute_url | xml_escape }}"/>
   <updated>{{ site.time | date_to_xmlschema }}</updated>
   <author><name>{{ locale.person.name | xml_escape }}</name></author>
   {% for entry in originals limit:10 %}

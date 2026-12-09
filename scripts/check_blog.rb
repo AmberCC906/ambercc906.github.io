@@ -55,7 +55,11 @@ Dir.mktmpdir("blog-build") do |dir|
     Jekyll::Site.new(options).process
   end
   read = ->(path) { Nokogiri::HTML5(File.read(File.join(build, path, "index.html"))) }
-  zh = read.call("year-archive")
+  zh = read.call("blog")
+  legacy = read.call("year-archive")
+  check(legacy.at_css('link[rel="canonical"]')["href"] == zh.at_css('link[rel="canonical"]')["href"], "legacy archive canonical")
+  check(legacy.at_css('meta[http-equiv="refresh"]')["content"].end_with?("url=/blog/"), "legacy archive redirect")
+  check(File.read(File.join(build, "year-archive/search.json")) == File.read(File.join(build, "blog/search.json")), "legacy search endpoint")
   en = read.call("en/blog")
   check(zh.css("[data-post] h3").map(&:text) == ["第二篇", "第一篇", "English only"], "Chinese catalog")
   check(en.css("[data-post] h3").map(&:text) == ["Translated essay", "第一篇", "English only"], "English catalog")
@@ -79,7 +83,7 @@ Dir.mktmpdir("blog-build") do |dir|
     indexed = catalog.fetch("hasPart").map { |item| [URI.parse(item.fetch("@id")).path, item["inLanguage"], item["headline"]] }
     check(catalog["@type"] == "CollectionPage" && indexed.sort == listed.sort, "search metadata mirrors the visible catalog")
   end
-  {"year-archive" => paths, "en/blog" => en_paths}.each do |archive, links|
+  {"blog" => paths, "en/blog" => en_paths}.each do |archive, links|
     index = JSON.parse(File.read(File.join(build, archive, "search.json")))
     check(index.keys.sort == links.sort, "#{archive} search matches archive")
     check(["第二篇", "Translated essay"].all? { |title| index.fetch(links.first).include?("Searchable full text for #{title}") }, "search across translations")
@@ -109,6 +113,8 @@ Dir.mktmpdir("blog-build") do |dir|
   %w[zh-CN en].each do |lang|
     feed = Nokogiri::XML(File.read(File.join(build, "feed", "#{lang}.xml"))) { |config| config.strict }
     entries = feed.xpath("//atom:entry", "atom" => "http://www.w3.org/2005/Atom")
+    archive_url = (lang == "en" ? en : zh).at_css('link[rel="canonical"]')["href"]
+    check(feed.at_xpath("/*[local-name()='feed']/*[local-name()='link' and not(@rel)]")["href"] == archive_url, "feed links to localized archive")
     check(entries.size == 3 && entries.first.at_xpath("./*[local-name()='id']").text == original_url, "stable feed identity")
     check(entries.map { |entry| entry.attribute_with_ns("lang", "http://www.w3.org/XML/1998/namespace")&.value } == [lang, "zh-CN", "en"], "feed languages")
   end
