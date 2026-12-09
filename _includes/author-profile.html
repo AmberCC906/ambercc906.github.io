@@ -50,7 +50,7 @@
       </div>
     {% endif %}
     {% if author.pronouns %}<p class="author__pronouns">{{ author.pronouns }}</p>{% endif %}
-    {% if biography %}<p class="author__bio">{{ biography }}</p>{% endif %}
+    {% if page.author and biography %}<p class="author__bio">{{ biography }}</p>{% endif %}
   </div>
 
   <div class="author__urls-wrapper">
