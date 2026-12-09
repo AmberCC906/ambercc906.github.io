@@ -2,17 +2,29 @@
 {% assign website_url = '/' | absolute_url %}
 {% assign person_id = website_url | append: '#person' %}
 {% assign website_id = website_url | append: '#website' %}
-{% assign site_name = site.title %}
+{% assign site_name = locale.site_name | default: site.title %}
 {% assign plain_title = page_title | default: locale.site_title | strip_html | strip_newlines %}
 {% if is_home %}
-  {% assign seo_title = locale.pages.home.search_title | default: locale.person.name %}
+  {% assign seo_title = locale.person.name %}
+  {% if site.author.nickname %}
+    {% assign seo_title = copy.search_title | replace: '{name}', locale.person.name | replace: '{nickname}', site.author.nickname %}
+  {% endif %}
+{% elsif page.translation_key == 'blog' %}
+  {% assign seo_title = copy.search_title | replace: '{name}', locale.person.name %}
 {% else %}
   {% capture seo_title %}{{ plain_title }} {{ site.title_separator }} {{ locale.person.name }}{% endcapture %}
 {% endif %}
 {% if paginator and paginator.page != 1 %}
   {% capture seo_title %}{{ seo_title }} {{ site.title_separator }} {{ site.data.ui-text[page_lang].page | default: "Page" }} {{ paginator.page }}{% endcapture %}
 {% endif %}
-{% assign seo_description = page.description | default: copy.description | default: page.excerpt | default: locale.pages.home.description | strip_html | strip_newlines | strip %}
+{% assign seo_description = page.description | default: page.excerpt | default: copy.description | default: plain_title %}
+{% if is_home and site.data.navigation.about_sections contains 'overview' %}
+  {% assign seo_description = copy.intro %}
+{% elsif page.translation_key == 'blog' %}
+  {% include blog-catalog.html %}
+  {% capture seo_description %}{{ seo_title }}{% for entry in originals limit:3 %}{% include blog-work.html entry=entry %} · {{ work_post.title }}{% endfor %}{% endcapture %}
+{% endif %}
+{% assign seo_description = seo_description | strip_html | normalize_whitespace | truncate: 220 %}
 {% assign seo_image = page.header.image | default: page.header.overlay_image | default: site.og_image %}
 {% if is_home %}{% assign seo_image = site.author.avatar %}{% endif %}
 {% if seo_image %}
@@ -29,6 +41,10 @@
   <link rel="alternate" hreflang="{{ translated.lang }}" href="{{ translated.url | replace: '/index.html', '/' | absolute_url | escape }}">
 {% endfor %}
 {% assign default_translation = translations | where: "lang", site.locale | first %}
+{% if page.collection == 'posts' and translations.size > 0 and default_translation == nil %}
+  {% include blog-work.html versions=translations %}
+  {% assign default_translation = work_original %}
+{% endif %}
 {% if default_translation %}
   <link rel="alternate" hreflang="x-default" href="{{ default_translation.url | replace: '/index.html', '/' | absolute_url | escape }}">
 {% endif %}
@@ -82,6 +98,9 @@
 
 {% if site.google_site_verification %}
   <meta name="google-site-verification" content="{{ site.google_site_verification }}" />
+{% endif %}
+{% if site.baidu_site_verification %}
+  <meta name="baidu-site-verification" content="{{ site.baidu_site_verification | escape }}">
 {% endif %}
 {% if site.bing_site_verification %}
   <meta name="msvalidate.01" content="{{ site.bing_site_verification }}">

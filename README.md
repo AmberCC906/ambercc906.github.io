@@ -1,12 +1,8 @@
 # 李润驰 · Runchi Li
 
-我是李润驰（Runchi Li），网名 AmberCC，在山东科技大学读安全工程本科，方向是矿业安全。
+[李润驰（AmberCC）的个人主页](https://ambercc906.github.io/) · [李润驰的博客](https://ambercc906.github.io/year-archive/)
 
-I’m Runchi Li (李润驰, AmberCC), a safety engineering undergraduate at Shandong University of Science and Technology with a focus on mine safety.
-
-[李润驰的个人主页](https://ambercc906.github.io/) · [Runchi Li’s homepage](https://ambercc906.github.io/en/) · [GitHub · AmberCC906](https://github.com/AmberCC906)
-
-[AmberCC 的个人博客](https://ambercc906.github.io/year-archive/) · [AmberCC’s blog in English](https://ambercc906.github.io/en/blog/)
+[Runchi Li’s homepage](https://ambercc906.github.io/en/) · [Runchi Li’s blog](https://ambercc906.github.io/en/blog/) · [GitHub @AmberCC906](https://github.com/AmberCC906)
 
 ## 维护中英文内容
 
@@ -23,7 +19,7 @@ I’m Runchi Li (李润驰, AmberCC), a safety engineering undergraduate at Shan
 
 作者账号写在 `_config.yml` 的 `author` 或 `_data/authors.yml` 的客座作者条目中。平台的顺序、链接和图标集中在 `_data/profile_links.yml`。新增平台可用 `url` 中的 `{value}` 代入账号，也可以直接使用作者填写的完整链接。
 
-站点根目录的 `6177b8e748c1cca91cd92d67fc5edf36.txt` 是 IndexNow 公开验证文件，供参与协议的搜索引擎核验网址更新通知。
+搜索摘要使用各语言公开的“关于我”、文章摘要或正文摘录。发布成功后，Notify IndexNow 比较本站地图所列页面与上一次成功提交的快照，通知参与协议的搜索引擎哪些网址已新增、修改或移除。快照缓存过期时重新提交当前站点地图中的页面。验证文件位于站点根目录。提交结果可在 GitHub Actions 中查看。
 
 ## 增加一种语言
 

@@ -1,9 +1,6 @@
-{% assign build_id = site.github.build_revision | slice: 0, 12 %}
-{% assign nav_version = '' %}
-{% if build_id and build_id != empty %}{% assign nav_version = build_id | prepend: '?v=' %}{% endif %}
 <header class="site-header">
   <div class="site-bar site-width">
-    <a class="site-brand" href="{{ home_page.url | relative_url | append: nav_version | escape }}">
+    <a class="site-brand" href="{{ home_page.url | relative_url | escape }}">
       {{ site.author.nickname | default: locale.person.name | escape }}
     </a>
     <nav class="primary-nav" aria-label="{{ locale.ui.navigation | escape }}">
@@ -11,7 +8,7 @@
         {% for key in site.data.navigation.main %}
           {% assign target = local_pages | where: "translation_key", key | first %}
           {% if target %}
-            <li><a href="{{ target.url | relative_url | append: nav_version | escape }}"{% if page.url == target.url %} aria-current="page"{% elsif key == "blog" and page.collection == "posts" %} aria-current="location"{% endif %}>{{ locale.nav[key] }}</a></li>
+            <li><a href="{{ target.url | relative_url | escape }}"{% if page.url == target.url %} aria-current="page"{% elsif key == "blog" and page.collection == "posts" %} aria-current="location"{% endif %}>{{ locale.nav[key] }}</a></li>
           {% endif %}
         {% endfor %}
       </ul>
@@ -32,7 +29,7 @@
             {% assign match = translations | where: "lang", version.lang | first %}
             {% if version.lang == page.lang %}{% assign match = page %}{% endif %}
             {% assign destination = match %}
-            {% assign destination_query = nav_version %}
+            {% assign destination_query = '' %}
             {% unless destination %}
               {% if page.collection == 'posts' %}
                 {% assign destination = picker_original %}

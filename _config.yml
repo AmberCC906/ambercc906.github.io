@@ -13,7 +13,6 @@ title                    : "李润驰的个人主页"
 blog_date_format          : "%Y.%m.%d"
 title_separator          : "-"
 name                     : &name "李润驰"
-description              : "李润驰（Runchi Li，网名 AmberCC），山东科技大学安全工程专业本科生，方向为矿业安全。"
 url                      : https://ambercc906.github.io # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
                                                            # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
@@ -139,6 +138,7 @@ atom_feed:
 
 # SEO Related
 google_site_verification :
+baidu_site_verification  :
 bing_site_verification   :
 alexa_site_verification  :
 yandex_site_verification :
@@ -158,8 +158,7 @@ og_description           :  # Social media default site image description
 social:
   type                   : # Person or Organization (defaults to Person)
   name                   : # If the user or organization name differs from the site's name
-  links:
-    - "https://github.com/AmberCC906"
+  links: []
 
 
 # Analytics

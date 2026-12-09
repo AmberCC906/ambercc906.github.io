@@ -18,6 +18,14 @@
     "isPartOf": {"@id": {{ website_id | jsonify }}}
     {% case page_type %}
       {% when 'ProfilePage' %}
+        {% assign publications = site.data.about_entries.publications[page_lang] %}
+        {% if site.data.navigation.about_sections contains 'publications' and publications.size > 0 %}
+          ,"mentions": [
+            {% for entry in publications %}
+              {"@type": "CreativeWork", "name": {{ entry.title | jsonify }}{% if entry.url %}, "url": {{ entry.url | absolute_url | jsonify }}{% endif %}}{% unless forloop.last %},{% endunless %}
+            {% endfor %}
+          ]
+        {% endif %}
         {% assign alternate_names = '' | split: '' %}
         {% for version in site.data.navigation.languages %}
           {% assign localized_name = site.data.locales[version.lang].person.name %}
@@ -30,7 +38,7 @@
           "name": {{ locale.person.name | jsonify }},
           "alternateName": {{ alternate_names | jsonify }},
           "url": {{ website_url | jsonify }},
-          "description": {{ locale.pages.home.description | jsonify }},
+          "description": {{ seo_description | jsonify }},
           "affiliation": {"@type": "CollegeOrUniversity", "name": {{ locale.person.institution | jsonify }}},
           "knowsAbout": [
             {% if site.data.navigation.about_sections contains 'interests' %}
@@ -39,11 +47,30 @@
               {% endfor %}
             {% endif %}
           ],
-          "sameAs": {{ site.social.links | jsonify }}
+          {% assign account_urls = '' | split: '' %}
+          {% for entry in site.data.profile_links %}
+            {% assign account_key = entry[0] %}
+            {% assign account = site.author[account_key] %}
+            {% if account_key == 'email' or account == nil or account == empty %}{% continue %}{% endif %}
+            {% assign account_url = entry[1].url | default: '{value}' | replace: '{value}', account %}
+            {% assign scheme = account_url | split: '://' | first %}
+            {% if scheme == 'https' or scheme == 'http' %}{% assign account_urls = account_urls | push: account_url %}{% endif %}
+          {% endfor %}
+          "sameAs": {{ account_urls | uniq | jsonify }}
           {% if seo_image %},"image": {{ seo_image | jsonify }}{% endif %}
         }
+      {% when 'CollectionPage' %}
+        ,"author": {"@id": {{ person_id | jsonify }}},
+        "hasPart": [
+          {% for entry in originals %}
+            {% include blog-work.html entry=entry %}
+            {"@type": "BlogPosting", "@id": {{ work_post.url | absolute_url | jsonify }}, "headline": {{ work_post.title | jsonify }}, "inLanguage": {{ work_post.lang | jsonify }}}{% unless forloop.last %},{% endunless %}
+          {% endfor %}
+        ]
       {% when 'BlogPosting' %}
         ,"headline": {{ plain_title | jsonify }},
+        "mainEntityOfPage": {{ canonical_url | jsonify }},
+        {% if page.tags.size > 0 %}"keywords": {{ page.tags | jsonify }},{% endif %}
         "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
         "author": {
           "@type": "Person",

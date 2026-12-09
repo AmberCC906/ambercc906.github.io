@@ -45,12 +45,9 @@ expected.each do |lang, section|
     abort "#{url}: expected the lightweight profile stylesheet"
   end
 
-  # GitHub Pages caches HTML per URL. Header links should request the same release as this page.
-  release = profile_style.query.to_s[/\Av=[0-9a-f]{12}\z/]
   destination = lambda do |link|
     uri = URI.join(url, link["href"])
-    abort "#{url}: header link #{uri} has the wrong release" unless uri.query == release
-    uri.query = nil
+    abort "#{url}: navigation URL contains a query" if uri.query
     uri.to_s
   end
   brand = doc.at_css(".site-brand[href]")
@@ -82,6 +79,13 @@ expected.each do |lang, section|
   profile = schemas.find { |schema| schema.is_a?(Hash) && schema["@type"] == "ProfilePage" }
   titles = doc.css("#interests .interest-row h3").map { |heading| heading.text.strip }
   person = profile&.fetch("mainEntity", nil)
+  intro = doc.at_css("#overview .article-intro")
+  summary = doc.at_css('meta[name="description"]')["content"]
+  if intro && (!intro.text.split.join(" ").start_with?(summary.delete_suffix("...")) || person.fetch("description") != summary)
+    abort "#{url}: search summary must come from the visible introduction"
+  end
+  accounts = doc.css(".author__urls a[href]").map { |link| link["href"] }.grep(%r{\Ahttps?://}).uniq
+  abort "#{url}: sameAs must match public profile accounts" unless person.fetch("sameAs") == accounts
   unless person.is_a?(Hash) && person["@type"] == "Person" && person["knowsAbout"] == titles
     abort "#{url}: ProfilePage.mainEntity.knowsAbout must match visible topic headings in order"
   end
