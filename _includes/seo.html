@@ -24,7 +24,8 @@
   {% include blog-catalog.html %}
   {% capture seo_description %}{{ seo_title }}{% for entry in originals limit:3 %}{% include blog-work.html entry=entry %} · {{ work_post.title }}{% endfor %}{% endcapture %}
 {% endif %}
-{% assign seo_description = seo_description | strip_html | normalize_whitespace | truncate: 220 %}
+{% assign seo_description = seo_description | strip_html | normalize_whitespace %}
+{% unless is_home %}{% assign seo_description = seo_description | truncate: 220 %}{% endunless %}
 {% assign seo_image = page.header.image | default: page.header.overlay_image | default: site.og_image %}
 {% if is_home %}{% assign seo_image = site.author.avatar %}{% endif %}
 {% if seo_image %}
