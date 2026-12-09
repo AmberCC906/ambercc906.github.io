@@ -31,10 +31,10 @@ pages:
   home:
     title: 关于
     description: 李润驰（Runchi Li，AmberCC）的个人主页。山东科技大学安全工程专业本科在读，关注矿业安全、机器学习与自然语言处理。GitHub 账号为 AmberCC906。
-    intro: 我是李润驰，就读于山东科技大学安全工程专业，方向为矿业安全。在专业学习之外，我也关注机器学习中的模型评估，以及自然语言处理中的语义推理。
+    intro: 我是李润驰，2025 年起就读于山东科技大学安全工程专业，导师为孙路路老师。我的研究方向包括煤自燃、机器学习和自然语言处理。
     contents: 本页目录
     sections:
-      overview: 个人简介
+      overview: 关于我
       news: 动态
       education: 教育背景
       interests: 关注方向
