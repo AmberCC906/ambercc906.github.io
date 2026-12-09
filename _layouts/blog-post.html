@@ -6,7 +6,6 @@ personal_site_page: true
 {% assign blog = locale.pages.blog %}
 {% assign archive = local_pages | where: 'translation_key', 'blog' | first %}
 {% assign category = page.blog_category | default: 'essays' %}
-{% assign author = site.data.authors[page.author] %}
 <main class="post-shell" data-reader data-copy="{{ blog.copy_code }}" data-copied="{{ blog.copied }}" data-zoom="{{ blog.zoom }}" data-close="{{ blog.close }}">
   <article class="blog-post">
     <header class="post-heading">
@@ -15,7 +14,6 @@ personal_site_page: true
       <h1>{{ page.title | escape }}</h1>
       {% if page.description %}<p class="post-deck">{{ page.description | escape }}</p>{% endif %}
       <div class="blog-meta">
-        <span>{{ author.translations[page_lang].name | default: author.name | default: page.author | default: locale.person.name | escape }}</span>
         <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: site.blog_date_format }}</time>
         {% assign modified = page.last_modified_at | default: page.modified %}
         {% if modified %}<span>{{ blog.updated }} <time datetime="{{ modified | date_to_xmlschema }}">{{ modified | date: site.blog_date_format }}</time></span>{% endif %}
