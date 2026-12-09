@@ -44,6 +44,8 @@
 .post-prose h2, .post-prose h3 { margin: 1.8em 0 .6em; line-height: 1.4; letter-spacing: -.015em; }
 .post-prose :is(p,ul,ol,figure,blockquote) { margin-block: 1.1em; }
 .post-prose > p:lang(zh) { text-indent: 2em; }
+.post-prose > p.prose-paragraph { margin-block: 0; }
+.post-prose > p.prose-paragraph.space-before { margin-block-start: 1.85em; margin-block-start: 1lh; }
 .post-prose blockquote { margin-inline: 0; border-inline-start: 3px solid var(--line); padding-inline-start: 1.2rem; color: var(--muted); }
 .post-prose figure { margin-inline: 0; }
 .post-prose figcaption, .post-prose .footnotes { color: var(--muted); font-size: .91rem; }
