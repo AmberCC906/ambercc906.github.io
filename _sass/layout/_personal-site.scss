@@ -281,6 +281,7 @@ html[data-theme="dark"] { @include profile-dark-colors; }
 .journal-landscape { display: none; }
 // A shallow paper-relief crop belongs to the writing column, independently of the portrait.
 @media (min-width: 48.01rem) {
+  .profile-rail .author__urls-wrapper { margin-block-start: .875rem; }
   html:not([data-save-data]) .journal-landscape {
     display: block; height: clamp(6.5rem, 10.8vw, 9.5rem); margin-block-start: 1.8rem;
     background: var(--surface) url("../../images/terrain-relief.webp") center 43% / cover no-repeat;
