@@ -35,7 +35,11 @@
     button.hidden = false;
   }
   const copyLink = reader.querySelector('[data-copy-link]');
-  enableCopy(copyLink, () => document.querySelector('link[rel="canonical"]').href);
+  enableCopy(copyLink, () => {
+    const url = new URL(document.querySelector('link[rel="canonical"]').href);
+    if (document.documentElement.lang !== prose.lang) url.searchParams.set('ui', document.documentElement.lang);
+    return url.href;
+  });
   for (const pre of prose.querySelectorAll('pre')) {
     const block = document.createElement('div');
     block.className = 'post-code';

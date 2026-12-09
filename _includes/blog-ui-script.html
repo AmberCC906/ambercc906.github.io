@@ -1,0 +1,26 @@
+<script>
+(() => {
+  const lang = new URLSearchParams(location.search).get('ui');
+  if (!lang || lang === document.documentElement.lang) return;
+  const template = Array.from(document.querySelectorAll('template[data-post-ui]')).find(node => node.dataset.postUi === lang);
+  if (!template) {
+    const edition = Array.from(document.querySelectorAll('head link[rel="alternate"][hreflang]')).find(link => link.hreflang === lang);
+    if (edition) location.replace(edition.href + location.hash);
+    return;
+  }
+  const shell = template.content;
+  shell.querySelector('.post-prose').replaceWith(document.querySelector('.post-prose'));
+  for (const selector of ['.site-header', '.post-shell', '.site-footer']) {
+    document.querySelector(selector).replaceWith(shell.querySelector(selector));
+  }
+  document.documentElement.lang = lang;
+  document.documentElement.dir = template.dataset.dir;
+  document.title = template.dataset.title;
+  document.querySelector('.skip-link').textContent = template.dataset.skip;
+  const feed = document.querySelector('head link[type="application/atom+xml"]');
+  if (feed) {
+    feed.href = template.dataset.feed;
+    feed.title = template.dataset.feedTitle;
+  }
+})();
+</script>

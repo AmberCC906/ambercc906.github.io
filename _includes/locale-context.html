@@ -1,4 +1,4 @@
-{% assign page_lang = page.lang | default: site.locale %}
+{% assign page_lang = include.ui | default: page.lang | default: site.locale %}
 {% assign locale = site.data.locales[page_lang] %}
 {% assign language = site.data.navigation.languages | where: "lang", page_lang | first %}
 {% assign local_pages = site.pages | where: "lang", page_lang %}

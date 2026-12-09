@@ -67,7 +67,10 @@ Dir.mktmpdir("blog-build") do |dir|
   check(en_rows[1].at_css(".blog-meta").text.include?("Chinese") && en_rows[1].at_css("h3 a")["hreflang"] == "zh-CN", "Chinese fallback label")
   check(zh.css("[data-post]").last.at_css(".blog-meta").text.include?("英文"), "English fallback label")
   paths = zh.css("[data-post] h3 a").map { |link| URI.parse(link["href"]).path }
-  en_paths = en_rows.map { |row| row.at_css("h3 a")["href"] }
+  en_links = en_rows.map { |row| row.at_css("h3 a")["href"] }
+  en_paths = en_links.map { |href| URI.parse(href).path }
+  check(en_links[1] == paths[1] + "?ui=en", "keep the English interface for Chinese text")
+  check(zh.css("[data-post] h3 a").last["href"] == paths.last + "?ui=zh-CN", "keep the Chinese interface for English text")
   check(paths == ["/blog/2025/06/second/", "/blog/2025/05/first/", "/blog/2024/02/solo/"], "source permalinks")
   check(en_paths == ["/en/blog/translated/", *paths.drop(1)], "preferred and fallback links")
   {"year-archive" => paths, "en/blog" => en_paths}.each do |archive, links|
@@ -80,12 +83,17 @@ Dir.mktmpdir("blog-build") do |dir|
   original_url = post.at_css('link[rel="canonical"]')["href"]
   check([post, translation].all? { |doc| doc.at_css("[data-post-views]")["data-post-views"] == original_url }, "shared counter URL")
   check(translation.at_css('link[rel="canonical"]')["href"] != original_url, "translation canonical URL")
-  picker = read.call(paths[1]).at_css(".language-picker a[hreflang='en']")
-  check(URI.parse(picker["href"]).path == "/en/blog/" && picker.at_css("small"), "switch from untranslated post")
+  fallback = read.call(paths[1])
+  picker = fallback.at_css(".language-picker a[hreflang='en']")
+  check(picker["href"] == en_links[1], "language switch stays on the article")
+  english = fallback.at_css('template[data-post-ui="en"]')
+  check(english && english.at_css(".back-to-blog")["href"] == "/en/blog/" && english.at_css(".back-to-blog").text.include?("Blog"), "localized reader controls")
+  check(english.at_css(".language-picker a[aria-current='true']")["hreflang"] == "en", "selected interface language")
+  check(fallback.at_css(".post-prose")["lang"] == "zh-CN" && english.at_css(".post-prose").text.strip.empty?, "original article body rendered once")
   check(post.css("h1").map(&:text) == ["第二篇"], "article heading")
   check(post.at_css(".post-prose pre code") && post.at_css(".post-prose img"), "Markdown rendering")
   check(post.at_css("a[hreflang='en']")["href"].include?("/translated/"), "switch to translation")
-  check(post.css(".post-neighbors a, .post-related a").map { |a| a["href"] }.uniq == paths.drop(1), "catalog navigation")
+  check(post.css(".post-neighbors a, .post-related a").map { |a| URI.parse(a["href"]).path }.uniq == paths.drop(1), "catalog navigation")
   check(post.at_css("script[src*='blog-views']") && post.at_css("[data-post-views][hidden]"), "counter hook")
   check(zh.css("script[src*='blog-views']").empty?, "archive must not record individual reads")
   check(post.at_css("link[href*='blog-code.css']") && post.at_css("link[href*='profile.css']"), "post-specific styles")

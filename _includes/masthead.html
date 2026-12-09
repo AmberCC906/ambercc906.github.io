@@ -24,25 +24,29 @@
           </svg>
         </summary>
         <ul class="language-list" aria-label="{{ locale.ui.choose_language | escape }}">
+          {% if page.collection == 'posts' %}
+            {% include blog-work.html entry=page %}
+            {% assign picker_original = work_original %}
+          {% endif %}
           {% for version in site.data.navigation.languages %}
             {% assign match = translations | where: "lang", version.lang | first %}
-            {% if version.lang == page_lang %}{% assign match = page %}{% endif %}
+            {% if version.lang == page.lang %}{% assign match = page %}{% endif %}
             {% assign destination = match %}
+            {% assign destination_query = nav_version %}
             {% unless destination %}
-              {% assign section = 'home' %}
-              {% assign fallback_label = locale.ui.language_home %}
               {% if page.collection == 'posts' %}
-                {% assign section = 'blog' %}
-                {% assign fallback_label = locale.ui.language_blog %}
+                {% assign destination = picker_original %}
+                {% assign destination_query = version.lang | url_encode | prepend: '?ui=' %}
+              {% else %}
+                {% assign destination = site.pages | where: "lang", version.lang | where: "translation_key", "home" | first %}
               {% endif %}
-              {% assign destination = site.pages | where: "lang", version.lang | where: "translation_key", section | first %}
             {% endunless %}
             {% if destination %}
               <li>
-                <a href="{{ destination.url | relative_url | append: nav_version | escape }}" hreflang="{{ version.lang }}"{% if match and copy %} data-same-section{% endif %}{% if version.lang == page_lang %} aria-current="true"{% endif %}>
+                <a href="{{ destination.url | relative_url | append: destination_query | escape }}" hreflang="{{ version.lang }}"{% if match and copy %} data-same-section{% endif %}{% if version.lang == page_lang %} aria-current="true"{% endif %}>
                   <span>
                     <span lang="{{ version.lang }}" dir="{{ version.dir | default: 'ltr' }}">{{ version.label | escape }}</span>
-                    {% unless match %}<small>{{ fallback_label | escape }}</small>{% endunless %}
+                    {% unless match or page.collection == 'posts' %}<small>{{ locale.ui.language_home | escape }}</small>{% endunless %}
                   </span>
                   {% if version.lang == page_lang %}
                     <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 8 3 3 7-7"/></svg>

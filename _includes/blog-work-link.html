@@ -1,2 +1,2 @@
 {%- include blog-work.html entry=include.entry -%}
-<a href="{{ work_post.url | relative_url }}" hreflang="{{ work_post.lang | escape }}">{% if include.caption %}<small>{{ include.caption | escape }}</small>{% endif %}<span lang="{{ work_post.lang | escape }}">{{ work_post.title | escape }}</span>{% if work_language_label %} ({{ work_language_label | escape }}){% endif %}</a>
+<a href="{{ work_href | escape }}" hreflang="{{ work_post.lang | escape }}">{% if include.caption %}<small>{{ include.caption | escape }}</small>{% endif %}<span lang="{{ work_post.lang | escape }}">{{ work_post.title | escape }}</span>{% if work_language_label %} ({{ work_language_label | escape }}){% endif %}</a>

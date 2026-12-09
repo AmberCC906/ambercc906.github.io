@@ -1,0 +1,11 @@
+{% for ui in site.data.navigation.languages %}
+  {% assign available = translations | where: 'lang', ui.lang | first %}
+  {% if ui.lang == page.lang or available %}{% continue %}{% endif %}
+  {% include locale-context.html ui=ui.lang %}
+  <template data-post-ui="{{ ui.lang | escape }}" data-dir="{{ language.dir | default: 'ltr' }}" data-skip="{{ locale.ui.skip | escape }}" data-feed="{{ feed_url | relative_url }}" data-feed-title="{{ locale.site_title | escape }} RSS" data-title="{{ page.title | escape }} {{ site.title_separator | escape }} {{ locale.person.name | escape }}">
+    {% include masthead.html %}
+    {% include blog-reader-shell.html alternate="yes" %}
+    <footer class="site-footer">{% include footer.html %}</footer>
+  </template>
+{% endfor %}
+{% include locale-context.html %}

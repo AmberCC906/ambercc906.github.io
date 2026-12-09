@@ -9,7 +9,7 @@
       <span>{{ blog.categories[category] | escape }}</span>
       {% if work_language_label %}<span>{{ work_language_label | escape }}</span>{% endif %}
     </div>
-    <h3 lang="{{ post.lang | escape }}"><a hreflang="{{ post.lang | escape }}" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+    <h3 lang="{{ post.lang | escape }}"><a hreflang="{{ post.lang | escape }}" href="{{ work_href | escape }}">{{ post.title | escape }}</a></h3>
     {% unless summary == empty %}<p lang="{{ post.lang | escape }}">{{ summary | escape_once }}</p>{% endunless %}
   </div>
   {% if post.header.image %}{% include blog-image.html image=post.header.image thumbnail=true %}{% endif %}

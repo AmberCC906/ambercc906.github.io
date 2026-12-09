@@ -32,7 +32,7 @@ I’m Runchi Li (李润驰, AmberCC), a safety engineering undergraduate at Shan
 3. 复制现有语言的首页、博客、站点地图、404 和订阅源入口，为它们设置新的 `lang` 和 `permalink`。译本沿用相同的 `translation_key` 和布局，旧语言的 `redirect_from` 只保留在原入口。
 4. 运行 `ruby scripts/check_locales.rb`。本地预览使用 `bundle install` 和 `bundle exec jekyll serve`。运行 `bundle exec jekyll build` 后可用 `bundle exec ruby scripts/check_rendered_site.rb _site` 核对实际生成的导航、语言链接和人物搜索标记。
 
-博客文章放在 `_posts/`，默认中文。其他语言在文件头写明 `lang`，同一篇文章的各译本再设置相同的 `translation_key`。各语言的文章列表和订阅源每篇收录一次，优先展示当前语言的译本，缺少译本时链接到原文。列表会标出原文的语言。文章页的语言菜单可直达译本，缺少译本时通往对应语言的文章列表。
+博客文章放在 `_posts/`，默认中文。其他语言在文件头写明 `lang`，同一篇文章的各译本再设置相同的 `translation_key`。各语言的文章列表和订阅源每篇收录一次，优先展示当前语言的译本，缺少译本时链接到原文。列表会标出原文的语言。文章页的语言菜单优先直达译本。缺少译本时，以原文固定地址加 `?ui=界面语言` 打开，保留所选语言的导航、文章工具和返回列表入口。
 
 ### 发布博客文章
 

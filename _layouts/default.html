@@ -19,6 +19,7 @@ layout: compress
       {% include footer.html %}
     </footer>
     {% include footer/custom.html %}
+    {% if page.layout == 'blog-post' %}{% include blog-ui-templates.html %}{% endif %}
     {% include scripts.html %}
   </body>
 </html>

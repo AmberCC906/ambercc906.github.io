@@ -17,7 +17,7 @@
   <entry xml:lang="{{ post.lang | xml_escape }}">
     <id>{{ entry.url | absolute_url | xml_escape }}</id>
     <title>{{ post.title | smartify | strip_html | xml_escape }}</title>
-    <link href="{{ post.url | absolute_url | xml_escape }}"/>
+    <link href="{{ post.url | absolute_url | append: ui_query | xml_escape }}"/>
     <updated>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</updated>
     <summary type="html">{{ post.excerpt | xml_escape }}</summary>
     <content type="html" xml:base="{{ post.url | absolute_url | xml_escape }}">{{ post.content | xml_escape }}</content>
