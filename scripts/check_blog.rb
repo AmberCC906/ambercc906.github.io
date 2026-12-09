@@ -48,8 +48,10 @@ Dir.mktmpdir("blog-build") do |dir|
     POST
   end
 
-  options = Jekyll.configuration("config" => File.join(source, "_config.yml"), "source" => source, "destination" => build)
-  Jekyll::Site.new(options).process
+  Dir.chdir(source) do
+    options = Jekyll.configuration("source" => source, "destination" => build)
+    Jekyll::Site.new(options).process
+  end
   read = ->(path) { Nokogiri::HTML5(File.read(File.join(build, path, "index.html"))) }
   zh = read.call("year-archive")
   en = read.call("en/blog")
