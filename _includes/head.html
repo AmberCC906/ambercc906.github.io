@@ -28,3 +28,10 @@
 {% if layout.personal_site_page %}{% assign stylesheet = '/assets/css/profile.css' %}{% else %}{% assign stylesheet = '/assets/css/main.css' %}{% endif %}
 {% assign css_revision = site.github.build_revision | default: '2' | slice: 0, 12 %}
 <link rel="stylesheet" href="{{ stylesheet | relative_url }}?v={{ css_revision | escape }}">
+
+{% if page.layout == 'blog-archive' or page.layout == 'blog-post' %}
+  <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}?v={{ css_revision }}">
+  {% if page.layout == 'blog-post' and content contains 'class="highlight' %}
+    <link rel="stylesheet" href="{{ '/assets/css/blog-code.css' | relative_url }}?v={{ css_revision }}">
+  {% endif %}
+{% endif %}

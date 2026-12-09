@@ -1,0 +1,76 @@
+(() => {
+  const reader = document.querySelector('[data-reader]');
+  if (!reader) return;
+  const prose = reader.querySelector('.post-prose');
+  const progress = document.querySelector('.post-progress');
+  const bar = progress.firstElementChild;
+  const header = document.querySelector('.site-header');
+  let scheduled = false;
+  function paint() {
+    scheduled = false;
+    const distance = prose.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
+    progress.hidden = distance <= 0;
+    progress.style.top = header.offsetHeight + 'px';
+    bar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, window.scrollY / Math.max(1, distance))) + ')';
+  }
+  function schedule() {
+    if (!scheduled) { scheduled = true; requestAnimationFrame(paint); }
+  }
+  window.addEventListener('scroll', schedule, {passive: true});
+  window.addEventListener('resize', schedule);
+  if (window.ResizeObserver) new ResizeObserver(schedule).observe(reader);
+  paint();
+
+  function enableCopy(button, getText) {
+    const label = button.textContent;
+    let timer;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(getText());
+        button.textContent = reader.dataset.copied;
+        clearTimeout(timer);
+        timer = setTimeout(() => { button.textContent = label; }, 1400);
+      } catch { window.prompt(label, getText()); }
+    });
+    button.hidden = false;
+  }
+  const copyLink = reader.querySelector('[data-copy-link]');
+  enableCopy(copyLink, () => document.querySelector('link[rel="canonical"]').href);
+  for (const pre of prose.querySelectorAll('pre')) {
+    const block = document.createElement('div');
+    block.className = 'post-code';
+    pre.before(block);
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.textContent = reader.dataset.copy;
+    block.append(copy, pre);
+    enableCopy(copy, () => pre.textContent);
+  }
+
+  if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
+  const dialog = document.createElement('dialog');
+  dialog.className = 'post-lightbox';
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.textContent = reader.dataset.close;
+  const full = document.createElement('img');
+  dialog.append(close, full);
+  dialog.addEventListener('click', event => { if (event.target !== full) dialog.close(); });
+  for (const img of reader.querySelectorAll('.post-prose img, .post-cover')) {
+    if (img.closest('a, button')) continue;
+    const image = img.closest('picture') || img;
+    const zoom = document.createElement('button');
+    zoom.type = 'button';
+    zoom.className = 'post-zoom';
+    zoom.setAttribute('aria-label', [reader.dataset.zoom, img.alt].filter(Boolean).join(' · '));
+    image.before(zoom);
+    zoom.append(image);
+    zoom.addEventListener('click', () => {
+      if (!dialog.isConnected) document.body.append(dialog);
+      full.src = img.currentSrc || img.src;
+      full.alt = img.alt;
+      dialog.setAttribute('aria-label', img.alt || reader.dataset.zoom);
+      dialog.showModal();
+    });
+  }
+})();

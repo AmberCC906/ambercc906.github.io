@@ -1,19 +1,46 @@
 ---
 layout: site-page
 ---
-
-{% assign blog = site.data.locales[page.lang].pages.blog %}
-<p class="article-intro">{{ blog.description | escape }}</p>
-{% assign current_year = "" %}
-{% for post in site.posts %}
-  {% assign post_lang = post.lang | default: site.locale %}
-  {% unless post_lang == page.lang %}{% continue %}{% endunless %}
-  {% assign year = post.date | date: "%Y" %}
-  {% if year != current_year %}
-    <h2 class="archive__subtitle">{{ year }}</h2>
-    {% assign current_year = year %}
+{% include locale-context.html %}
+{% assign blog = locale.pages.blog %}
+{% assign posts = site.posts | where: "lang", page.lang %}
+{% assign pinned = posts | where: "pinned", true %}
+{% assign years = posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% assign search_page = local_pages | where: "layout", "blog-search" | first %}
+<div class="blog-archive" data-archive data-index="{{ search_page.url | relative_url }}?v={{ site.github.build_revision | slice: 0, 12 }}">
+  <div class="archive-tools">
+    <div class="archive-categories" data-categories hidden>
+      <button type="button" value="" aria-pressed="true">{{ blog.all }}</button>
+      {% for category in blog.categories %}
+        <button type="button" value="{{ category[0] | escape }}" aria-pressed="false">{{ category[1] | escape }}</button>
+      {% endfor %}
+    </div>
+    <a class="blog-rss" href="{{ feed_url | relative_url }}">{{ blog.subscribe }}</a>
+  </div>
+  {% if posts.size > 0 %}
+    <div class="archive-search" data-search-tools hidden>
+      <input type="search" aria-label="{{ blog.search }}" placeholder="{{ blog.search }}" data-search>
+      <select aria-label="{{ blog.year }}" data-year>
+        <option value="">{{ blog.all_years }}</option>
+        {% for year in years %}<option>{{ year.name }}</option>{% endfor %}
+      </select>
+    </div>
+    {% if pinned.size > 0 %}
+      <section data-group><h2>{{ blog.pinned }}</h2>
+        {% for post in pinned %}{% include blog-row.html %}{% endfor %}
+      </section>
+    {% endif %}
+    {% for year in years %}
+      {% assign ordinary = year.items | where_exp: "post", "post.pinned != true" %}
+      {% if ordinary.size > 0 %}
+        <section data-group><h2>{{ year.name }}</h2>
+          {% for post in ordinary %}{% include blog-row.html %}{% endfor %}
+        </section>
+      {% endif %}
+    {% endfor %}
+    <p class="blog-empty" data-no-results role="status" hidden>{{ blog.no_results }}</p>
+  {% else %}
+    <p class="blog-empty">{{ blog.empty }}</p>
   {% endif %}
-  {% include archive-single.html %}
-{% endfor %}
-{% if current_year == "" %}<p class="utility-link">{{ blog.empty | escape }}</p>{% endif %}
+</div>
 {{ content }}

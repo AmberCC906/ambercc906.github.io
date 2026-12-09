@@ -1,0 +1,33 @@
+{% assign edition_posts = site.posts | where: 'lang', page_lang %}
+{% assign newer = nil %}
+{% assign older = nil %}
+{% assign found_current = false %}
+{% for candidate in edition_posts %}
+  {% if candidate.url == page.url %}
+    {% assign found_current = true %}
+  {% elsif found_current %}
+    {% assign older = candidate %}{% break %}
+  {% else %}
+    {% assign newer = candidate %}
+  {% endif %}
+{% endfor %}
+{% if newer or older %}
+  <nav class="post-neighbors" aria-label="{{ blog.more }}">
+    {% if older %}<a href="{{ older.url | relative_url }}"><small>{{ blog.older }}</small>{{ older.title | escape }}</a>{% endif %}
+    {% if newer %}<a href="{{ newer.url | relative_url }}"><small>{{ blog.newer }}</small>{{ newer.title | escape }}</a>{% endif %}
+  </nav>
+{% endif %}
+{% assign matches = 0 %}
+{% capture related %}
+  {% for candidate in edition_posts %}
+    {% if candidate.url == page.url %}{% continue %}{% endif %}
+    {% for tag in page.tags %}
+      {% if candidate.tags contains tag %}
+        <li><a href="{{ candidate.url | relative_url }}">{{ candidate.title | escape }}</a></li>
+        {% assign matches = matches | plus: 1 %}{% break %}
+      {% endif %}
+    {% endfor %}
+    {% if matches == 3 %}{% break %}{% endif %}
+  {% endfor %}
+{% endcapture %}
+{% if matches > 0 %}<section class="post-related"><h2>{{ blog.related }}</h2><ul>{{ related }}</ul></section>{% endif %}

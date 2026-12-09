@@ -1,0 +1,4 @@
+{% assign image_src = include.image %}
+{% assign prefix = image_src | slice: 0 %}
+{% unless image_src contains '://' or prefix == '/' %}{% assign image_src = image_src | prepend: '/images/' %}{% endunless %}
+<img src="{{ image_src | relative_url | escape }}" alt="{% unless include.thumbnail %}{{ page.header.image_description | escape }}{% endunless %}" decoding="async"{% if include.thumbnail %} loading="lazy" class="blog-thumb"{% else %} class="post-cover"{% endif %}>

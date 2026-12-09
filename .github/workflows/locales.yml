@@ -11,6 +11,7 @@ on:
       - '_includes/**'
       - '_sass/**'
       - 'assets/css/**'
+      - 'assets/js/blog-*.js'
       - 'Gemfile'
       - 'scripts/check_*.rb'
       - '.github/workflows/locales.yml'
@@ -24,6 +25,7 @@ on:
       - '_includes/**'
       - '_sass/**'
       - 'assets/css/**'
+      - 'assets/js/blog-*.js'
       - 'Gemfile'
       - 'scripts/check_*.rb'
       - '.github/workflows/locales.yml'
@@ -46,3 +48,6 @@ jobs:
           JEKYLL_ENV: production
           PAGES_REPO_NWO: ${{ github.repository }}
       - run: bundle exec ruby scripts/check_rendered_site.rb _site
+      - run: bundle exec ruby scripts/check_blog.rb
+        env:
+          PAGES_REPO_NWO: ${{ github.repository }}

@@ -83,9 +83,32 @@ pages:
         title: 机器学习 (Machine Learning)
         detail: Zhi-Hua Zhou · Chinese edition
   blog:
-    title: AmberCC’s blog
-    description: I’m Runchi Li. I write here as AmberCC and host this blog on GitHub Pages. My GitHub username is AmberCC906.
-    empty: No published posts yet.
+    title: Blog
+    description: Essays and blog posts by Runchi Li (AmberCC).
+    empty: No posts published yet.
+    all: All
+    subscribe: RSS feed
+    search: Search titles, tags or text
+    year: Filter by year
+    all_years: All years
+    pinned: Pinned
+    no_results: No matching posts.
+    updated: Updated
+    tags: Tags
+    views: views
+    top: Back to top
+    copy_link: Copy link
+    copy_code: Copy code
+    copied: Copied
+    zoom: Enlarge image
+    close: Close
+    more: Post navigation
+    older: Older post
+    newer: Newer post
+    related: Related posts
+    date_short: "%b %-d"
+    categories:
+      essays: Essays
   sitemap:
     title: Sitemap
     description: Browse the sections and language editions of Runchi Li’s personal website.

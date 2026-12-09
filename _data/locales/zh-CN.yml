@@ -83,9 +83,32 @@ pages:
         title: 《机器学习》
         detail: 周志华 著
   blog:
-    title: AmberCC 的博客
-    description: 我是李润驰。这个博客用 AmberCC 署名，托管在 GitHub Pages 上。我的 GitHub 用户名是 AmberCC906。
+    title: 博客文章
+    description: 李润驰（AmberCC）的个人博客文章与杂谈。
     empty: 暂无公开文章。
+    all: 全部
+    subscribe: 订阅 RSS
+    search: 搜索标题、标签或正文
+    year: 按年份筛选
+    all_years: 全部年份
+    pinned: 置顶
+    no_results: 没有找到符合条件的文章。
+    updated: 更新于
+    tags: 标签
+    views: 次浏览
+    top: 返回顶部
+    copy_link: 复制链接
+    copy_code: 复制代码
+    copied: 已复制
+    zoom: 放大图片
+    close: 关闭
+    more: 文章导航
+    older: 上一篇
+    newer: 下一篇
+    related: 相关文章
+    date_short: "%m-%d"
+    categories:
+      essays: 杂谈
   sitemap:
     title: 站点地图
     description: 浏览李润驰个人主页的各个栏目与语言版本。

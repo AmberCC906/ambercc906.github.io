@@ -295,12 +295,10 @@ defaults:
       path: ""
       type: posts
     values:
-      layout: single
-      author_profile: true
-      read_time: true
-      comments: true
-      share: true
-      related: true
+      layout: blog-post
+      blog_category: essays
+      permalink: /blog/:year/:month/:slug/
+      comments: false
   # _pages
   - scope:
       path: ""

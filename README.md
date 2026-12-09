@@ -34,7 +34,25 @@ I’m Runchi Li (李润驰, AmberCC), a safety engineering undergraduate at Shan
 
 博客文章放在 `_posts/`，默认中文。其他语言在文件头写明 `lang`，同一篇文章的各译本再设置相同的 `translation_key`。语言菜单优先打开对应译本，缺少译本时会标明该选项通往相应语言的首页。各语言的博客和订阅源按 `lang` 筛选，原有的 `/feed.xml` 仍可订阅全站文章。
 
-公式页会自动加载 MathJax。通过脚本动态插入公式的页面可在文件头设置 `mathjax: true`。常用页面采用轻量样式，沿用学术模板的文章和集合继续使用完整主题。
+### 发布博客文章
+
+在 `_posts/YYYY-MM-DD-short-title.md` 中写 Markdown。发布日取自文件名，默认使用中文和「杂谈」分类。最小文件头如下：
+
+```yaml
+---
+title: 文章标题
+description: 在文章列表和分享预览中显示的一句话摘要。
+tags: [随笔]
+---
+```
+
+可选字段有 `pinned: true`（置顶）、`last_modified_at: YYYY-MM-DD`（实际修订日期）、`header.image` 与 `header.image_description`（封面与替代文字）。插图可以直接用 Markdown，可通过 Kramdown 属性添加 `{:loading="lazy" width="..." height="..."}`。默认文章网址为 `/blog/年/月/文件名短标题/`。调整标签或 `blog_category` 不会改变链接。改动文件名或日期时用 `permalink` 保留旧地址。英文译文设置 `lang: en`、自己的固定地址（如 `/en/blog/my-essay/`）以及与原文一致的 `translation_key`。
+
+增加分类时，在各语言的 `pages.blog.categories` 添加相同的分类键，再在文章中用 `blog_category` 指定。新语言还需增加一份 `layout: blog-search` 的 JSON 入口。搜索仅在输入关键词后获取当前语言的正文索引。前后篇与同标签推荐都限定为当前语言。
+
+文章页使用不蒜子的公开单页 PV 计数，按规范文章地址记录。刷新也计入浏览次数。列表、预览副本和故障状态不会显示代填数字。无需账号或密钥。
+
+公式页会自动加载 MathJax。通过脚本动态插入公式的页面可在文件头设置 `mathjax: true`。常用页面采用轻量样式，博客文章按内容加载代码高亮和数学排版，学术模板的集合继续使用完整主题。
 
 模板示例保留在原路径。公开范围由 `_config.yml` 的 `exclude` 控制。可按需启用栏目，并将其加入导航。
 

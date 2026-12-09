@@ -4,7 +4,7 @@ personal_site_page: true
 ---
 
 {% include locale-context.html %}
-<main class="site-grid site-width{% if is_home %} site-grid--about{% endif %}">
+<main class="site-grid site-width{% if is_home %} site-grid--about{% elsif page.layout == "blog-archive" %} site-grid--blog{% endif %}">
   <aside class="profile-rail" aria-label="{{ locale.person.name | escape }}">
     {% include author-profile.html %}
   </aside>

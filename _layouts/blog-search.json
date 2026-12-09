@@ -1,0 +1,8 @@
+---
+layout: null
+---
+{% assign posts = site.posts | where: 'lang', page.lang %}
+{
+{% for post in posts %}{{ post.url | relative_url | jsonify }}: {{ post.content | strip_html | normalize_whitespace | jsonify }}{% unless forloop.last %},{% endunless %}
+{% endfor %}
+}

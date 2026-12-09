@@ -1,0 +1,10 @@
+/* Rouge tokens; loaded only on posts containing highlighted code. */
+.highlight :is(.k,.kd,.kn,.kp,.kr,.kt,.kc,.ow) { color: #813d87; }
+.highlight :is(.s,.s1,.s2,.sb,.sc,.sd,.se,.sh,.si,.sr,.ss,.sx) { color: #17653d; }
+.highlight :is(.m,.mi,.mf,.mh,.mo,.il) { color: #864700; }
+.highlight :is(.nc,.nf,.nb,.nt) { color: #195c99; }
+.highlight :is(.c,.c1,.cm,.cp,.cs) { color: var(--muted); font-style: italic; }
+[data-theme="dark"] .highlight :is(.k,.kd,.kn,.kp,.kr,.kt,.kc,.ow) { color: #e4a8e8; }
+[data-theme="dark"] .highlight :is(.s,.s1,.s2,.sb,.sc,.sd,.se,.sh,.si,.sr,.ss,.sx) { color: #9cdbb6; }
+[data-theme="dark"] .highlight :is(.m,.mi,.mf,.mh,.mo,.il) { color: #efbd84; }
+[data-theme="dark"] .highlight :is(.nc,.nf,.nb,.nt) { color: #a3ccf7; }
