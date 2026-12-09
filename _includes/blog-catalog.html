@@ -1,0 +1,7 @@
+{%- assign works = site.posts | group_by_exp: 'item', 'item.translation_key | default: item.url' -%}
+{%- assign originals = '' | split: '' -%}
+{%- for work in works -%}
+  {%- include blog-work.html versions=work.items -%}
+  {%- assign originals = originals | push: work_original -%}
+{%- endfor -%}
+{%- assign originals = originals | sort: 'date' | reverse -%}

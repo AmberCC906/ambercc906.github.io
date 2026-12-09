@@ -5,7 +5,8 @@ personal_site_page: true
 {% include locale-context.html %}
 {% assign blog = locale.pages.blog %}
 {% assign archive = local_pages | where: 'translation_key', 'blog' | first %}
-{% assign category = page.blog_category | default: 'essays' %}
+{% include blog-work.html entry=page %}
+{% assign category = work_original.blog_category | default: 'essays' %}
 <main class="post-shell" data-reader data-copy="{{ blog.copy_code }}" data-copied="{{ blog.copied }}" data-zoom="{{ blog.zoom }}" data-close="{{ blog.close }}">
   <article class="blog-post">
     <header class="post-heading">
@@ -17,7 +18,7 @@ personal_site_page: true
         <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: site.blog_date_format }}</time>
         {% assign modified = page.last_modified_at | default: page.modified %}
         {% if modified %}<span>{{ blog.updated }} <time datetime="{{ modified | date_to_xmlschema }}">{{ modified | date: site.blog_date_format }}</time></span>{% endif %}
-        <span data-post-views hidden><span></span> {{ blog.views }}</span>
+        <span data-post-views="{{ work_original.url | replace: '/index.html', '/' | absolute_url | escape }}" hidden><span></span> {{ blog.views }}</span>
       </div>
     </header>
     {% if page.header.image %}{% include blog-image.html image=page.header.image %}{% endif %}
@@ -33,6 +34,6 @@ personal_site_page: true
     <a href="{{ feed_url | relative_url }}">{{ blog.subscribe }}</a>
     <a href="#site-content">{{ blog.top }} ↑</a>
   </div>
-  {% include blog-neighbors.html %}
+  {% include blog-neighbors.html current=work_original %}
 </main>
 <div class="post-progress" aria-hidden="true" hidden><span></span></div>

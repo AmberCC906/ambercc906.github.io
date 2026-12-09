@@ -3,6 +3,7 @@ title: "再见了，麻枝准"
 lang: zh-CN
 blog_category: essays
 translation_key: farewell-jun-maeda
+original: true
 ---
 
 初闻麻枝准老师逝世消息之时，心情复杂到近乎迟钝。10月份得知麻枝准患癌的消息，看着他一直岌岌可危的身体状态，很多人其实已经在心底悄悄做了准备。但是当这一天真的如此之快的来临时，我们还是无不感到悲怆与扼腕。

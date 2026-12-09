@@ -8,6 +8,7 @@ ui:
   navigation: Main navigation
   skip: Skip to content
   choose_language: Choose language
+  language_blog: Go to the blog in this language
   language_home: Go to this language’s homepage
   appearance: Switch color theme
   profile_links: Profile links
@@ -106,6 +107,9 @@ pages:
     older: Older post
     newer: Newer post
     related: Related posts
+    language_names:
+      zh-CN: Chinese
+      en: English
     categories:
       essays: Essays
   sitemap:

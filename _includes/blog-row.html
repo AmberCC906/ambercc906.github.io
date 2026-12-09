@@ -1,13 +1,16 @@
+{% include blog-work.html entry=include.entry %}
+{% assign post = work_post %}
 {% assign summary = post.description | default: post.excerpt | strip_html | strip | truncate: 190 %}
-{% assign category = post.blog_category | default: 'essays' %}
-<article class="blog-row" data-post data-category="{{ category | escape }}" data-year="{{ post.date | date: '%Y' }}" data-tags="{{ post.tags | join: ' ' | escape }}">
+{% assign category = work_original.blog_category | default: 'essays' %}
+<article class="blog-row" data-post data-category="{{ category | escape }}" data-year="{{ work_original.date | date: '%Y' }}" data-tags="{{ post.tags | join: ' ' | escape }}">
   <div>
     <div class="blog-meta">
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: site.blog_date_format }}</time>
+      <time datetime="{{ work_original.date | date_to_xmlschema }}">{{ work_original.date | date: site.blog_date_format }}</time>
       <span>{{ blog.categories[category] | escape }}</span>
+      {% if work_language_label %}<span>{{ work_language_label | escape }}</span>{% endif %}
     </div>
-    <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-    {% unless summary == empty %}<p>{{ summary | escape_once }}</p>{% endunless %}
+    <h3 lang="{{ post.lang | escape }}"><a hreflang="{{ post.lang | escape }}" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+    {% unless summary == empty %}<p lang="{{ post.lang | escape }}">{{ summary | escape_once }}</p>{% endunless %}
   </div>
   {% if post.header.image %}{% include blog-image.html image=post.header.image thumbnail=true %}{% endif %}
 </article>

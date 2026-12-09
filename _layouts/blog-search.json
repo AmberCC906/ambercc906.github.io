@@ -1,8 +1,15 @@
 ---
 layout: null
 ---
-{% assign posts = site.posts | where: 'lang', page.lang %}
+{%- include blog-catalog.html -%}
 {
-{% for post in posts %}{{ post.url | relative_url | jsonify }}: {{ post.content | strip_html | normalize_whitespace | jsonify }}{% unless forloop.last %},{% endunless %}
+{% for entry in originals %}
+  {%- include blog-work.html entry=entry -%}
+  {%- capture searchable -%}
+    {% for version in work_versions %}
+      {{ version.title }} {{ version.tags | join: ' ' }} {{ version.description }} {{ version.content | strip_html }}
+    {% endfor %}
+  {%- endcapture -%}
+  {{ work_post.url | relative_url | jsonify }}: {{ searchable | normalize_whitespace | jsonify }}{% unless forloop.last %},{% endunless %}
 {% endfor %}
 }

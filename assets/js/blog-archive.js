@@ -1,6 +1,7 @@
 (() => {
   const archive = document.querySelector('[data-archive]');
   if (!archive) return;
+  const editionLinks = document.querySelectorAll('.language-picker a[data-same-section]');
   const categories = archive.querySelector('[data-categories]');
   const buttons = Array.from(categories.querySelectorAll('button'));
   const search = archive.querySelector('[data-search]');
@@ -32,7 +33,17 @@
     if (empty) empty.hidden = rows.some(row => !row.element.hidden) || Boolean(words.length && pending);
   }
 
+  function withFilters(href) {
+    const url = new URL(href);
+    for (const [key, value] of [['category', category], ['year', year?.value], ['q', search?.value.trim()]]) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    return url.href;
+  }
+
   function update() {
+    for (const link of editionLinks) link.href = withFilters(link.href);
     if (search?.value.trim() && !index && !pending && archive.dataset.index) {
       pending = fetch(archive.dataset.index)
         .then(response => { if (!response.ok) throw Error(); return response.json(); })
@@ -52,12 +63,8 @@
   }
 
   function save(push) {
-    const url = new URL(location.href);
-    for (const [key, value] of [['category', category], ['year', year?.value], ['q', search?.value.trim()]]) {
-      if (value) url.searchParams.set(key, value);
-      else url.searchParams.delete(key);
-    }
-    if (url.href !== location.href) history[push ? 'pushState' : 'replaceState'](null, '', url);
+    const href = withFilters(location.href);
+    if (href !== location.href) history[push ? 'pushState' : 'replaceState'](null, '', href);
     update();
   }
   buttons.forEach(button => button.addEventListener('click', () => { category = button.value; save(true); }));

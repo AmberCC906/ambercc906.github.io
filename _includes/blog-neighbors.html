@@ -1,9 +1,9 @@
-{% assign edition_posts = site.posts | where: 'lang', page_lang %}
+{% include blog-catalog.html %}
 {% assign newer = nil %}
 {% assign older = nil %}
 {% assign found_current = false %}
-{% for candidate in edition_posts %}
-  {% if candidate.url == page.url %}
+{% for candidate in originals %}
+  {% if candidate.url == include.current.url %}
     {% assign found_current = true %}
   {% elsif found_current %}
     {% assign older = candidate %}{% break %}
@@ -13,17 +13,17 @@
 {% endfor %}
 {% if newer or older %}
   <nav class="post-neighbors" aria-label="{{ blog.more }}">
-    {% if older %}<a href="{{ older.url | relative_url }}"><small>{{ blog.older }}</small>{{ older.title | escape }}</a>{% endif %}
-    {% if newer %}<a href="{{ newer.url | relative_url }}"><small>{{ blog.newer }}</small>{{ newer.title | escape }}</a>{% endif %}
+    {% if older %}{% include blog-work-link.html entry=older caption=blog.older %}{% endif %}
+    {% if newer %}{% include blog-work-link.html entry=newer caption=blog.newer %}{% endif %}
   </nav>
 {% endif %}
 {% assign matches = 0 %}
 {% capture related %}
-  {% for candidate in edition_posts %}
-    {% if candidate.url == page.url %}{% continue %}{% endif %}
-    {% for tag in page.tags %}
+  {% for candidate in originals %}
+    {% if candidate.url == include.current.url %}{% continue %}{% endif %}
+    {% for tag in include.current.tags %}
       {% if candidate.tags contains tag %}
-        <li><a href="{{ candidate.url | relative_url }}">{{ candidate.title | escape }}</a></li>
+        <li>{% include blog-work-link.html entry=candidate %}</li>
         {% assign matches = matches | plus: 1 %}{% break %}
       {% endif %}
     {% endfor %}

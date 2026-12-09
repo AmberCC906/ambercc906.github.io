@@ -1,4 +1,4 @@
-# Exercise the reading and archive templates even before the first article is published.
+# Exercise translated, untranslated and unkeyed posts without publishing fixtures.
 require "fileutils"
 require "jekyll"
 require "json"
@@ -21,9 +21,10 @@ Dir.mktmpdir("blog-build") do |dir|
   posts = File.join(source, "_posts")
   Dir.mkdir(posts)
   fixtures = [
-    ["2025-05-01-first", "zh-CN", "第一篇", "first", false],
+    ["2025-05-01-first", "zh-CN", "第一篇", nil, false],
     ["2025-06-05-second", "zh-CN", "第二篇", "pair", true],
-    ["2025-06-05-translated", "en", "Translated essay", "pair", false]
+    ["2026-06-05-translated", "en", "Translated essay", "pair", false],
+    ["2024-02-01-solo", "en", "English only", nil, false]
   ]
   fixtures.each do |name, lang, title, key, pinned|
     File.write(File.join(posts, "#{name}.md"), <<~POST)
@@ -31,14 +32,15 @@ Dir.mktmpdir("blog-build") do |dir|
       title: #{title}
       description: A brief summary
       lang: #{lang}
-      translation_key: #{key}
+      #{ "translation_key: #{key}" if key }
+      #{ "permalink: /en/blog/translated/" if title == "Translated essay" }
       pinned: #{pinned}
-      tags: [notes]
+      tags: [notes, #{lang}]
       last_modified_at: 2025-06-07
       ---
       ## Section
 
-      Searchable full text for #{key}.
+      Searchable full text for #{title} (#{lang}).
 
       ~~~ruby
       puts "notes"
@@ -55,24 +57,46 @@ Dir.mktmpdir("blog-build") do |dir|
   read = ->(path) { Nokogiri::HTML5(File.read(File.join(build, path, "index.html"))) }
   zh = read.call("year-archive")
   en = read.call("en/blog")
-  check(zh.css("[data-post] h3").map(&:text) == %w[第二篇 第一篇], "pin, chronology or duplicate")
-  check(en.css("[data-post] h3").map(&:text) == ["Translated essay"], "language membership")
+  check(zh.css("[data-post] h3").map(&:text) == ["第二篇", "第一篇", "English only"], "Chinese catalog")
+  check(en.css("[data-post] h3").map(&:text) == ["Translated essay", "第一篇", "English only"], "English catalog")
   check(zh.css("[data-categories] button").map(&:text).include?("杂谈"), "category missing")
-  index = JSON.parse(File.read(File.join(build, "year-archive/search.json")))
-  check(index.size == 2 && index.values.all? { |item| item.include?("Searchable full text") }, "full-text index")
+  check(en.at_css("section[data-group] h2").text == "Pinned", "source pin")
+  en_rows = en.css("[data-post]")
+  check(en_rows.first["data-year"] == "2025" && en_rows.first.at_css("time").text == "2025.06.05", "source date")
+  check(en_rows.all? { |row| row["data-category"] == "essays" }, "shared category")
+  check(en_rows[1].at_css(".blog-meta").text.include?("Chinese") && en_rows[1].at_css("h3 a")["hreflang"] == "zh-CN", "Chinese fallback label")
+  check(zh.css("[data-post]").last.at_css(".blog-meta").text.include?("英文"), "English fallback label")
   paths = zh.css("[data-post] h3 a").map { |link| URI.parse(link["href"]).path }
-  check(paths == ["/blog/2025/06/second/", "/blog/2025/05/first/"], "default permalink")
+  en_paths = en_rows.map { |row| row.at_css("h3 a")["href"] }
+  check(paths == ["/blog/2025/06/second/", "/blog/2025/05/first/", "/blog/2024/02/solo/"], "source permalinks")
+  check(en_paths == ["/en/blog/translated/", *paths.drop(1)], "preferred and fallback links")
+  {"year-archive" => paths, "en/blog" => en_paths}.each do |archive, links|
+    index = JSON.parse(File.read(File.join(build, archive, "search.json")))
+    check(index.keys.sort == links.sort, "#{archive} search matches archive")
+    check(["第二篇", "Translated essay"].all? { |title| index.fetch(links.first).include?("Searchable full text for #{title}") }, "search across translations")
+  end
   post = read.call(paths.first)
+  translation = read.call(en_paths.first)
+  original_url = post.at_css('link[rel="canonical"]')["href"]
+  check([post, translation].all? { |doc| doc.at_css("[data-post-views]")["data-post-views"] == original_url }, "shared counter URL")
+  check(translation.at_css('link[rel="canonical"]')["href"] != original_url, "translation canonical URL")
+  picker = read.call(paths[1]).at_css(".language-picker a[hreflang='en']")
+  check(URI.parse(picker["href"]).path == "/en/blog/" && picker.at_css("small"), "switch from untranslated post")
   check(post.css("h1").map(&:text) == ["第二篇"], "article heading")
   check(post.at_css(".post-prose pre code") && post.at_css(".post-prose img"), "Markdown rendering")
   check(post.at_css("a[hreflang='en']")["href"].include?("/translated/"), "switch to translation")
-  check(post.css(".post-neighbors a, .post-related a").map { |a| a["href"] }.uniq == [paths.last], "same-language navigation")
+  check(post.css(".post-neighbors a, .post-related a").map { |a| a["href"] }.uniq == paths.drop(1), "catalog navigation")
   check(post.at_css("script[src*='blog-views']") && post.at_css("[data-post-views][hidden]"), "counter hook")
   check(zh.css("script[src*='blog-views']").empty?, "archive must not record individual reads")
   check(post.at_css("link[href*='blog-code.css']") && post.at_css("link[href*='profile.css']"), "post-specific styles")
   check(post.css(".about-toc, #comments, .page__comments, .page__meta-readtime").empty?, "unexpected article furniture")
   schema = post.css('script[type="application/ld+json"]').map { |el| JSON.parse(el.text) }
   check(schema.any? { |s| s["@type"] == "BlogPosting" && s["dateModified"] }, "article search metadata")
-  check(File.read(File.join(build, "feed/zh-CN.xml")).include?("第二篇"), "language feed")
+  %w[zh-CN en].each do |lang|
+    feed = Nokogiri::XML(File.read(File.join(build, "feed", "#{lang}.xml"))) { |config| config.strict }
+    entries = feed.xpath("//atom:entry", "atom" => "http://www.w3.org/2005/Atom")
+    check(entries.size == 3 && entries.first.at_xpath("./*[local-name()='id']").text == original_url, "stable feed identity")
+    check(entries.map { |entry| entry.attribute_with_ns("lang", "http://www.w3.org/XML/1998/namespace")&.value } == [lang, "zh-CN", "en"], "feed languages")
+  end
   puts "Bilingual articles, archive, navigation, search index, metadata and counter hooks verified."
 end

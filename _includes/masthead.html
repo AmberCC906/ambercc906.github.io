@@ -29,14 +29,20 @@
             {% if version.lang == page_lang %}{% assign match = page %}{% endif %}
             {% assign destination = match %}
             {% unless destination %}
-              {% assign destination = site.pages | where: "lang", version.lang | where: "translation_key", "home" | first %}
+              {% assign section = 'home' %}
+              {% assign fallback_label = locale.ui.language_home %}
+              {% if page.collection == 'posts' %}
+                {% assign section = 'blog' %}
+                {% assign fallback_label = locale.ui.language_blog %}
+              {% endif %}
+              {% assign destination = site.pages | where: "lang", version.lang | where: "translation_key", section | first %}
             {% endunless %}
             {% if destination %}
               <li>
                 <a href="{{ destination.url | relative_url | append: nav_version | escape }}" hreflang="{{ version.lang }}"{% if match and copy %} data-same-section{% endif %}{% if version.lang == page_lang %} aria-current="true"{% endif %}>
                   <span>
                     <span lang="{{ version.lang }}" dir="{{ version.dir | default: 'ltr' }}">{{ version.label | escape }}</span>
-                    {% unless match %}<small>{{ locale.ui.language_home }}</small>{% endunless %}
+                    {% unless match %}<small>{{ fallback_label | escape }}</small>{% endunless %}
                   </span>
                   {% if version.lang == page_lang %}
                     <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 8 3 3 7-7"/></svg>

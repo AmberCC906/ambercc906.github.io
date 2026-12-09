@@ -1,7 +1,7 @@
 ---
 ---
 {% assign locale = site.data.locales[page.lang] -%}
-{% assign posts = site.posts | where: "lang", page.lang -%}
+{%- include blog-catalog.html -%}
 {% assign homepage = site.pages | where: "lang", page.lang | where: "translation_key", "home" | first -%}
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ page.lang }}">
@@ -11,9 +11,11 @@
   <link href="{{ homepage.url | absolute_url | xml_escape }}"/>
   <updated>{{ site.time | date_to_xmlschema }}</updated>
   <author><name>{{ locale.person.name | xml_escape }}</name></author>
-  {% for post in posts limit:10 %}
-  <entry>
-    <id>{{ post.url | absolute_url | xml_escape }}</id>
+  {% for entry in originals limit:10 %}
+  {% include blog-work.html entry=entry %}
+  {% assign post = work_post %}
+  <entry xml:lang="{{ post.lang | xml_escape }}">
+    <id>{{ entry.url | absolute_url | xml_escape }}</id>
     <title>{{ post.title | smartify | strip_html | xml_escape }}</title>
     <link href="{{ post.url | absolute_url | xml_escape }}"/>
     <updated>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</updated>

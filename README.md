@@ -32,7 +32,7 @@ I’m Runchi Li (李润驰, AmberCC), a safety engineering undergraduate at Shan
 3. 复制现有语言的首页、博客、站点地图、404 和订阅源入口，为它们设置新的 `lang` 和 `permalink`。译本沿用相同的 `translation_key` 和布局，旧语言的 `redirect_from` 只保留在原入口。
 4. 运行 `ruby scripts/check_locales.rb`。本地预览使用 `bundle install` 和 `bundle exec jekyll serve`。运行 `bundle exec jekyll build` 后可用 `bundle exec ruby scripts/check_rendered_site.rb _site` 核对实际生成的导航、语言链接和人物搜索标记。
 
-博客文章放在 `_posts/`，默认中文。其他语言在文件头写明 `lang`，同一篇文章的各译本再设置相同的 `translation_key`。语言菜单优先打开对应译本，缺少译本时会标明该选项通往相应语言的首页。各语言的博客和订阅源按 `lang` 筛选，原有的 `/feed.xml` 仍可订阅全站文章。
+博客文章放在 `_posts/`，默认中文。其他语言在文件头写明 `lang`，同一篇文章的各译本再设置相同的 `translation_key`。各语言的文章列表和订阅源每篇收录一次，优先展示当前语言的译本，缺少译本时链接到原文。列表会标出原文的语言。文章页的语言菜单可直达译本，缺少译本时通往对应语言的文章列表。
 
 ### 发布博客文章
 
@@ -46,11 +46,11 @@ tags: [随笔]
 ---
 ```
 
-可选字段有 `pinned: true`（置顶）、`last_modified_at: YYYY-MM-DD`（实际修订日期）、`header.image` 与 `header.image_description`（封面与替代文字）。插图可以直接用 Markdown，可通过 Kramdown 属性添加 `{:loading="lazy" width="..." height="..."}`。默认文章网址为 `/blog/年/月/文件名短标题/`。调整标签或 `blog_category` 不会改变链接。改动文件名或日期时用 `permalink` 保留旧地址。英文译文设置 `lang: en`、自己的固定地址（如 `/en/blog/my-essay/`）以及与原文一致的 `translation_key`。
+可选字段有 `pinned: true`（置顶）、`last_modified_at: YYYY-MM-DD`（实际修订日期）、`header.image` 与 `header.image_description`（封面与替代文字）。插图可以直接用 Markdown，可通过 Kramdown 属性添加 `{:loading="lazy" width="..." height="..."}`。默认文章网址为 `/blog/年/月/文件名短标题/`。调整标签或 `blog_category` 不会改变链接。改动文件名或日期时用 `permalink` 保留旧地址。英文译文设置 `lang: en`、自己的固定地址（如 `/en/blog/my-essay/`）以及与原文一致的 `translation_key`。在原稿中设置 `original: true`，让所有译本沿用原稿的归档日期、分类、置顶状态和浏览量。已有文章未标记原稿时，以最早发布的版本为准，同日优先站点默认语言。
 
-增加分类时，在各语言的 `pages.blog.categories` 添加相同的分类键，再在文章中用 `blog_category` 指定。新语言还需增加一份 `layout: blog-search` 的 JSON 入口。搜索仅在输入关键词后获取当前语言的正文索引。前后篇与同标签推荐都限定为当前语言。
+增加分类时，在各语言的 `pages.blog.categories` 添加相同的分类键，再在文章中用 `blog_category` 指定。新语言还需增加一份 `layout: blog-search` 的 JSON 入口。搜索在输入关键词后加载索引，涵盖原文与译本的标题、标签和正文，结果链接到当前界面优先展示的版本。可在各语言的 `pages.blog.language_names` 设置正文语言的显示名称。
 
-文章页使用不蒜子的公开单页 PV 计数，按规范文章地址记录。刷新也计入浏览次数。列表、预览副本和故障状态不会显示代填数字。无需账号或密钥。
+文章页使用不蒜子的公开单页 PV 计数，所有译本统一按原稿的固定网址计数。刷新也计入浏览次数。列表、预览副本和故障状态不会显示代填数字。无需账号或密钥。
 
 公式页会自动加载 MathJax。通过脚本动态插入公式的页面可在文件头设置 `mathjax: true`。常用页面采用轻量样式，博客文章按内容加载代码高亮和数学排版，学术模板的集合继续使用完整主题。
 

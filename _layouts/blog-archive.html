@@ -3,9 +3,9 @@ layout: site-page
 ---
 {% include locale-context.html %}
 {% assign blog = locale.pages.blog %}
-{% assign posts = site.posts | where: "lang", page.lang %}
-{% assign pinned = posts | where: "pinned", true %}
-{% assign years = posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% include blog-catalog.html %}
+{% assign pinned = originals | where: "pinned", true %}
+{% assign years = originals | group_by_exp: "post", "post.date | date: '%Y'" %}
 {% assign search_page = local_pages | where: "layout", "blog-search" | first %}
 <div class="blog-archive" data-archive data-index="{{ search_page.url | relative_url }}?v={{ site.github.build_revision | slice: 0, 12 }}">
   <div class="archive-tools">
@@ -17,7 +17,7 @@ layout: site-page
     </div>
     <a class="blog-rss" href="{{ feed_url | relative_url }}">{{ blog.subscribe }}</a>
   </div>
-  {% if posts.size > 0 %}
+  {% if originals.size > 0 %}
     <div class="archive-search" data-search-tools hidden>
       <input type="search" aria-label="{{ blog.search }}" placeholder="{{ blog.search }}" data-search>
       <select aria-label="{{ blog.year }}" data-year>
@@ -27,14 +27,14 @@ layout: site-page
     </div>
     {% if pinned.size > 0 %}
       <section data-group><h2>{{ blog.pinned }}</h2>
-        {% for post in pinned %}{% include blog-row.html %}{% endfor %}
+        {% for entry in pinned %}{% include blog-row.html entry=entry %}{% endfor %}
       </section>
     {% endif %}
     {% for year in years %}
       {% assign ordinary = year.items | where_exp: "post", "post.pinned != true" %}
       {% if ordinary.size > 0 %}
         <section data-group><h2>{{ year.name }}</h2>
-          {% for post in ordinary %}{% include blog-row.html %}{% endfor %}
+          {% for entry in ordinary %}{% include blog-row.html entry=entry %}{% endfor %}
         </section>
       {% endif %}
     {% endfor %}
