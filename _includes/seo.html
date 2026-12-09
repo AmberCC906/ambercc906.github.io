@@ -5,7 +5,7 @@
 {% assign site_name = site.title %}
 {% assign plain_title = page_title | default: locale.site_title | strip_html | strip_newlines %}
 {% if is_home %}
-  {% capture seo_title %}{{ locale.person.name }} ({{ site.author.nickname }}) – {{ locale.person.institution }}{% endcapture %}
+  {% assign seo_title = locale.pages.home.search_title | default: locale.person.name %}
 {% else %}
   {% capture seo_title %}{{ plain_title }} {{ site.title_separator }} {{ locale.person.name }}{% endcapture %}
 {% endif %}
