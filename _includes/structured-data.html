@@ -33,9 +33,11 @@
           "description": {{ locale.pages.home.description | jsonify }},
           "affiliation": {"@type": "CollegeOrUniversity", "name": {{ locale.person.institution | jsonify }}},
           "knowsAbout": [
-            {% for item in locale.pages.home.topics %}
-              {{ item[1].title | jsonify }}{% unless forloop.last %},{% endunless %}
-            {% endfor %}
+            {% if site.data.navigation.about_sections contains 'interests' %}
+              {% for item in locale.pages.home.topics %}
+                {{ item[1].title | jsonify }}{% unless forloop.last %},{% endunless %}
+              {% endfor %}
+            {% endif %}
           ],
           "sameAs": {{ site.social.links | jsonify }}
           {% if seo_image %},"image": {{ seo_image | jsonify }}{% endif %}

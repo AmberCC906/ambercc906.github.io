@@ -101,13 +101,14 @@ about_entries.each do |key, editions|
 end
 
 about_order = navigation.fetch("about_sections")
-unless about_order.sort == (about_entries.keys + %w[overview education interests skills study]).sort
-  errors << "navigation.about_sections must list every built-in and optional section exactly once"
+known_sections = about_entries.keys + %w[overview education interests skills study]
+unless about_order.uniq == about_order && (about_order - known_sections).empty?
+  errors << "navigation.about_sections must contain only known section IDs without duplicates"
 end
 
 catalogs.each do |lang, catalog|
   headings = catalog.dig("pages", "home", "sections")
-  unless headings.is_a?(Hash) && headings.keys.sort == about_order.sort
+  unless headings.is_a?(Hash) && headings.keys.sort == known_sections.sort
     errors << "#{lang} pages.home.sections must name each built-in and optional section"
   end
   check_record_keys(catalog, lang, errors)
