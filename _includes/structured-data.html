@@ -69,7 +69,6 @@
         ]
       {% when 'BlogPosting' %}
         ,"headline": {{ plain_title | jsonify }},
-        "mainEntityOfPage": {{ canonical_url | jsonify }},
         {% if page.tags.size > 0 %}"keywords": {{ page.tags | jsonify }},{% endif %}
         "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
         "author": {

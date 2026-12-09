@@ -81,7 +81,7 @@ expected.each do |lang, section|
   person = profile&.fetch("mainEntity", nil)
   intro = doc.at_css("#overview .article-intro")
   summary = doc.at_css('meta[name="description"]')["content"]
-  if intro && (!intro.text.split.join(" ").start_with?(summary.delete_suffix("...")) || person.fetch("description") != summary)
+  if intro && (intro.text.split.join(" ") != summary || person.fetch("description") != summary)
     abort "#{url}: search summary must come from the visible introduction"
   end
   accounts = doc.css(".author__urls a[href]").map { |link| link["href"] }.grep(%r{\Ahttps?://}).uniq

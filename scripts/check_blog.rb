@@ -73,6 +73,12 @@ Dir.mktmpdir("blog-build") do |dir|
   check(zh.css("[data-post] h3 a").last["href"] == paths.last + "?ui=zh-CN", "keep the Chinese interface for English text")
   check(paths == ["/blog/2025/06/second/", "/blog/2025/05/first/", "/blog/2024/02/solo/"], "source permalinks")
   check(en_paths == ["/en/blog/translated/", *paths.drop(1)], "preferred and fallback links")
+  [zh, en].each do |doc|
+    catalog = JSON.parse(doc.at_css('script[type="application/ld+json"]').text)
+    listed = doc.css("[data-post] h3 a").map { |a| [URI.parse(a["href"]).path, a["hreflang"], a.text] }
+    indexed = catalog.fetch("hasPart").map { |item| [URI.parse(item.fetch("@id")).path, item["inLanguage"], item["headline"]] }
+    check(catalog["@type"] == "CollectionPage" && indexed.sort == listed.sort, "search metadata mirrors the visible catalog")
+  end
   {"year-archive" => paths, "en/blog" => en_paths}.each do |archive, links|
     index = JSON.parse(File.read(File.join(build, archive, "search.json")))
     check(index.keys.sort == links.sort, "#{archive} search matches archive")
