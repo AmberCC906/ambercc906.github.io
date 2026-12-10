@@ -8,6 +8,7 @@
   const year = archive.querySelector('select[data-year]');
   const groups = Array.from(archive.querySelectorAll('[data-group]'));
   const empty = archive.querySelector('[data-no-results]');
+  const noResultsMessage = empty?.dataset.noResults || empty?.textContent;
   const normalize = text => text.normalize('NFKC').toLocaleLowerCase().trim();
   const rows = Array.from(archive.querySelectorAll('[data-post]'), element => ({
     element,
@@ -30,7 +31,13 @@
     }
     for (const group of groups) group.hidden = !group.querySelector('[data-post]:not([hidden])');
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.value === category));
-    if (empty) empty.hidden = rows.some(row => !row.element.hidden) || Boolean(words.length && pending);
+    if (empty) {
+      const hide = rows.some(row => !row.element.hidden) || Boolean(words.length && pending);
+      if (empty.hidden !== hide) {
+        empty.hidden = hide;
+        empty.textContent = hide ? '' : noResultsMessage;
+      }
+    }
   }
 
   function withFilters(href) {

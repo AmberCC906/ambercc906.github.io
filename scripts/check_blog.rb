@@ -34,6 +34,7 @@ Dir.mktmpdir("blog-build") do |dir|
       lang: #{lang}
       #{ "translation_key: #{key}" if key }
       #{ "permalink: /en/blog/translated/" if title == "Translated essay" }
+      #{ "author: Guest" if title == "English only" }
       pinned: #{pinned}
       tags: [notes, #{lang}]
       last_modified_at: 2025-06-07
@@ -82,6 +83,25 @@ Dir.mktmpdir("blog-build") do |dir|
     listed = doc.css("[data-post] h3 a").map { |a| [URI.parse(a["href"]).path, a["hreflang"], a.text] }
     indexed = catalog.fetch("hasPart").map { |item| [URI.parse(item.fetch("@id")).path, item["inLanguage"], item["headline"]] }
     check(catalog["@type"] == "CollectionPage" && indexed.sort == listed.sort, "search metadata mirrors the visible catalog")
+    owner = catalog.fetch("author")
+    check(owner["name"] == doc.at_css(".author__name").text.strip, "catalog names the profile owner")
+    check(owner.fetch("sameAs") == doc.css(".author__urls a[href^='http']").map { |a| a["href"] }, "catalog links public author accounts")
+    status = doc.at_css("[data-no-results][hidden]")
+    check(status && status.text.empty? && !status["data-no-results"].empty?, "no empty-search message in the initial archive text")
+    catalog.fetch("hasPart").each do |item|
+      url = URI.parse(item.fetch("url"))
+      detail = read.call(url.path)
+      article = JSON.parse(detail.at_css('script[type="application/ld+json"]').text)
+      check(item["@id"] == article["url"] && url.absolute? && url.query.nil?, "catalog uses the article canonical")
+      check(item["datePublished"] == detail.at_css(".post-heading time")["datetime"], "published date belongs to the selected edition")
+      check(item["articleSection"] == detail.at_css(".post-category a").text, "article category uses the content language")
+      check(item.fetch("description") == "A brief summary", "catalog carries the post summary")
+      if item["headline"] == "English only"
+        check(item["author"] == article["author"] && item["author"]["name"] == "Guest", "guest authors keep their own identity")
+      else
+        check(item["author"]["@id"] == owner.fetch("@id") && article["author"]["@id"] == owner["@id"], "shared author identity")
+      end
+    end
   end
   {"blog" => paths, "en/blog" => en_paths}.each do |archive, links|
     index = JSON.parse(File.read(File.join(build, archive, "search.json")))

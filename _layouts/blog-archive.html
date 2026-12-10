@@ -37,7 +37,7 @@ layout: site-page
         </section>
       {% endif %}
     {% endfor %}
-    <p class="blog-empty" data-no-results role="status" hidden>{{ blog.no_results }}</p>
+    <p class="blog-empty" data-no-results="{{ blog.no_results | escape }}" role="status" hidden></p>
   {% else %}
     <p class="blog-empty">{{ blog.empty }}</p>
   {% endif %}

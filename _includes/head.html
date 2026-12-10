@@ -5,7 +5,7 @@
 {% include seo.html %}
 
 {% unless site.atom_feed.hide %}
-  <link href="{{ feed_url | relative_url }}" type="application/atom+xml" rel="alternate" title="{{ locale.site_title }} RSS">
+  <link href="{{ feed_url | absolute_url | escape }}" type="application/atom+xml" rel="alternate" title="{{ locale.site_title }} RSS">
 {% endunless %}
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">

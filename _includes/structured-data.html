@@ -6,6 +6,35 @@
 {% if page.collection == 'posts' %}{% assign page_type = 'BlogPosting' %}{% endif %}
 
 {% if page_type %}
+  {% assign blog_pages = site.pages | where: 'translation_key', 'blog' %}
+  {% assign blog_page = blog_pages | where: 'lang', page_lang | first %}
+  {% assign alternate_names = '' | split: '' %}
+  {% for version in site.data.navigation.languages %}
+    {% assign localized_name = site.data.locales[version.lang].person.name %}
+    {% if localized_name and localized_name != locale.person.name %}{% assign alternate_names = alternate_names | push: localized_name %}{% endif %}
+  {% endfor %}
+  {% assign alternate_names = alternate_names | push: site.author.nickname | push: site.author.github | compact | uniq %}
+  {% assign account_urls = '' | split: '' %}
+  {% for entry in site.data.profile_links %}
+    {% assign account_key = entry[0] %}
+    {% assign account = site.author[account_key] %}
+    {% if account_key == 'email' or account == nil or account == empty %}{% continue %}{% endif %}
+    {% assign account_url = entry[1].url | default: '{value}' | replace: '{value}', account %}
+    {% assign scheme = account_url | split: '://' | first %}
+    {% if scheme == 'https' or scheme == 'http' %}
+      {% assign account_urls = account_urls | push: account_url %}
+      {% if is_home and entry[1].rel == 'me' %}<link rel="me" href="{{ account_url | escape }}">{% endif %}
+    {% endif %}
+  {% endfor %}
+  {% capture owner_identity %}
+    "@type": "Person",
+    "@id": {{ person_id | jsonify }},
+    "name": {{ locale.person.name | jsonify }},
+    "alternateName": {{ alternate_names | jsonify }},
+    "url": {{ website_url | jsonify }},
+    "sameAs": {{ account_urls | uniq | jsonify }}
+  {% endcapture %}
+
   {% capture page_schema %}
   {
     "@context": "https://schema.org",
@@ -15,9 +44,10 @@
     "name": {{ seo_title | jsonify }},
     "description": {{ seo_description | jsonify }},
     "inLanguage": {{ page_lang | jsonify }},
-    "isPartOf": {"@id": {{ website_id | jsonify }}}
+    "isPartOf": {"@id": {% if page_type == 'BlogPosting' and blog_page %}{{ blog_page.url | absolute_url | jsonify }}{% else %}{{ website_id | jsonify }}{% endif %}}
     {% case page_type %}
       {% when 'ProfilePage' %}
+        {% if blog_page %},"relatedLink": {{ blog_page.url | absolute_url | jsonify }}{% endif %}
         {% assign publications = site.data.about_entries.publications[page_lang] %}
         {% if site.data.navigation.about_sections contains 'publications' and publications.size > 0 %}
           ,"mentions": [
@@ -26,18 +56,8 @@
             {% endfor %}
           ]
         {% endif %}
-        {% assign alternate_names = '' | split: '' %}
-        {% for version in site.data.navigation.languages %}
-          {% assign localized_name = site.data.locales[version.lang].person.name %}
-          {% if localized_name and localized_name != locale.person.name %}{% assign alternate_names = alternate_names | push: localized_name %}{% endif %}
-        {% endfor %}
-        {% assign alternate_names = alternate_names | push: site.author.nickname | push: site.author.github | compact | uniq %}
         ,"mainEntity": {
-          "@type": "Person",
-          "@id": {{ person_id | jsonify }},
-          "name": {{ locale.person.name | jsonify }},
-          "alternateName": {{ alternate_names | jsonify }},
-          "url": {{ website_url | jsonify }},
+          {{ owner_identity }},
           "description": {{ seo_description | jsonify }},
           "affiliation": {"@type": "CollegeOrUniversity", "name": {{ locale.person.institution | jsonify }}},
           "knowsAbout": [
@@ -46,46 +66,29 @@
                 {{ item[1].title | jsonify }}{% unless forloop.last %},{% endunless %}
               {% endfor %}
             {% endif %}
-          ],
-          {% assign account_urls = '' | split: '' %}
-          {% for entry in site.data.profile_links %}
-            {% assign account_key = entry[0] %}
-            {% assign account = site.author[account_key] %}
-            {% if account_key == 'email' or account == nil or account == empty %}{% continue %}{% endif %}
-            {% assign account_url = entry[1].url | default: '{value}' | replace: '{value}', account %}
-            {% assign scheme = account_url | split: '://' | first %}
-            {% if scheme == 'https' or scheme == 'http' %}{% assign account_urls = account_urls | push: account_url %}{% endif %}
-          {% endfor %}
-          "sameAs": {{ account_urls | uniq | jsonify }}
+          ]
           {% if seo_image %},"image": {{ seo_image | jsonify }}{% endif %}
         }
       {% when 'CollectionPage' %}
-        ,"author": {"@id": {{ person_id | jsonify }}},
+        ,"author": { {{ owner_identity }} },
         "hasPart": [
           {% for entry in originals %}
             {% include blog-work.html entry=entry %}
-            {"@type": "BlogPosting", "@id": {{ work_post.url | absolute_url | jsonify }}, "headline": {{ work_post.title | jsonify }}, "inLanguage": {{ work_post.lang | jsonify }}}{% unless forloop.last %},{% endunless %}
+            {% assign post_url = work_post.url | absolute_url %}
+            {% assign summary = work_post.description | default: work_post.excerpt | strip_html | normalize_whitespace | truncate: 190 %}
+            {
+              "@type": "BlogPosting",
+              "@id": {{ post_url | jsonify }},
+              "url": {{ post_url | jsonify }},
+              "inLanguage": {{ work_post.lang | jsonify }},
+              {% if summary != empty %}"description": {{ summary | jsonify }},{% endif %}
+              {% include structured-post-fields.html post=work_post original=work_original listing=true %}
+            }{% unless forloop.last %},{% endunless %}
           {% endfor %}
         ]
       {% when 'BlogPosting' %}
-        ,"headline": {{ plain_title | jsonify }},
-        {% if page.tags.size > 0 %}"keywords": {{ page.tags | jsonify }},{% endif %}
-        "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
-        "author": {
-          "@type": "Person",
-          {% if page.author %}
-            {% assign guest = site.data.authors[page.author] | default: page.author %}
-            "name": {{ guest.translations[page_lang].name | default: guest.name | default: page.author | jsonify }}
-            {% assign guest_uri = guest.translations[page_lang].uri | default: guest.uri %}
-            {% if guest_uri %},"url": {{ guest_uri | absolute_url | jsonify }}{% endif %}
-          {% else %}
-            "@id": {{ person_id | jsonify }},
-            "name": {{ locale.person.name | jsonify }},
-            "url": {{ website_url | jsonify }}
-          {% endif %}
-        }
-        {% assign modified_at = page.last_modified_at | default: page.modified %}
-        {% if modified_at %},"dateModified": {{ modified_at | date_to_xmlschema | jsonify }}{% endif %}
+        {% include blog-work.html entry=page %}
+        ,{% include structured-post-fields.html post=page original=work_original %}
         {% if seo_image %},"image": {{ seo_image | jsonify }}{% endif %}
     {% endcase %}
   }
@@ -110,6 +113,11 @@
       "name": {{ site_name | jsonify }},
       "alternateName": {{ other_site_names | uniq | jsonify }},
       "inLanguage": {{ site_languages | jsonify }},
+      "hasPart": [
+        {% for archive in blog_pages %}
+          {"@type": "CollectionPage", "@id": {{ archive.url | absolute_url | jsonify }}, "inLanguage": {{ archive.lang | jsonify }}}{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ],
       "publisher": {"@id": {{ person_id | jsonify }}}
     }
   </script>

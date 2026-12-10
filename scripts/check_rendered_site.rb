@@ -77,6 +77,14 @@ expected.each do |lang, section|
     abort "#{url}: invalid JSON-LD (#{e.message})"
   end
   profile = schemas.find { |schema| schema.is_a?(Hash) && schema["@type"] == "ProfilePage" }
+  archive_url = pages.fetch([lang, "blog"]).first
+  abort "#{url}: profile must link its language's blog" unless profile.fetch("relatedLink") == archive_url
+  if lang == default
+    website = schemas.find { |schema| schema["@type"] == "WebSite" }
+    archives = languages.map { |edition| [edition, pages.fetch([edition, "blog"]).first] }
+    linked = website.fetch("hasPart").map { |part| [part.fetch("inLanguage"), part.fetch("@id")] }
+    abort "#{url}: website must identify each blog edition" unless linked.sort == archives.sort
+  end
   titles = doc.css("#interests .interest-row h3").map { |heading| heading.text.strip }
   person = profile&.fetch("mainEntity", nil)
   intro = doc.at_css("#overview .article-intro")
