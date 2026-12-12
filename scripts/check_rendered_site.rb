@@ -17,7 +17,7 @@ posts = {}
 
 Dir.glob("**/*.html", base: build).each do |file|
   doc = Nokogiri::HTML5(File.read(File.join(build, file), encoding: "UTF-8"))
-  section = doc.at_css("article[data-section]")&.[]("data-section")
+  section = doc.at_css("main > .site-article[data-section]")&.[]("data-section")
   is_post = doc.at_css("main[data-reader]")
   next unless is_post || section == "home" || sections.include?(section)
   headings = is_post ? is_post.css(".post-heading > h1") : doc.css("h1")
@@ -49,9 +49,17 @@ published = pages.values.to_h.merge(posts)
 unlisted = published.keys - indexed
 abort "Canonical pages missing from sitemap: #{unlisted.join(', ')}" unless unlisted.empty?
 
+# The plain-text directory lists canonical content in its actual language.
+directory = File.read(File.join(build, "llms.txt"), encoding: "UTF-8")
+directory_urls = directory.scan(/^- \[.+\]\((https?:\/\/\S+)\)$/).flatten
+internal = directory_urls.select { |href| href.start_with?(base_url) }
+directory_pages = pages.select { |(_, section), _| %w[home blog].include?(section) }.values.map(&:first)
+expected_urls = (directory_pages + posts.keys).map { |href| href.gsub("(", "%28").gsub(")", "%29") }
+abort "llms.txt must list each profile, archive and article once" unless internal.sort == expected_urls.sort
+
 prefix = URI.parse(base_url).path
 published.each do |url, doc|
-  section = doc.at_css("article[data-section]")&.[]("data-section")
+  section = doc.at_css("main > .site-article[data-section]")&.[]("data-section")
   css = if posts.key?(url)
           "blog-reader"
         elsif section == "blog"
@@ -74,6 +82,11 @@ published.each do |url, doc|
   abort "#{url}: incorrect article author" unless metadata.dig("author", "name") == doc.at_css('meta[name="author"]')["content"]
 end
 
+blog_url, default_blog = pages.fetch([default, "blog"])
+index_url = URI.join(blog_url, default_blog.at_css("[data-archive]")["data-index"])
+abort "Shared search index must live beside the default archive" unless index_url.path == URI.join(blog_url, "search.json").path
+entries = JSON.parse(File.read(File.join(build, index_url.path.delete_prefix(prefix))))
+
 expected.each do |lang, section|
   url, doc = pages.fetch([lang, section])
   destination = lambda do |link|
@@ -83,7 +96,9 @@ expected.each do |lang, section|
   end
   brand = doc.at_css(".site-brand[href]")
   abort "#{url}: incorrect home link" unless brand && destination.call(brand) == pages.fetch([lang, "home"]).first
-  nav = doc.css("nav.primary-nav a[href]").map(&destination)
+  primary = doc.css("nav.primary-nav a[href]")
+  abort "#{url}: navigation links must have a complete URL" unless primary.all? { |a| URI.parse(a["href"]).absolute? }
+  nav = primary.map(&destination)
   abort "#{url}: incorrect main navigation" unless nav == sections.map { |key| pages.fetch([lang, key]).first }
   picker = doc.at_css("details.language-picker")
   abort "#{url}: missing native language selector" unless picker&.at_css("summary")
@@ -93,13 +108,16 @@ expected.each do |lang, section|
 
   if section == "blog"
     index = URI.join(url, doc.at_css("[data-archive]")["data-index"])
-    entries = JSON.parse(File.read(File.join(build, index.path.delete_prefix(prefix))))
-    links = doc.css("[data-post] a[rel~=bookmark]").map { |el| URI.join(url, el["href"]) }
-    abort "#{url}: search index and static list differ" unless links.map(&:path).sort == entries.keys.sort
-    links.each do |entry|
+    abort "#{url}: search cache URL differs across languages" unless index == index_url
+    keys = doc.css("[data-post]").map do |row|
+      link = row.at_css("a[rel~=bookmark][href]")
+      abort "#{url}: expected a summary with a linked heading" unless row.name == "section" && link&.at_css("h3")
+      entry = URI.parse(link["href"])
       entry.query = nil
-      abort "#{url}: unrecognized article #{entry}" unless posts.key?(entry.to_s)
+      abort "#{url}: expected an absolute article URL, got #{entry}" unless posts.key?(entry.to_s)
+      row["data-search-path"] || entry.path
     end
+    abort "#{url}: search index and static list differ" unless keys.sort == entries.keys.sort
   end
   next unless section == "home"
   abort "#{url}: missing directory enhancement" unless doc.css("script[src]").any? { |el| URI.parse(el["src"]).path.end_with?("/assets/js/about-toc.js") }
@@ -133,8 +151,15 @@ expected.each do |lang, section|
   if intro && (intro.text.split.join(" ") != summary || person.fetch("description") != summary)
     abort "#{url}: search summary must come from the visible introduction"
   end
-  accounts = doc.css(".author__urls a[href]").map { |link| link["href"] }.grep(%r{\Ahttps?://}).uniq
+  identity = doc.at_css('main[aria-labelledby="profile-name"] > section.profile-rail [itemtype="https://schema.org/Person"]')
+  abort "#{url}: missing primary profile heading" unless identity&.at_css('h1#profile-name[itemprop="name"]')&.text == person["name"]
+  accounts = identity.css("a[href]").map { |link| link["href"] }.grep(%r{\Ahttps?://}).uniq
   abort "#{url}: sameAs must match public profile accounts" unless person.fetch("sameAs") == accounts
+  verified = identity.css("a[rel~=me]").map { |link| link["href"] }
+  abort "#{url}: linked identities disagree with profile" unless verified == identity.css('a[itemprop="sameAs"]').map { |link| link["href"] }
+  if lang == default
+    abort "#{url}: text directory contains an unknown account" unless (directory_urls - internal - accounts).empty?
+  end
   unless person.is_a?(Hash) && person["@type"] == "Person" && person["knowsAbout"] == titles
     abort "#{url}: ProfilePage.mainEntity.knowsAbout must match visible topic headings in order"
   end

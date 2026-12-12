@@ -10,7 +10,7 @@ layout: site-page
     <ul class="map-links">
       {% for key in site.data.navigation.main %}
         {% assign target = pages_in_edition | where: "translation_key", key | first %}
-        {% if target %}<li><a href="{{ target.url | relative_url }}">{{ edition.nav[key] }}</a></li>{% endif %}
+        {% if target %}<li><a href="{{ target.url | absolute_url | escape }}">{{ edition.nav[key] }}</a></li>{% endif %}
       {% endfor %}
     </ul>
   </section>

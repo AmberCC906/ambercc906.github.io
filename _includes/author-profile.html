@@ -1,5 +1,8 @@
 {% include base_path %}
 
+{% comment %}The full theme sidebar still uses the author__* styles and toggle hooks.{% endcomment %}
+{% assign profile_class = 'author' %}
+{% if layout.personal_site_page %}{% assign profile_class = 'profile' %}{% endif %}
 {% assign profile_lang = page.lang | default: site.locale %}
 {% if page.author %}
   {% assign author = site.data.authors[page.author] | default: page.author %}
@@ -29,39 +32,39 @@
   {% endfor %}
 {% endunless %}
 
-<div class="author-identity" itemscope itemtype="https://schema.org/Person"{% unless page.author %} itemid="{{ '/#person' | absolute_url }}"{% endunless %}>
+<div class="{{ profile_class }}-identity" itemscope itemtype="https://schema.org/Person"{% unless page.author %} itemid="{{ '/#person' | absolute_url }}"{% endunless %}>
 
   {% if author.avatar %}
-    <div class="author__avatar">
+    <div class="{{ profile_class }}__avatar">
       {% include portrait.html author=author name=profile_name %}
     </div>
   {% endif %}
 
-  <div class="author__content">
+  <div class="{{ profile_class }}__content">
     {% if owner_home %}
-      <h1 id="profile-name" class="author__name" itemprop="name">{{ profile_name | escape }}</h1>
+      <h1 id="profile-name" class="{{ profile_class }}__name" itemprop="name">{{ profile_name | escape }}</h1>
     {% else %}
-      <p class="author__name" itemprop="name">{{ profile_name | escape }}</p>
+      <p class="{{ profile_class }}__name" itemprop="name">{{ profile_name | escape }}</p>
     {% endif %}
     {% if author.nickname or secondary_name %}
-      <div class="author__aliases">
-        {% if author.nickname %}<small class="author__nickname" itemprop="alternateName">{{ author.nickname | escape }}</small>{% endif %}
-        {% if secondary_name %}<span class="author__other-name" itemprop="alternateName" lang="{{ secondary_lang | escape }}">{{ secondary_name | escape }}</span>{% endif %}
-      </div>
+      <p class="{{ profile_class }}__subtitle">
+        {% if author.nickname %}<small class="{{ profile_class }}__nickname" itemprop="alternateName">{{ author.nickname | escape }}</small>{% endif %}
+        {% if secondary_name %}<span class="{{ profile_class }}__other-name" itemprop="alternateName" lang="{{ secondary_lang | escape }}">{{ secondary_name | escape }}</span>{% endif %}
+      </p>
     {% endif %}
-    {% if author.pronouns %}<p class="author__pronouns">{{ author.pronouns }}</p>{% endif %}
-    {% if page.author and biography %}<p class="author__bio">{{ biography }}</p>{% endif %}
+    {% if author.pronouns %}<p class="{{ profile_class }}__pronouns">{{ author.pronouns }}</p>{% endif %}
+    {% if page.author and biography %}<p class="{{ profile_class }}__bio">{{ biography }}</p>{% endif %}
   </div>
 
-  <div class="author__urls-wrapper">
+  <div class="{{ profile_class }}__urls-wrapper">
     {% unless layout.personal_site_page %}<button type="button" class="btn btn--inverse">{{ site.data.locales[page.lang].ui.profile_links }}</button>{% endunless %}
-    <ul class="author__urls social-icons">
+    <ul class="{{ profile_class }}__urls{% unless layout.personal_site_page %} social-icons{% endunless %}">
       <!-- Biographic information -->
       {% if school %}
-        <li class="author__desktop author__school">{% include icon.html name='university' %}{{ school }}</li>
+        <li class="{{ profile_class }}__desktop {{ profile_class }}__school">{% include icon.html name='university' %}{{ school }}</li>
       {% endif %}
       {% if location %}
-        <li class="author__desktop author__location">{% include icon.html name='location' %}{{ location }}</li>
+        <li class="{{ profile_class }}__desktop {{ profile_class }}__location">{% include icon.html name='location' %}{{ location }}</li>
       {% endif %}
       {% for entry in site.data.profile_links %}
         {% assign key = entry[0] %}
@@ -71,7 +74,7 @@
         {% assign link = provider.url | default: '{value}' | replace: '{value}', value %}
         {% assign label = site.data.ui-text[profile_lang][provider.label_key] | default: provider.label %}
         <li>
-          <a href="{{ link | escape_once }}"{% if provider.rel %} rel="{{ provider.rel | escape }}"{% endif %}>
+          <a href="{{ link | escape_once }}"{% if provider.rel == "me" %} itemprop="sameAs"{% endif %}{% if provider.rel %} rel="{{ provider.rel | escape }}"{% endif %}>
             {%- if provider.icon -%}
               {% include icon.html name=provider.icon %}
             {%- else -%}

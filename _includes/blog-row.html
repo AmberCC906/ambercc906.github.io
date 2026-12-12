@@ -2,7 +2,13 @@
 {% assign post = work_post %}
 {% assign summary = post.description | default: post.excerpt | strip_html | strip | truncate: 190 %}
 {% assign category = work_original.blog_category | default: 'essays' %}
-<article class="blog-row" data-post data-category="{{ category | escape }}" data-year="{{ work_original.date | date: '%Y' }}" data-tags="{{ post.tags | join: ' ' | escape }}">
+{% assign index_post = post %}
+{% if page_lang != site.locale and work_versions.size > 1 %}
+  {% assign index_post = work_versions | where: 'lang', site.locale | first | default: work_original %}
+{% endif %}
+{% comment %}An archive entry is a summary section. Only the full post is an article.{% endcomment %}
+<section class="blog-row" data-post{% if index_post.url != post.url %} data-search-path="{{ index_post.url | relative_url | escape }}"{% endif %}
+         data-category="{{ category | escape }}" data-year="{{ work_original.date | date: '%Y' }}" data-tags="{{ post.tags | join: ' ' | escape }}">
   <div>
     <div class="blog-meta">
       <time datetime="{{ work_original.date | date_to_xmlschema }}">{{ work_original.date | date: site.blog_date_format }}</time>
@@ -14,4 +20,4 @@
     {% unless summary == empty %}<p lang="{{ post.lang | escape }}">{{ summary | escape_once }}</p>{% endunless %}
   </div>
   {% if post.header.image %}{% include blog-image.html image=post.header.image thumbnail=true %}{% endif %}
-</article>
+</section>

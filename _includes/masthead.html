@@ -8,7 +8,7 @@
         {% for key in site.data.navigation.main %}
           {% assign target = local_pages | where: "translation_key", key | first %}
           {% if target %}
-            <li><a href="{{ target.url | relative_url | escape }}"{% if page.url == target.url %} aria-current="page"{% elsif key == "blog" and page.collection == "posts" %} aria-current="location"{% endif %}>{{ locale.nav[key] }}</a></li>
+            <li><a href="{{ target.url | absolute_url | escape }}"{% if page.url == target.url %} aria-current="page"{% elsif key == "blog" and page.collection == "posts" %} aria-current="location"{% endif %}>{{ locale.nav[key] }}</a></li>
           {% endif %}
         {% endfor %}
       </ul>

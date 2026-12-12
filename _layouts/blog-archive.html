@@ -6,7 +6,9 @@ layout: site-page
 {% include blog-catalog.html %}
 {% assign pinned = originals | where: "pinned", true %}
 {% assign years = originals | group_by_exp: "post", "post.date | date: '%Y'" %}
-<div class="blog-archive" data-archive data-index="{{ page.url | append: 'search.json' | relative_url }}?v={{ site.github.build_revision | slice: 0, 12 }}">
+{% comment %}Every edition searches the full text of all translations. Share one cache entry.{% endcomment %}
+{% assign search_archive = translations | where: 'lang', site.locale | first %}
+<div class="blog-archive blog-content" data-archive data-index="{{ search_archive.url | append: 'search.json' | relative_url }}?v={{ site.github.build_revision | slice: 0, 12 }}">
   <div class="archive-tools">
     {% if originals.size > 0 %}
     <div class="archive-categories" data-categories hidden>

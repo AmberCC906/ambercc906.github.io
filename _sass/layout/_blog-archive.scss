@@ -31,9 +31,9 @@
 .blog-archive .blog-empty { margin: 0; padding: 2.4rem 0; color: var(--muted); }
 
 @media (max-width: 48rem) {
-  .site-grid--blog .profile-rail .author__bio, .site-grid--blog .profile-rail .author__urls-wrapper { display: none; }
-  .site-grid--blog .author-identity { grid-template-columns: 3.25rem minmax(0, 1fr); }
-  .site-grid--blog .author__avatar { width: 3.25rem; }
+  .site-grid--blog .profile-rail .profile__bio, .site-grid--blog .profile-rail .profile__urls-wrapper { display: none; }
+  .site-grid--blog .profile-identity { grid-template-columns: 3.25rem minmax(0, 1fr); }
+  .site-grid--blog .profile__avatar { width: 3.25rem; }
 }
 
 @media print {

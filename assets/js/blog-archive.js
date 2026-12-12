@@ -73,7 +73,9 @@
         }
         for (const {rows} of groups) {
           for (const row of rows) {
-            const body = index.get(pathOf(row.element.querySelector('a[rel~=bookmark]').href));
+            // Translations share the default archive's key. The link still opens the preferred edition.
+            const key = row.element.dataset.searchPath || row.element.querySelector('a[rel~=bookmark]').href;
+            const body = index.get(pathOf(key));
             if (body) row.text += ' ' + body;
           }
         }

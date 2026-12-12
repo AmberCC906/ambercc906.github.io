@@ -4,12 +4,15 @@ personal_site_page: true
 ---
 
 {% include locale-context.html %}
-<main class="site-grid site-width{% if is_home %} site-grid--about{% elsif page.layout == "blog-archive" %} site-grid--blog{% endif %}">
-  <aside class="profile-rail" aria-label="{{ locale.person.name | escape }}">
+{% comment %}The profile is the subject of the home page and supplementary on other pages.{% endcomment %}
+{% assign profile_tag = 'aside' %}
+{% if is_home %}{% assign profile_tag = 'section' %}{% endif %}
+<main{% if is_home and page.author == nil %} aria-labelledby="profile-name"{% endif %} class="site-grid site-width{% if is_home %} site-grid--about{% elsif page.layout == "blog-archive" %} site-grid--blog{% endif %}">
+  <{{ profile_tag }} class="profile-rail" aria-label="{{ locale.person.name | escape }}">
     {% include author-profile.html %}
-  </aside>
-  <article class="site-article" data-section="{{ page.translation_key }}">
+  </{{ profile_tag }}>
+  <div class="site-article" data-section="{{ page.translation_key }}">
     {% unless is_home %}<header class="article-heading"><h1>{{ page_title | escape }}</h1></header>{% endunless %}
     {{ content }}
-  </article>
+  </div>
 </main>

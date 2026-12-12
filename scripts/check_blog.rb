@@ -75,18 +75,24 @@ Dir.mktmpdir("blog-build") do |dir|
   paths = zh.css("[data-post] a[rel~=bookmark]").map { |link| URI.parse(link["href"]).path }
   en_links = en_rows.map { |row| row.at_css("a[rel~=bookmark]")["href"] }
   en_paths = en_links.map { |href| URI.parse(href).path }
-  check(en_links[1] == paths[1] + "?ui=en", "keep the English interface for Chinese text")
-  check(zh.css("[data-post] a[rel~=bookmark]").last["href"] == paths.last + "?ui=zh-CN", "keep the Chinese interface for English text")
+  check(URI.parse(en_links[1]).request_uri == paths[1] + "?ui=en", "keep the English interface for Chinese text")
+  check(URI.parse(zh.css("[data-post] a[rel~=bookmark]").last["href"]).request_uri == paths.last + "?ui=zh-CN", "keep the Chinese interface for English text")
   check(paths == ["/blog/2025/06/second/", "/blog/2025/05/first/", "/blog/2024/02/solo/"], "source permalinks")
   check(en_paths == ["/en/blog/translated/", *paths.drop(1)], "preferred and fallback links")
+  directory = File.read(File.join(build, "llms.txt"))
+  unique_editions = fixtures.all? { |_, _, title, *| directory.scan("[#{title} · ").one? }
+  check(!directory.include?("?ui=") && unique_editions, "plain-text directory lists only actual editions once")
+  shared_index = zh.at_css("[data-archive]")["data-index"]
+  check(URI.parse(shared_index).path == "/blog/search.json" && en.at_css("[data-archive]")["data-index"] == shared_index, "one search cache entry across languages")
+  check(en_rows.map { |row| row["data-search-path"] } == [paths.first, nil, nil], "only a different edition needs a search key")
   [zh, en].each do |doc|
     catalog = JSON.parse(doc.at_css('script[type="application/ld+json"]').text)
     listed = doc.css("[data-post] a[rel~=bookmark]").map { |a| [URI.parse(a["href"]).path, a["hreflang"], a.text] }
     indexed = catalog.fetch("hasPart").map { |item| [URI.parse(item.fetch("@id")).path, item["inLanguage"], item["headline"]] }
     check(catalog["@type"] == "CollectionPage" && indexed.sort == listed.sort, "search metadata mirrors the visible catalog")
     owner = catalog.fetch("author")
-    check(owner["name"] == doc.at_css(".author__name").text.strip, "catalog names the profile owner")
-    check(owner.fetch("sameAs") == doc.css(".author__urls a[href^='http']").map { |a| a["href"] }, "catalog links public author accounts")
+    check(owner["name"] == doc.at_css(".profile-rail [itemprop='name']").text.strip, "catalog names the profile owner")
+    check(owner.fetch("sameAs") == doc.css(".profile-rail a[href^='http']").map { |a| a["href"] }, "catalog links public author accounts")
     status = doc.at_css("[data-no-results][hidden]")
     check(status && status.text.empty? && !status["data-no-results"].empty?, "no empty-search message in the initial archive text")
     catalog.fetch("hasPart").each do |item|
@@ -123,7 +129,8 @@ Dir.mktmpdir("blog-build") do |dir|
   check(translated.dig("translationOfWork", "@id") == original_url, "translation points back to the original")
   check(!JSON.parse(fallback.at_css('script[type="application/ld+json"]').text).key?("workTranslation"), "interface fallback is not a translation")
   picker = fallback.at_css(".language-picker a[hreflang='en']")
-  check(picker["href"] == en_links[1], "language switch stays on the article")
+  fallback_url = fallback.at_css('link[rel="canonical"]')["href"]
+  check(URI.join(fallback_url, picker["href"]).to_s == en_links[1], "language switch stays on the article")
   english = fallback.at_css('template[data-post-ui="en"]')
   check(english && english.at_css(".back-to-blog")["href"] == "/en/blog/" && english.at_css(".back-to-blog").text.include?("Blog"), "localized reader controls")
   check(english.at_css(".language-picker a[aria-current='true']")["hreflang"] == "en", "selected interface language")

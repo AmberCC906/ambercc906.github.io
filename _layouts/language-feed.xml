@@ -18,7 +18,7 @@
   <entry xml:lang="{{ post.lang | xml_escape }}">
     <id>{{ entry.url | absolute_url | xml_escape }}</id>
     <title>{{ post.title | smartify | strip_html | xml_escape }}</title>
-    <link rel="alternate" type="text/html" hreflang="{{ post.lang | xml_escape }}" href="{{ post.url | absolute_url | append: ui_query | xml_escape }}"/>
+    <link rel="alternate" type="text/html" hreflang="{{ post.lang | xml_escape }}" href="{{ work_href | xml_escape }}"/>
     <author>
       <name>{{ post_author_name | xml_escape }}</name>
       {% if post_author_url %}<uri>{{ post_author_url | xml_escape }}</uri>{% endif %}

@@ -100,9 +100,10 @@ Dir.glob("_pages/**/*.{md,html,xml,json}").each do |file|
   permalinks[url] = file
 end
 
-# Search lives beside each archive, including when adding a third language.
+# All languages share the default archive index. Keep checking any legacy endpoints.
 archives.each do |lang, url|
   path = "#{url}search.json"
+  next unless lang == default || indexes.key?(path)
   errors << "#{lang} needs a matching search index at #{path}" unless indexes[path] == lang
 end
 

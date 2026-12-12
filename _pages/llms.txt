@@ -1,0 +1,30 @@
+---
+layout: null
+permalink: /llms.txt
+sitemap: false
+---
+{%- assign primary = site.data.locales[site.locale] -%}
+# {{ primary.site_name }}{% if site.author.nickname %} · {{ site.author.nickname }}{% endif %}
+{% if site.data.navigation.about_sections contains 'overview' and primary.pages.home.intro %}
+> {{ primary.pages.home.intro | strip_html | normalize_whitespace }}
+{% endif -%}
+{% if site.author.github and site.data.profile_links.github.url %}
+{% assign github_url = site.data.profile_links.github.url | replace: '{value}', site.author.github -%}
+- [GitHub · @{{ site.author.github }}]({{ github_url }})
+{% endif -%}
+{% for edition in site.data.navigation.languages %}
+{% assign locale = site.data.locales[edition.lang] -%}
+{% assign pages = site.pages | where: 'lang', edition.lang -%}
+{% assign home = pages | where: 'translation_key', 'home' | first -%}
+{% assign blog = pages | where: 'translation_key', 'blog' | first -%}
+{% assign articles = site.posts | where: 'lang', edition.lang | where_exp: 'post', 'post.sitemap != false' -%}
+{% assign blog_title = locale.pages.blog.search_title | replace: '{name}', locale.person.name -%}
+## {{ edition.label }}
+
+- [{{ locale.site_name }}]({{ home.url | absolute_url }})
+- [{{ blog_title }}]({{ blog.url | absolute_url }})
+{% for post in articles -%}
+{% assign title = post.title | strip_html | normalize_whitespace | replace: '[', '\[' | replace: ']', '\]' -%}
+- [{{ title }} · {{ post.date | date: site.blog_date_format }}]({{ post.url | absolute_url | replace: '(', '%28' | replace: ')', '%29' }})
+{% endfor -%}
+{% endfor -%}
