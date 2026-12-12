@@ -1,20 +1,15 @@
 {% assign article = include.post %}
-{% assign category_key = include.original.blog_category | default: 'essays' %}
-{% assign section_name = site.data.locales[article.lang].pages.blog.categories[category_key] %}
-{% assign modified_at = article.last_modified_at | default: article.modified %}
+{% include post-details.html post=article original=include.original %}
 "headline": {{ article.title | strip_html | jsonify }},
 "datePublished": {{ article.date | date_to_xmlschema | jsonify }},
-{% if modified_at %}"dateModified": {{ modified_at | date_to_xmlschema | jsonify }},{% endif %}
-{% if section_name %}"articleSection": {{ section_name | jsonify }},{% endif %}
+{% if post_modified %}"dateModified": {{ post_modified | date_to_xmlschema | jsonify }},{% endif %}
+{% if post_section %}"articleSection": {{ post_section | jsonify }},{% endif %}
 {% if article.tags.size > 0 %}"keywords": {{ article.tags | jsonify }},{% endif %}
 "author": {
   {% if article.author %}
-    {% assign guest = site.data.authors[article.author] | default: article.author %}
-    {% assign guest_edition = guest.translations[article.lang] %}
     "@type": "Person",
-    "name": {{ guest_edition.name | default: guest.name | default: article.author | jsonify }}
-    {% assign guest_url = guest_edition.uri | default: guest.uri %}
-    {% if guest_url %},"url": {{ guest_url | absolute_url | jsonify }}{% endif %}
+    "name": {{ post_author_name | jsonify }}
+    {% if post_author_url %},"url": {{ post_author_url | jsonify }}{% endif %}
   {% elsif include.listing %}
     "@id": {{ person_id | jsonify }}
   {% else %}

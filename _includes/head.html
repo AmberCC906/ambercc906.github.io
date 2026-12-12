@@ -2,12 +2,6 @@
 
 <meta charset="utf-8">
 
-{% include seo.html %}
-
-{% unless site.atom_feed.hide %}
-  <link href="{{ feed_url | absolute_url | escape }}" type="application/atom+xml" rel="alternate" title="{{ locale.site_title }} RSS">
-{% endunless %}
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <script>
@@ -16,22 +10,33 @@
   if (connection && (connection.saveData || connection.effectiveType === '2g' || connection.effectiveType === 'slow-2g')) {
     document.documentElement.dataset.saveData = 'true';
   }
+  {% if is_home and site.data.navigation.about_sections contains 'overview' %}
+  if (!document.documentElement.dataset.saveData && window.matchMedia &&
+      matchMedia('(min-width: 48.01rem)').matches &&
+      !matchMedia('(prefers-reduced-data: reduce)').matches && !matchMedia('(forced-colors: active)').matches) {
+    const link = document.createElement('link');
+    link.rel = 'preload';
+    link.as = 'image';
+    link.href = {{ '/images/terrain-relief.webp' | relative_url | jsonify }};
+    document.head.appendChild(link);
+  }
+  {% endif %}
   let mode;
   try { mode = localStorage.getItem('theme'); } catch (_) {}
   if (mode === 'dark' || (mode !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)) {
     document.documentElement.dataset.theme = 'dark';
   }
-  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  const classes = document.documentElement.classList;
+  classes.remove('no-js');
+  classes.add('js', 'js-loading');
+  document.addEventListener('DOMContentLoaded', () => classes.remove('js-loading'));
 })();
 </script>
 
-{% if layout.personal_site_page %}{% assign stylesheet = '/assets/css/profile.css' %}{% else %}{% assign stylesheet = '/assets/css/main.css' %}{% endif %}
-{% assign css_revision = site.github.build_revision | default: '2' | slice: 0, 12 %}
-<link rel="stylesheet" href="{{ stylesheet | relative_url }}?v={{ css_revision | escape }}">
+{% include page-assets.html %}
 
-{% if page.layout == 'blog-archive' or page.layout == 'blog-post' %}
-  <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}?v={{ css_revision }}">
-  {% if page.layout == 'blog-post' and content contains 'class="highlight' %}
-    <link rel="stylesheet" href="{{ '/assets/css/blog-code.css' | relative_url }}?v={{ css_revision }}">
-  {% endif %}
-{% endif %}
+{% include seo.html %}
+
+{% unless site.atom_feed.hide %}
+  <link href="{{ feed_url | absolute_url | escape }}" type="application/atom+xml" rel="alternate" title="{{ locale.site_title }} RSS">
+{% endunless %}

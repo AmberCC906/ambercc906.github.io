@@ -21,10 +21,6 @@
           </svg>
         </summary>
         <ul class="language-list" aria-label="{{ locale.ui.choose_language | escape }}">
-          {% if page.collection == 'posts' %}
-            {% include blog-work.html entry=page %}
-            {% assign picker_original = work_original %}
-          {% endif %}
           {% for version in site.data.navigation.languages %}
             {% assign match = translations | where: "lang", version.lang | first %}
             {% if version.lang == page.lang %}{% assign match = page %}{% endif %}
@@ -32,7 +28,7 @@
             {% assign destination_query = '' %}
             {% unless destination %}
               {% if page.collection == 'posts' %}
-                {% assign destination = picker_original %}
+                {% assign destination = article_original %}
                 {% assign destination_query = version.lang | url_encode | prepend: '?ui=' %}
               {% else %}
                 {% assign destination = site.pages | where: "lang", version.lang | where: "translation_key", "home" | first %}

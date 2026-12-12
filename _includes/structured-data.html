@@ -6,8 +6,6 @@
 {% if page.collection == 'posts' %}{% assign page_type = 'BlogPosting' %}{% endif %}
 
 {% if page_type %}
-  {% assign blog_pages = site.pages | where: 'translation_key', 'blog' %}
-  {% assign blog_page = blog_pages | where: 'lang', page_lang | first %}
   {% assign alternate_names = '' | split: '' %}
   {% for version in site.data.navigation.languages %}
     {% assign localized_name = site.data.locales[version.lang].person.name %}
@@ -87,9 +85,20 @@
           {% endfor %}
         ]
       {% when 'BlogPosting' %}
-        {% include blog-work.html entry=page %}
-        ,{% include structured-post-fields.html post=page original=work_original %}
+        ,{% include structured-post-fields.html post=page original=article_original %}
         {% if seo_image %},"image": {{ seo_image | jsonify }}{% endif %}
+        {% if translations.size > 1 %}
+          {% if page.url == article_original.url %}
+            {% assign other_editions = translations | where_exp: 'item', 'item.url != page.url' %}
+            ,"workTranslation": [
+              {% for item in other_editions %}
+                {"@id": {{ item.url | absolute_url | jsonify }}, "inLanguage": {{ item.lang | jsonify }}}{% unless forloop.last %},{% endunless %}
+              {% endfor %}
+            ]
+          {% else %}
+            ,"translationOfWork": {"@id": {{ article_original.url | absolute_url | jsonify }}, "inLanguage": {{ article_original.lang | jsonify }}}
+          {% endif %}
+        {% endif %}
     {% endcase %}
   }
   {% endcapture %}
@@ -97,6 +106,7 @@
 {% endif %}
 
 {% if page.translation_key == 'home' and canonical_url == website_url %}
+  {% assign blog_pages = site.pages | where: 'translation_key', 'blog' %}
   {% assign other_site_names = '' | split: '' %}
   {% assign site_languages = site.data.navigation.languages | map: 'lang' %}
   {% for lang in site_languages %}
@@ -115,7 +125,16 @@
       "inLanguage": {{ site_languages | jsonify }},
       "hasPart": [
         {% for archive in blog_pages %}
-          {"@type": "CollectionPage", "@id": {{ archive.url | absolute_url | jsonify }}, "inLanguage": {{ archive.lang | jsonify }}}{% unless forloop.last %},{% endunless %}
+          {% assign edition = site.data.locales[archive.lang] %}
+          {% assign archive_url = archive.url | absolute_url %}
+          {% assign archive_title = edition.pages.blog.search_title | replace: '{name}', edition.person.name %}
+          {
+            "@type": "CollectionPage",
+            "@id": {{ archive_url | jsonify }},
+            "url": {{ archive_url | jsonify }},
+            "name": {{ archive_title | jsonify }},
+            "inLanguage": {{ archive.lang | jsonify }}
+          }{% unless forloop.last %},{% endunless %}
         {% endfor %}
       ],
       "publisher": {"@id": {{ person_id | jsonify }}}

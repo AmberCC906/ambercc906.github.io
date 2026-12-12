@@ -1,0 +1,10 @@
+{%- comment -%}
+Versions come from site.posts, newest first. An explicit original wins, then
+the earliest edition, with the site's default language breaking a date tie.
+{%- endcomment -%}
+{%- assign resolved_original = include.versions | last -%}
+{%- assign preferred = include.versions | where: 'lang', site.locale | last -%}
+{%- if preferred.date == resolved_original.date -%}
+  {%- assign resolved_original = preferred -%}
+{%- endif -%}
+{%- assign resolved_original = include.versions | where: 'original', true | first | default: resolved_original -%}

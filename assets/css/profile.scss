@@ -1,3 +1,8 @@
 ---
 ---
-@import "layout/personal-site";
+@import "layout/site-shell", "layout/profile-grid", "layout/about";
+
+{% assign sections = site.data.navigation.about_sections %}
+{% if sections contains 'interests' or sections contains 'skills' or sections contains 'study' %}
+  @import "layout/profile-extras";
+{% endif %}

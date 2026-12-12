@@ -40,7 +40,6 @@
   }
   linkToSection();
   window.addEventListener('hashchange', linkToSection);
-  window.addEventListener('pageshow', () => closePicker(false));
   picker.addEventListener('click', event => {
     if (event.target.closest('a')) closePicker(true);
   });
@@ -58,6 +57,18 @@
     else root.removeAttribute('data-theme');
   }
   applyTheme();
+  window.addEventListener('storage', event => {
+    if (event.key !== 'theme' && event.key !== null) return;
+    preference = event.newValue;
+    applyTheme();
+  });
+  window.addEventListener('pageshow', event => {
+    closePicker(false);
+    if (!event.persisted) return;
+    try { preference = localStorage.getItem('theme'); } catch (_) { /* keep this tab's choice */ }
+    applyTheme();
+    linkToSection();
+  });
   appearance.addEventListener('click', () => {
     preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('theme', preference); } catch (_) { /* keep the choice for this page */ }

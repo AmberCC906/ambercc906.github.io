@@ -1,7 +1,21 @@
-{%- assign works = site.posts | group_by_exp: 'item', 'item.translation_key | default: item.url' -%}
-{%- assign originals = '' | split: '' -%}
-{%- for work in works -%}
-  {%- include blog-work.html versions=work.items -%}
-  {%- assign originals = originals | push: work_original -%}
-{%- endfor -%}
+{%- comment -%}
+All archive, feed, search and neighbor views use this order. Resolve translations
+only for works with multiple editions. A key alone does not imply a translation.
+{%- endcomment -%}
+{%- assign works = site.posts | group_by_exp: 'post', 'post.translation_key | default: post.url' -%}
+{%- assign translated_keys = '' | split: '' -%}
+{%- if works.size == site.posts.size -%}
+  {%- assign originals = site.posts -%}
+{%- else -%}
+  {%- assign originals = '' | split: '' -%}
+  {%- for work in works -%}
+    {%- if work.size > 1 -%}
+      {%- include blog-original.html versions=work.items -%}
+      {%- assign translated_keys = translated_keys | push: work.name -%}
+    {%- else -%}
+      {%- assign resolved_original = work.items.first -%}
+    {%- endif -%}
+    {%- assign originals = originals | push: resolved_original -%}
+  {%- endfor -%}
+{%- endif -%}
 {%- assign originals = originals | sort: 'date' | reverse -%}

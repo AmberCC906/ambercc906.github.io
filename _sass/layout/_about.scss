@@ -1,0 +1,102 @@
+.cv-records {
+  margin: 0; padding: 0; list-style: none;
+  li + li { margin-block-start: 1rem; }
+  h3 { margin: 0; color: var(--ink); font-size: 1em; font-weight: 600; }
+}
+
+.about-body { min-width: 0; }
+.about-body .section-empty { color: var(--muted); font-size: 1rem; }
+.about-body .article-section { margin-block-start: clamp(2.1rem, 4vw, 3.15rem); }
+.about-toc {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.45;
+
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { margin: 0; }
+  a {
+    position: relative; display: flex; align-items: center;
+    min-height: 2.65rem; padding: .55rem 1rem;
+    color: var(--muted); text-decoration: none; overflow-wrap: anywhere;
+    &:hover { color: var(--ink); }
+    &[aria-current="location"] { color: var(--accent); font-weight: 600; }
+    &:focus-visible { outline-offset: -3px; }
+  }
+}
+.about-toc-toggle { display: none; }
+@media (min-width: 64rem) {
+  .site-grid--about { column-gap: clamp(2rem, 3.8vw, 3.5rem); }
+  .about-layout {
+    --toc-width: clamp(10rem, 12.8vw, 11rem);
+    display: grid; grid-template-columns: minmax(0, 1fr) var(--toc-width);
+    column-gap: clamp(1.5rem, 3.3vw, 3.1rem);
+    grid-template-areas: "body contents";
+  }
+  .about-body { grid-area: body; }
+  .about-toc {
+    grid-area: contents;
+    // The grid places the rail horizontally. Center its links in the viewport below the header.
+    ul {
+      position: fixed; top: calc(50vh + var(--bar-height) / 2); top: calc(50dvh + var(--bar-height) / 2);
+      transform: translateY(-50%); width: var(--toc-width);
+      max-height: calc(100vh - var(--bar-height) - 3rem);
+      max-height: calc(100dvh - var(--bar-height) - 3rem);
+      overflow-y: auto; overscroll-behavior: contain; border-inline-start: 1px solid var(--line);
+    }
+    a { padding-inline-end: .35rem; }
+    a[aria-current="location"]::before {
+      content: ""; position: absolute; inset-inline-start: 0;
+      top: 50%; height: 1.2em; border-inline-start: 2px solid currentColor; transform: translateY(-50%);
+    }
+  }
+}
+@media (max-width: 63.999rem) {
+  .about-layout { position: relative; }
+  .about-toc {
+    margin-block-end: 1.5rem;
+    ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
+  }
+  // A delayed script must not move the introduction down, then back up.
+  .js-loading .about-toc:not([data-enhanced]) { position: absolute; visibility: hidden; }
+  .about-toc[data-enhanced] {
+    position: absolute; z-index: 2; top: 0; inset-inline-end: 0; margin: 0;
+    + .about-body .about-intro h2 { padding-inline-end: 3.5rem; }
+    ul {
+      position: absolute; inset-inline-end: 0; top: calc(100% + .35rem); display: block;
+      width: 15rem; max-width: calc(100vw - 2 * var(--gutter));
+      max-height: 55vh; max-height: 55dvh; overflow-y: auto; overscroll-behavior: contain;
+      padding: .35rem; border: 1px solid var(--line); border-radius: .4rem;
+      background: var(--paper); box-shadow: 0 6px 22px rgba(0, 0, 0, .09);
+    }
+    a { min-height: 44px; }
+    a:hover, a:focus-visible { background: var(--surface); }
+    button[aria-expanded="false"] + ul { display: none; }
+  }
+  .about-toc-toggle:not([hidden]) {
+    display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+    color: var(--ink); background: transparent; border: 0; cursor: pointer;
+    svg { display: block; width: 1.35rem; height: 1.35rem; }
+    &:hover, &[aria-expanded="true"] { color: var(--accent); }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.about-toc) { scroll-behavior: smooth; }
+}
+
+.journal-landscape { display: none; }
+// A shallow paper-relief crop belongs to the writing column, independently of the portrait.
+@media (min-width: 48.01rem) {
+  html:not([data-save-data]) .journal-landscape {
+    display: block; height: clamp(6.5rem, 10.8vw, 9.5rem); margin-block-start: 1.8rem;
+    background: var(--surface) url("../../images/terrain-relief.webp") center 43% / cover no-repeat;
+    filter: var(--relief-filter, none);
+    border-radius: 3px;
+  }
+}
+@media (prefers-reduced-data: reduce) {
+  html:not([data-save-data]) .journal-landscape { display: none; background-image: none; }
+}
+
+@media (forced-colors: active) {
+  html:not([data-save-data]) .journal-landscape { display: none; background-image: none; }
+}

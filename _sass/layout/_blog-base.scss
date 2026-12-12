@@ -1,0 +1,14 @@
+.blog-archive, .post-shell {
+  [hidden] { display: none !important; }
+  a { color: var(--accent); text-underline-offset: .18em; }
+  button { font: inherit; cursor: pointer; }
+}
+.archive-tools, .archive-categories, .archive-search, .blog-meta, .post-tags, .post-actions {
+  display: flex; align-items: center; flex-wrap: wrap;
+}
+
+.blog-meta { gap: .25rem 1rem; font-size: .9rem; color: var(--muted); }
+
+@media print {
+  .site-header, .site-footer { display: none !important; }
+}

@@ -1,0 +1,54 @@
+.post-shell { width: calc(100% - 2 * var(--gutter)); max-width: 46rem; margin: 0 auto; padding: clamp(2rem,6vw,5rem) 0 4rem; }
+.post-heading { border-bottom: 1px solid var(--line); padding-bottom: 1.6rem; }
+.back-to-blog, .post-category, .post-actions { font-size: .95rem; }
+.post-category { margin-top: 2rem; }
+.post-category a, .back-to-blog { text-decoration: none; }
+.post-category a:hover, .back-to-blog:hover { text-decoration: underline; }
+.post-heading h1 { font-size: clamp(2.15rem, 4.8vw, 3.55rem); line-height: 1.16; letter-spacing: -.035em; margin: .55rem 0 1rem; overflow-wrap: anywhere; }
+.post-deck { color: var(--body-copy); font-size: 1.17rem; line-height: 1.65; }
+.post-prose { margin: 2rem 0; font-size: 1.115rem; line-height: 1.85; overflow-wrap: anywhere; }
+.post-prose h2, .post-prose h3 { margin: 1.8em 0 .6em; line-height: 1.4; letter-spacing: -.015em; }
+.post-prose p, .post-prose ul, .post-prose ol, .post-prose figure, .post-prose blockquote { margin-block: 1.1em; }
+.post-prose > p:lang(zh) { text-indent: 2em; }
+.post-prose > p.prose-paragraph { margin-block: 0; }
+.post-prose > p.prose-paragraph.space-before { margin-block-start: 1.85em; margin-block-start: 1lh; }
+.post-prose blockquote { margin-inline: 0; border-inline-start: 3px solid var(--line); padding-inline-start: 1.2rem; color: var(--muted); }
+.post-prose figure { margin-inline: 0; }
+.post-prose figcaption, .post-prose .footnotes { color: var(--muted); font-size: .91rem; }
+.post-prose .footnotes { border-top: 1px solid var(--line); margin-top: 2rem; }
+.post-prose img, .post-cover { display: block; max-width: 100%; height: auto; }
+.post-cover { margin-top: 1.5rem; }
+.post-prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: .96em; }
+.post-prose th, .post-prose td { padding: .5rem .85rem; border-bottom: 1px solid var(--line); text-align: start; }
+.post-prose pre, .post-prose mjx-container[display="true"] { overflow-x: auto; max-width: 100%; }
+.post-prose code { font-family: ui-monospace, Consolas, monospace; font-size: .88em; }
+.post-prose :not(pre) > code { background: var(--surface); padding: .12em .27em; }
+.post-prose pre { background: var(--surface); padding: 1rem; line-height: 1.6; tab-size: 4; }
+.post-code { background: var(--surface); margin: 1em 0; padding-top: .3rem; }
+.post-code pre { margin: 0; }
+.post-code button { display: block; margin-inline-start: auto; font-size: .85rem; }
+.post-code button, .post-actions button, .post-lightbox button { color: var(--accent); background: none; border: 0; padding: .5rem .75rem; }
+.post-zoom { display: inline-block; max-width: 100%; cursor: zoom-in !important; background: none; border: 0; padding: 0; vertical-align: middle; }
+.post-lightbox { max-width: 96vw; max-height: 94vh; border: 0; padding: .5rem; color: var(--ink); background: var(--paper); }
+.post-lightbox::backdrop { background: rgba(0,0,0,.8); }
+.post-lightbox img { display: block; max-width: 90vw; max-height: 80vh; object-fit: contain; }
+.post-lightbox button { display: block; margin-inline-start: auto; cursor: pointer; }
+.post-tags { list-style: none; gap: 1rem; padding: 0; font-size: .9rem; }
+.post-actions { gap: 1.2rem; border-block: 1px solid var(--line); padding-block: .8rem; }
+.post-actions button { padding-inline: 0; }
+.post-actions a:last-child { margin-inline-start: auto; }
+.post-neighbors { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.post-neighbors small { display: block; color: var(--muted); }
+.post-related h2 { font-size: 1.1rem; }
+.post-progress { position: fixed; inset-inline: 0; top: var(--bar-height); height: 2px; z-index: 31; pointer-events: none; }
+.post-progress span { display: block; height: 100%; background: var(--accent); transform-origin: left; }
+
+@media print {
+  .back-to-blog, .post-actions,
+  .post-neighbors, .post-related, .post-code button, .post-progress, .post-lightbox { display: none !important; }
+  .post-shell { max-width: none; width: auto; padding: 0; }
+  .post-prose pre { white-space: pre-wrap; }
+  .post-prose table { display: table; }
+  .post-heading h1, .post-prose h2, .post-prose h3 { break-after: avoid; }
+  .post-shell a { color: inherit; }
+}

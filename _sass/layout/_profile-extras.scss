@@ -1,0 +1,39 @@
+.interest-list { margin-block-start: .65rem; }
+.interest-row {
+  display: grid; grid-template-columns: minmax(9rem, .64fr) minmax(0, 1.65fr); gap: clamp(1.4rem, 3vw, 2.8rem);
+  padding-block: 1.25rem; border-block-start: 1px solid var(--line);
+  &:first-child { padding-block-start: .45rem; border-block-start: 0; }
+  &:last-child { padding-block-end: 0; }
+  h3 { display: flex; align-items: flex-start; gap: .64rem; margin: 0; color: var(--ink); font-size: 1.06rem; font-weight: 620; letter-spacing: -.01em; line-height: 1.55; }
+  .profile-icon { flex-basis: 1.2rem; width: 1.2rem; height: 1.2rem; margin-top: .2em; color: var(--muted); }
+  p { margin: 0; font-size: 1rem; line-height: 1.74; text-wrap: pretty; }
+}
+
+.cv-study {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem 1.25rem; margin: 0;
+  dt { margin: 0; color: var(--muted); }
+  dd { margin: 0; }
+  strong { color: var(--ink); font-weight: 600; }
+  dd p { margin-block-start: .18rem; color: var(--muted); font-size: .94em; line-height: 1.55; }
+}
+.skills-table {
+  width: 100%; margin: 0; border: 0; border-collapse: collapse; font: inherit;
+  thead { background: transparent; }
+  thead th { color: var(--muted); font-size: .88rem; font-weight: 530; }
+  th, td { padding: .7rem 1rem .7rem 0; border: 0; border-block-end: 1px solid var(--line); text-align: start; vertical-align: baseline; }
+  tbody th { width: 5.25rem; color: var(--ink); font-weight: 600; }
+  tr:last-child > * { border-bottom: 0; }
+}
+
+@media (min-width: 48.01rem) and (max-width: 60rem) {
+  .interest-row { grid-template-columns: 1fr; gap: .45rem; }
+}
+
+@media (max-width: 48rem) {
+  .interest-list { margin-block-start: .85rem; }
+}
+
+@media (max-width: 36rem) {
+  .interest-row { display: block; padding-block: 1.13rem; }
+  .interest-row h3 { margin-bottom: .38rem; }
+}

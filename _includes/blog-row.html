@@ -9,7 +9,8 @@
       <span>{{ blog.categories[category] | escape }}</span>
       {% if work_language_label %}<span>{{ work_language_label | escape }}</span>{% endif %}
     </div>
-    <h3 lang="{{ post.lang | escape }}"><a hreflang="{{ post.lang | escape }}" href="{{ work_href | escape }}">{{ post.title | escape }}</a></h3>
+    {% comment %}A heading inside its bookmark survives readers that discard link-only headings.{% endcomment %}
+    <a class="blog-title" rel="bookmark" lang="{{ post.lang | escape }}" hreflang="{{ post.lang | escape }}" href="{{ work_href | escape }}"><h3>{{ post.title | escape }}</h3></a>
     {% unless summary == empty %}<p lang="{{ post.lang | escape }}">{{ summary | escape_once }}</p>{% endunless %}
   </div>
   {% if post.header.image %}{% include blog-image.html image=post.header.image thumbnail=true %}{% endif %}

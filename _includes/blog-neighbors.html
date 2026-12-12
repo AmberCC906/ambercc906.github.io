@@ -11,23 +11,15 @@
     {% assign newer = candidate %}
   {% endif %}
 {% endfor %}
-{% if newer or older %}
-  <nav class="post-neighbors" aria-label="{{ blog.more }}">
-    {% if older %}{% include blog-work-link.html entry=older caption=blog.older %}{% endif %}
-    {% if newer %}{% include blog-work-link.html entry=newer caption=blog.newer %}{% endif %}
-  </nav>
-{% endif %}
-{% assign matches = 0 %}
-{% capture related %}
+{% assign related = '' | split: '' %}
+{% if include.current.tags.size > 0 %}
   {% for candidate in originals %}
     {% if candidate.url == include.current.url %}{% continue %}{% endif %}
     {% for tag in include.current.tags %}
       {% if candidate.tags contains tag %}
-        <li>{% include blog-work-link.html entry=candidate %}</li>
-        {% assign matches = matches | plus: 1 %}{% break %}
+        {% assign related = related | push: candidate %}{% break %}
       {% endif %}
     {% endfor %}
-    {% if matches == 3 %}{% break %}{% endif %}
+    {% if related.size == 3 %}{% break %}{% endif %}
   {% endfor %}
-{% endcapture %}
-{% if matches > 0 %}<section class="post-related"><h2>{{ blog.related }}</h2><ul>{{ related }}</ul></section>{% endif %}
+{% endif %}

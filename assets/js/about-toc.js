@@ -1,12 +1,12 @@
 (() => {
   const nav = document.querySelector('.about-toc');
-  if (!nav) return;
+  if (!nav || !window.matchMedia) return;
 
   const toggle = nav.querySelector('.about-toc-toggle');
   const wide = window.matchMedia('(min-width: 64rem)');
   const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
   const sections = links.map(link => document.getElementById(link.hash.slice(1)));
-  if (!sections.length) return;
+  if (!sections.length || sections.some(section => !section)) return;
 
   if (toggle) {
     const close = () => toggle.setAttribute('aria-expanded', 'false');
@@ -35,20 +35,24 @@
 
   let active;
   let pending = false;
+  let dirty = true;
+  let starts, bottom;
 
   function update() {
     pending = false;
-    const inset = parseFloat(getComputedStyle(sections[0]).scrollMarginTop) || 0;
-    let index = 0;
-    for (let i = 1; i < sections.length; i++) {
-      if (sections[i].getBoundingClientRect().top > inset + 2) break;
-      index = i;
+    const y = window.scrollY;
+    if (dirty) {
+      const inset = parseFloat(getComputedStyle(sections[0]).scrollMarginTop) || 0;
+      starts = sections.map(section => section.getBoundingClientRect().top + y - inset);
+      bottom = document.documentElement.scrollHeight - window.innerHeight;
+      dirty = false;
     }
-    // Short final sections can share the viewport when the page reaches its end.
-    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+    let index = 0;
+    while (index + 1 < starts.length && starts[index + 1] <= y + 2) index++;
+    // Several short sections can share the bottom of the viewport.
+    if (y >= bottom - 2) {
       const target = links.findIndex(link => link.hash === location.hash);
-      index = target >= 0 && sections[target].getBoundingClientRect().top >= inset - 2
-        ? target : links.length - 1;
+      index = target >= 0 && starts[target] >= y - 2 ? target : links.length - 1;
     }
     if (active === links[index]) return;
     if (active) active.removeAttribute('aria-current');
@@ -58,12 +62,20 @@
   function schedule() {
     if (!pending) {
       pending = true;
-      window.requestAnimationFrame(update);
+      requestAnimationFrame(update);
     }
   }
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule);
+  function invalidate() {
+    dirty = true;
+    schedule();
+  }
+  if (window.ResizeObserver) {
+    const observer = new ResizeObserver(invalidate);
+    for (const el of [document.body, ...sections]) observer.observe(el);
+  }
+  window.addEventListener('scroll', window.ResizeObserver ? schedule : invalidate, {passive: true});
+  window.addEventListener('resize', invalidate);
   window.addEventListener('hashchange', schedule);
-  window.addEventListener('pageshow', schedule);
+  window.addEventListener('pageshow', invalidate);
   update();
 })();

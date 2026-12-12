@@ -67,20 +67,21 @@ Dir.mktmpdir("blog-build") do |dir|
   check(zh.css("[data-categories] button").map(&:text).include?("杂谈"), "category missing")
   check(en.at_css("section[data-group] h2").text == "Pinned", "source pin")
   en_rows = en.css("[data-post]")
+  check(en_rows.all? { |row| row.at_css("a[rel~=bookmark] > h3") }, "article link retains its heading in reading mode")
   check(en_rows.first["data-year"] == "2025" && en_rows.first.at_css("time").text == "2025.06.05", "source date")
   check(en_rows.all? { |row| row["data-category"] == "essays" }, "shared category")
-  check(en_rows[1].at_css(".blog-meta").text.include?("Chinese") && en_rows[1].at_css("h3 a")["hreflang"] == "zh-CN", "Chinese fallback label")
+  check(en_rows[1].at_css(".blog-meta").text.include?("Chinese") && en_rows[1].at_css("a[rel~=bookmark]")["hreflang"] == "zh-CN", "Chinese fallback label")
   check(zh.css("[data-post]").last.at_css(".blog-meta").text.include?("英文"), "English fallback label")
-  paths = zh.css("[data-post] h3 a").map { |link| URI.parse(link["href"]).path }
-  en_links = en_rows.map { |row| row.at_css("h3 a")["href"] }
+  paths = zh.css("[data-post] a[rel~=bookmark]").map { |link| URI.parse(link["href"]).path }
+  en_links = en_rows.map { |row| row.at_css("a[rel~=bookmark]")["href"] }
   en_paths = en_links.map { |href| URI.parse(href).path }
   check(en_links[1] == paths[1] + "?ui=en", "keep the English interface for Chinese text")
-  check(zh.css("[data-post] h3 a").last["href"] == paths.last + "?ui=zh-CN", "keep the Chinese interface for English text")
+  check(zh.css("[data-post] a[rel~=bookmark]").last["href"] == paths.last + "?ui=zh-CN", "keep the Chinese interface for English text")
   check(paths == ["/blog/2025/06/second/", "/blog/2025/05/first/", "/blog/2024/02/solo/"], "source permalinks")
   check(en_paths == ["/en/blog/translated/", *paths.drop(1)], "preferred and fallback links")
   [zh, en].each do |doc|
     catalog = JSON.parse(doc.at_css('script[type="application/ld+json"]').text)
-    listed = doc.css("[data-post] h3 a").map { |a| [URI.parse(a["href"]).path, a["hreflang"], a.text] }
+    listed = doc.css("[data-post] a[rel~=bookmark]").map { |a| [URI.parse(a["href"]).path, a["hreflang"], a.text] }
     indexed = catalog.fetch("hasPart").map { |item| [URI.parse(item.fetch("@id")).path, item["inLanguage"], item["headline"]] }
     check(catalog["@type"] == "CollectionPage" && indexed.sort == listed.sort, "search metadata mirrors the visible catalog")
     owner = catalog.fetch("author")
@@ -93,6 +94,8 @@ Dir.mktmpdir("blog-build") do |dir|
       detail = read.call(url.path)
       article = JSON.parse(detail.at_css('script[type="application/ld+json"]').text)
       check(item["@id"] == article["url"] && url.absolute? && url.query.nil?, "catalog uses the article canonical")
+      check(detail.at_css('meta[name="author"]')["content"] == article.dig("author", "name"), "HTML author matches structured data")
+      check(detail.at_css('meta[property="article:section"]')["content"] == item["articleSection"], "consistent article categories")
       check(item["datePublished"] == detail.at_css(".post-heading time")["datetime"], "published date belongs to the selected edition")
       check(item["articleSection"] == detail.at_css(".post-category a").text, "article category uses the content language")
       check(item.fetch("description") == "A brief summary", "catalog carries the post summary")
@@ -114,6 +117,11 @@ Dir.mktmpdir("blog-build") do |dir|
   check([post, translation].all? { |doc| doc.at_css("[data-post-views]")["data-post-views"] == original_url }, "shared counter URL")
   check(translation.at_css('link[rel="canonical"]')["href"] != original_url, "translation canonical URL")
   fallback = read.call(paths[1])
+  original = JSON.parse(post.at_css('script[type="application/ld+json"]').text)
+  translated = JSON.parse(translation.at_css('script[type="application/ld+json"]').text)
+  check(original.fetch("workTranslation").map { |edition| edition["@id"] } == [translated["@id"]], "link real translations")
+  check(translated.dig("translationOfWork", "@id") == original_url, "translation points back to the original")
+  check(!JSON.parse(fallback.at_css('script[type="application/ld+json"]').text).key?("workTranslation"), "interface fallback is not a translation")
   picker = fallback.at_css(".language-picker a[hreflang='en']")
   check(picker["href"] == en_links[1], "language switch stays on the article")
   english = fallback.at_css('template[data-post-ui="en"]')
@@ -126,7 +134,11 @@ Dir.mktmpdir("blog-build") do |dir|
   check(post.css(".post-neighbors a, .post-related a").map { |a| URI.parse(a["href"]).path }.uniq == paths.drop(1), "catalog navigation")
   check(post.at_css("script[src*='blog-views']") && post.at_css("[data-post-views][hidden]"), "counter hook")
   check(zh.css("script[src*='blog-views']").empty?, "archive must not record individual reads")
-  check(post.at_css("link[href*='blog-code.css']") && post.at_css("link[href*='profile.css']"), "post-specific styles")
+  def styles(doc)
+    doc.css('link[rel="stylesheet"]').map { |el| File.basename(URI.parse(el["href"]).path) }
+  end
+  check(styles(post) == %w[blog-reader.css blog-code.css], "only reader and syntax styles for code")
+  check(styles(zh) == ["blog-archive.css"] && styles(en) == styles(zh), "only archive styles on lists")
   check(post.css(".about-toc, #comments, .page__comments, .page__meta-readtime").empty?, "unexpected article furniture")
   schema = post.css('script[type="application/ld+json"]').map { |el| JSON.parse(el.text) }
   check(schema.any? { |s| s["@type"] == "BlogPosting" && s["dateModified"] }, "article search metadata")
@@ -135,6 +147,15 @@ Dir.mktmpdir("blog-build") do |dir|
     entries = feed.xpath("//atom:entry", "atom" => "http://www.w3.org/2005/Atom")
     archive_url = (lang == "en" ? en : zh).at_css('link[rel="canonical"]')["href"]
     check(feed.at_xpath("/*[local-name()='feed']/*[local-name()='link' and not(@rel)]")["href"] == archive_url, "feed links to localized archive")
+    ns = {"a" => "http://www.w3.org/2005/Atom"}
+    check(entries.last.at_xpath("a:author/a:name", ns).text == "Guest" && !entries.last.at_xpath("a:author/a:uri", ns), "no owner attribution for guests")
+    entries.each do |entry|
+      target = URI.parse(entry.at_xpath("a:link[@rel='alternate']", ns)["href"])
+      page = read.call(target.path)
+      check(entry.at_xpath("a:published", ns).text == page.at_css(".post-heading time")["datetime"], "feed publication date")
+      check(entry.at_xpath("a:category", ns)["label"] == page.at_css(".post-category a").text, "feed section")
+      check(entry.at_xpath("a:author/a:name", ns).text == page.at_css('meta[name="author"]')["content"], "feed credit")
+    end
     check(entries.size == 3 && entries.first.at_xpath("./*[local-name()='id']").text == original_url, "stable feed identity")
     check(entries.map { |entry| entry.attribute_with_ns("lang", "http://www.w3.org/XML/1998/namespace")&.value } == [lang, "zh-CN", "en"], "feed languages")
   end

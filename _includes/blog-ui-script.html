@@ -1,5 +1,6 @@
 <script>
 (() => {
+  if (!location.search || !window.URLSearchParams) return;
   const lang = new URLSearchParams(location.search).get('ui');
   if (!lang || lang === document.documentElement.lang) return;
   const template = Array.from(document.querySelectorAll('template[data-post-ui]')).find(node => node.dataset.postUi === lang);
@@ -9,6 +10,7 @@
     return;
   }
   const shell = template.content;
+  if (!shell || !Element.prototype.replaceWith) return;
   shell.querySelector('.post-prose').replaceWith(document.querySelector('.post-prose'));
   for (const selector of ['.site-header', '.post-shell', '.site-footer']) {
     document.querySelector(selector).replaceWith(shell.querySelector(selector));

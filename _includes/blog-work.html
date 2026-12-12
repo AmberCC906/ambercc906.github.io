@@ -1,31 +1,18 @@
-{%- comment -%}
-Resolve a post and its translations to their original and the reader's edition.
-site.posts and its groups are newest first. For older posts without an original
-flag, use the earliest edition, preferring the site's language on a date tie.
-{%- endcomment -%}
-{%- assign work_versions = include.versions -%}
-{%- unless work_versions -%}
-  {%- if include.entry.translation_key -%}
-    {%- assign work_versions = site.posts | where: 'translation_key', include.entry.translation_key -%}
-  {%- else -%}
-    {%- assign work_versions = '' | split: '' | push: include.entry -%}
-  {%- endif -%}
-{%- endunless -%}
-{%- assign work_original = work_versions | last -%}
-{%- if work_versions.size > 1 -%}
-  {%- assign default_version = work_versions | where: 'lang', site.locale | last -%}
-  {%- if default_version.date == work_original.date -%}{%- assign work_original = default_version -%}{%- endif -%}
-  {%- assign work_original = work_versions | where: 'original', true | first | default: work_original -%}
-{%- endif -%}
+{%- comment -%}Select the reader's edition of an original from blog-catalog.{%- endcomment -%}
 {%- assign reader_lang = page_lang | default: page.lang -%}
-{%- assign work_post = work_versions | where: 'lang', reader_lang | first | default: work_original -%}
+{%- assign work_original = include.entry -%}
+{%- assign work_post = work_original -%}
+{%- if translated_keys contains work_original.translation_key -%}
+  {%- assign work_versions = site.posts | where: 'translation_key', work_original.translation_key -%}
+  {%- assign work_post = work_versions | where: 'lang', reader_lang | first | default: work_original -%}
+{%- else -%}
+  {%- assign work_versions = '' | split: '' | push: work_original -%}
+{%- endif -%}
+{%- assign ui_query = '' -%}
 {%- assign work_language_label = nil -%}
 {%- if work_post.lang != reader_lang -%}
   {%- assign language_option = site.data.navigation.languages | where: 'lang', work_post.lang | first -%}
   {%- assign work_language_label = site.data.locales[reader_lang].pages.blog.language_names[work_post.lang] | default: language_option.label | default: work_post.lang -%}
-{%- endif -%}
-{%- assign ui_query = '' -%}
-{%- if work_post.lang != reader_lang -%}
   {%- assign ui_query = reader_lang | url_encode | prepend: '?ui=' -%}
 {%- endif -%}
 {%- assign work_href = work_post.url | relative_url | append: ui_query -%}

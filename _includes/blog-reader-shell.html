@@ -1,26 +1,24 @@
 {% assign blog = locale.pages.blog %}
-{% assign archive = local_pages | where: 'translation_key', 'blog' | first %}
-{% include blog-work.html entry=page %}
-{% assign category = work_original.blog_category | default: 'essays' %}
+{% assign category = article_original.blog_category | default: 'essays' %}
 <main class="post-shell" data-reader data-copy="{{ blog.copy_code }}" data-copied="{{ blog.copied }}" data-zoom="{{ blog.zoom }}" data-close="{{ blog.close }}">
   <article class="blog-post">
     <header class="post-heading">
-      <a class="back-to-blog" href="{{ archive.url | relative_url }}">← {{ blog.title }}</a>
-      <div class="post-category"><a href="{{ archive.url | relative_url }}?category={{ category | url_encode }}">{{ blog.categories[category] | escape }}</a></div>
+      <a class="back-to-blog" href="{{ blog_page.url | relative_url }}">← {{ blog.title }}</a>
+      <div class="post-category"><a href="{{ blog_page.url | relative_url }}?category={{ category | url_encode }}">{{ blog.categories[category] | escape }}</a></div>
       <h1 lang="{{ page.lang }}">{{ page.title | escape }}</h1>
       {% if page.description %}<p class="post-deck" lang="{{ page.lang }}">{{ page.description | escape }}</p>{% endif %}
       <div class="blog-meta">
         <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: site.blog_date_format }}</time>
         {% assign modified = page.last_modified_at | default: page.modified %}
         {% if modified %}<span>{{ blog.updated }} <time datetime="{{ modified | date_to_xmlschema }}">{{ modified | date: site.blog_date_format }}</time></span>{% endif %}
-        <span data-post-views="{{ work_original.url | replace: '/index.html', '/' | absolute_url | escape }}" hidden><span></span> {{ blog.views }}</span>
+        <span data-post-views="{{ article_original.url | replace: '/index.html', '/' | absolute_url | escape }}" hidden><span></span> {{ blog.views }}</span>
       </div>
     </header>
     {% if page.header.image %}{% include blog-image.html image=page.header.image %}{% endif %}
     <div class="post-prose" lang="{{ page.lang }}">{% unless include.alternate %}{{ content }}{% endunless %}</div>
     {% if page.tags.size > 0 %}
       <ul class="post-tags" aria-label="{{ blog.tags }}">
-        {% for tag in page.tags %}<li><a href="{{ archive.url | relative_url }}?q={{ tag | url_encode }}">#{{ tag | escape }}</a></li>{% endfor %}
+        {% for tag in page.tags %}<li><a href="{{ blog_page.url | relative_url }}?q={{ tag | url_encode }}">#{{ tag | escape }}</a></li>{% endfor %}
       </ul>
     {% endif %}
   </article>
@@ -29,5 +27,16 @@
     <a href="{{ feed_url | relative_url }}">{{ blog.subscribe }}</a>
     <a href="#site-content">{{ blog.top }} ↑</a>
   </div>
-  {% include blog-neighbors.html current=work_original %}
+  {% if newer or older %}
+    <nav class="post-neighbors" aria-label="{{ blog.more }}">
+      {% if older %}{% include blog-work-link.html entry=older caption=blog.older %}{% endif %}
+      {% if newer %}{% include blog-work-link.html entry=newer caption=blog.newer %}{% endif %}
+    </nav>
+  {% endif %}
+  {% if related.size > 0 %}
+    <section class="post-related">
+      <h2>{{ blog.related }}</h2>
+      <ul>{% for entry in related %}<li>{% include blog-work-link.html entry=entry %}</li>{% endfor %}</ul>
+    </section>
+  {% endif %}
 </main>

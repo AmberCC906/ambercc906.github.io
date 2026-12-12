@@ -1,0 +1,18 @@
+{%- comment -%}
+Shared by HTML, JSON-LD and Atom. Credit and dates belong to the edition.
+The original chooses the category, translated into the language of the text.
+{%- endcomment -%}
+{%- assign edition = site.data.locales[include.post.lang] -%}
+{%- assign post_category = include.original.blog_category | default: 'essays' -%}
+{%- assign post_section = edition.pages.blog.categories[post_category] -%}
+{%- assign post_modified = include.post.last_modified_at | default: include.post.modified -%}
+{%- if include.post.author -%}
+  {%- assign guest = site.data.authors[include.post.author] | default: include.post.author -%}
+  {%- assign guest_edition = guest.translations[include.post.lang] -%}
+  {%- assign post_author_name = guest_edition.name | default: guest.name | default: include.post.author -%}
+  {%- assign post_author_url = guest_edition.uri | default: guest.uri -%}
+  {%- if post_author_url -%}{%- assign post_author_url = post_author_url | absolute_url -%}{%- endif -%}
+{%- else -%}
+  {%- assign post_author_name = edition.person.name -%}
+  {%- assign post_author_url = '/' | absolute_url -%}
+{%- endif -%}

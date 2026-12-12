@@ -13,17 +13,24 @@ sections = navigation.fetch("main")
 default = YAML.safe_load_file("_config.yml", aliases: true).fetch("locale")
 base_url = nil
 pages = {}
+posts = {}
 
 Dir.glob("**/*.html", base: build).each do |file|
   doc = Nokogiri::HTML5(File.read(File.join(build, file), encoding: "UTF-8"))
   section = doc.at_css("article[data-section]")&.[]("data-section")
-  next unless section == "home" || sections.include?(section)
-  headings = doc.css("h1")
+  is_post = doc.at_css("main[data-reader]")
+  next unless is_post || section == "home" || sections.include?(section)
+  headings = is_post ? is_post.css(".post-heading > h1") : doc.css("h1")
   abort "#{file}: expected one nonempty h1" unless headings.one? && !headings.first.text.strip.empty?
   key = [doc.at_css("html")["lang"], section]
-  abort "#{file}: duplicate page for #{key.join('/')}" if pages.key?(key)
   url = doc.at_css('head link[rel="canonical"][href]')&.[]("href")
   abort "#{file}: expected an absolute canonical URL" unless url && URI.parse(url).is_a?(URI::HTTP)
+  if is_post
+    abort "#{file}: duplicate canonical #{url}" if posts.key?(url)
+    posts[url] = doc
+    next
+  end
+  abort "#{file}: duplicate page for #{key.join('/')}" if pages.key?(key)
   if key == [default, "home"]
     # The built URL also reflects "jekyll build --baseurl", unlike the source configuration.
     base_url = url.delete_suffix(file.sub(/(^|\/)index\.html\z/, '\1'))
@@ -34,17 +41,41 @@ end
 expected = languages.product(sections | ["home"])
 missing = expected - pages.keys
 abort "Missing rendered pages: #{missing.map { |key| key.join('/') }.join(', ')}" unless missing.empty?
-abort "Missing generated assets/css/profile.css" unless File.file?(File.join(build, "assets/css/profile.css"))
+# Check deployed URLs, including builds under a project subdirectory.
+sitemap = Nokogiri::XML(File.read(File.join(build, "sitemap.xml"))) { |xml| xml.strict }
+indexed = sitemap.xpath("//*[local-name()='url']/*[local-name()='loc']").map(&:text)
+abort "Duplicate sitemap URLs" unless indexed.uniq == indexed
+published = pages.values.to_h.merge(posts)
+unlisted = published.keys - indexed
+abort "Canonical pages missing from sitemap: #{unlisted.join(', ')}" unless unlisted.empty?
+
+prefix = URI.parse(base_url).path
+published.each do |url, doc|
+  section = doc.at_css("article[data-section]")&.[]("data-section")
+  css = if posts.key?(url)
+          "blog-reader"
+        elsif section == "blog"
+          "blog-archive"
+        else
+          "profile"
+        end
+  styles = doc.css('link[rel~="stylesheet"][href]').map { |el| URI.join(url, el["href"]).path }
+  primary = styles.grep(%r{/assets/css/(?:main|blog|profile|blog-archive|blog-reader)\.css$})
+  abort "#{url}: wrong stylesheet bundle" unless primary == [URI.join(base_url, "assets/css/#{css}.css").path]
+  scripts = doc.css('script[src]').map { |el| URI.join(url, el["src"]).path }
+  (styles + scripts).each do |path|
+    next unless path.start_with?("#{prefix}assets/")
+    abort "#{url}: missing #{path}" unless File.file?(File.join(build, path.delete_prefix(prefix)))
+  end
+  next unless posts.key?(url)
+  metadata = JSON.parse(doc.at_css('script[type="application/ld+json"]').text)
+  abort "#{url}: article metadata points elsewhere" unless metadata["@id"] == url && metadata["@type"] == "BlogPosting"
+  abort "#{url}: article language differs from text" unless metadata["inLanguage"] == doc.at_css(".post-prose")["lang"]
+  abort "#{url}: incorrect article author" unless metadata.dig("author", "name") == doc.at_css('meta[name="author"]')["content"]
+end
 
 expected.each do |lang, section|
   url, doc = pages.fetch([lang, section])
-  styles = doc.css('link[rel~="stylesheet"][href]').map { |el| URI.join(url, el["href"]) }
-  profile_css = URI.join(base_url, "assets/css/profile.css").path
-  profile_style = styles.find { |uri| uri.path == profile_css }
-  unless profile_style && styles.none? { |uri| uri.path == URI.join(base_url, "assets/css/main.css").path }
-    abort "#{url}: expected the lightweight profile stylesheet"
-  end
-
   destination = lambda do |link|
     uri = URI.join(url, link["href"])
     abort "#{url}: navigation URL contains a query" if uri.query
@@ -60,6 +91,16 @@ expected.each do |lang, section|
   translated = languages.map { |other| [other, pages.fetch([other, section]).first] }
   abort "#{url}: language links must lead to each edition of this page" unless links.sort == translated.sort
 
+  if section == "blog"
+    index = URI.join(url, doc.at_css("[data-archive]")["data-index"])
+    entries = JSON.parse(File.read(File.join(build, index.path.delete_prefix(prefix))))
+    links = doc.css("[data-post] a[rel~=bookmark]").map { |el| URI.join(url, el["href"]) }
+    abort "#{url}: search index and static list differ" unless links.map(&:path).sort == entries.keys.sort
+    links.each do |entry|
+      entry.query = nil
+      abort "#{url}: unrecognized article #{entry}" unless posts.key?(entry.to_s)
+    end
+  end
   next unless section == "home"
   abort "#{url}: missing directory enhancement" unless doc.css("script[src]").any? { |el| URI.parse(el["src"]).path.end_with?("/assets/js/about-toc.js") }
   headings = doc.css(".about-body > section[id]").map { |el| ["##{el['id']}", el.at_css("h2").text.strip] }
@@ -99,4 +140,4 @@ expected.each do |lang, section|
   end
 end
 
-puts "#{expected.size} rendered navigation pages across #{languages.size} languages verified."
+puts "Verified #{expected.size} navigation pages, #{languages.size} languages, article count #{posts.size}."

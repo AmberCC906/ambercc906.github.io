@@ -25,7 +25,7 @@
 
 1. 在 `_data/navigation.yml` 的 `languages` 中登记语言代码、自称和 Open Graph locale。自右向左书写的语言可以设置 `dir: rtl`。
 2. 以现有词典为底稿建立 `_data/locales/<语言代码>.yml` 并完成翻译。
-3. 复制现有语言的首页、博客、站点地图、404 和订阅源入口，为它们设置新的 `lang` 和 `permalink`。译本沿用相同的 `translation_key` 和布局，旧语言的 `redirect_from` 只保留在原入口。
+3. 复制现有语言的首页、博客、博客搜索索引、站点地图、404 和订阅源入口，为它们设置新的 `lang` 和 `permalink`。译本沿用相同的 `translation_key` 和布局，旧语言的 `redirect_from` 只保留在原入口。
 4. 运行 `ruby scripts/check_locales.rb`。本地预览使用 `bundle install` 和 `bundle exec jekyll serve`。运行 `bundle exec jekyll build` 后可用 `bundle exec ruby scripts/check_rendered_site.rb _site` 核对实际生成的导航、语言链接和人物搜索标记。
 
 博客文章放在 `_posts/`，默认中文。其他语言在文件头写明 `lang`，同一篇文章的各译本再设置相同的 `translation_key`。各语言的文章列表和订阅源每篇收录一次，优先展示当前语言的译本，缺少译本时链接到原文。列表会标出原文的语言。文章页的语言菜单优先直达译本。缺少译本时，以原文固定地址加 `?ui=界面语言` 打开，保留所选语言的导航、文章工具和返回列表入口。
@@ -46,12 +46,27 @@ tags: [随笔]
 
 增加分类时，在各语言的 `pages.blog.categories` 添加相同的分类键，再在文章中用 `blog_category` 指定。新语言还需增加一份 `layout: blog-search` 的 JSON 入口。搜索在输入关键词后加载索引，涵盖原文与译本的标题、标签和正文，结果链接到当前界面优先展示的版本。可在各语言的 `pages.blog.language_names` 设置正文语言的显示名称。
 
-文章页使用不蒜子的公开单页 PV 计数，所有译本统一按原稿的固定网址计数。刷新也计入浏览次数。列表、预览副本和故障状态不会显示代填数字。无需账号或密钥。
+文章页在标签页可见后请求一次不蒜子的单页 PV 计数，所有译本统一按原稿的固定网址计数。刷新也计入浏览次数。列表、预览副本和故障状态不会显示代填数字。无需账号或密钥。
 
 公式页会自动加载 MathJax。通过脚本动态插入公式的页面可在文件头设置 `mathjax: true`。常用页面采用轻量样式，博客文章按内容加载代码高亮和数学排版，学术模板的集合继续使用完整主题。
 
 模板示例保留在原路径。公开范围由 `_config.yml` 的 `exclude` 控制。可按需启用栏目，并将其加入导航。
 
 动态、论文、科研经历、项目、社会服务和荣誉保存在 `_data/about_entries.yml`。每条提供 `title`，可选 `detail` 和 `url`。动态与论文常设，其余栏目在有公开条目时自动出现在正文与目录。中英文使用相同锚点，例如 `/#publications` 和 `/en/#publications`。旧简历地址会转至对应语言的关于页。
+
+## 修改模板与检查发布结果
+
+- 改顶栏、配色和页脚时，编辑 `_sass/layout/_site-shell.scss`。首页、列表和正文分别从 `assets/css/profile.scss`、`blog-archive.scss`、`blog-reader.scss` 编译。页面资源由 `_includes/page-assets.html` 选择。保留 `blog.scss` 供旧页面使用。
+- `_includes/blog-catalog.html` 按作品整理原稿，`blog-original.html` 处理译本归属，`blog-work.html` 选择读者语言。列表、相邻文章、搜索索引与订阅源共用这套规则。文章作者、分类和日期由 `post-details.html` 提供给网页元数据、JSON-LD 和 Atom。日常发文只需编辑 `_posts/`。
+- 列表的固定链接包住文章标题。保留 `a[rel~="bookmark"] > h3` 结构，方便阅读器保留链接。搜索按需获取正文，索引超时后仍可匹配标题、摘要和标签。
+
+在项目根目录运行以下检查。最后一项会在临时目录中生成带译本和无译本的样例，覆盖访客署名、文章跳转、搜索和订阅源。
+
+```sh
+bundle exec ruby scripts/check_locales.rb
+bundle exec jekyll build
+bundle exec ruby scripts/check_rendered_site.rb _site
+bundle exec ruby scripts/check_blog.rb
+```
 
 主题基于 [Academic Pages](https://github.com/academicpages/academicpages.github.io) 和 [Minimal Mistakes](https://github.com/mmistakes/minimal-mistakes)。授权信息见 [LICENSE](LICENSE)。

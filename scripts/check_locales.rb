@@ -69,10 +69,25 @@ sections = (base.fetch("pages").keys + navigation.fetch("main") + ["feed"]).uniq
 errors = []
 routes = {}
 permalinks = {}
-Dir.glob("_pages/**/*.{md,html,xml}").each do |file|
-  yaml = File.read(file)[/\A---\s*\n(.*?)^---\s*$/m, 1]
-  next unless yaml
-  page = YAML.safe_load(yaml, permitted_classes: [Date, Time]) || {}
+archives = {}
+indexes = {}
+
+def front_matter(file)
+  yaml = File.read(file)[/\A---[ \t]*\r?\n(.*?)^---[ \t]*\r?$/m, 1]
+  return {} unless yaml
+  YAML.safe_load(yaml, permitted_classes: [Date, Time]) || {}
+end
+
+Dir.glob("_pages/**/*.{md,html,xml,json}").each do |file|
+  page = front_matter(file)
+  if page["layout"] == "blog-search"
+    url = page.fetch("permalink")
+    errors << "#{file} uses an unregistered search language" unless languages.include?(page["lang"])
+    errors << "Duplicate search route #{url}" if permalinks.key?(url)
+    permalinks[url] = file
+    indexes[url] = page["lang"]
+    next
+  end
   key = page["layout"] == "language-feed" ? "feed" : page["translation_key"]
   next unless sections.include?(key)
   lang = page.fetch("lang")
@@ -80,8 +95,42 @@ Dir.glob("_pages/**/*.{md,html,xml}").each do |file|
   errors << "#{file} has an unregistered language #{lang}" unless languages.include?(lang)
   errors << "Duplicate route for #{lang}/#{key}" if routes.key?([lang, key])
   errors << "Permalink #{url} is used by #{file} and #{permalinks[url]}" if permalinks.key?(url)
+  archives[lang] = url if key == "blog"
   routes[[lang, key]] = page.fetch("layout")
   permalinks[url] = file
+end
+
+# Search lives beside each archive, including when adding a third language.
+archives.each do |lang, url|
+  path = "#{url}search.json"
+  errors << "#{lang} needs a matching search index at #{path}" unless indexes[path] == lang
+end
+
+# Catch ambiguous edition choices before they reach navigation, feeds and search.
+editions = {}
+originals = {}
+Dir.glob("_posts/**/*.{md,markdown,html}").each do |file|
+  next if config.fetch("exclude", []).include?(file)
+  post = front_matter(file)
+  next if post["published"] == false
+  lang = post.fetch("lang", default)
+  if !languages.include?(lang)
+    errors << "#{file} uses unregistered language #{lang}"
+    next
+  end
+  category = post.fetch("blog_category", "essays")
+  errors << "#{file} has an unknown category #{category}" unless catalogs[lang].dig("pages", "blog", "categories", category)
+  if (url = post["permalink"])
+    errors << "#{file} shares #{url} with #{permalinks[url]}" if permalinks.key?(url)
+    permalinks[url] = file
+  end
+  key = post["translation_key"]
+  next unless key
+  errors << "#{file} duplicates #{editions[[lang, key]]} for #{lang}/#{key}" if editions.key?([lang, key])
+  editions[[lang, key]] = file
+  next unless post["original"] == true
+  errors << "#{file} and #{originals[key]} both claim to be original for #{key}" if originals.key?(key)
+  originals[key] = file
 end
 
 # Optional entries may exist in just one language. The two editions share section anchors.

@@ -6,20 +6,34 @@
   const bar = progress.firstElementChild;
   const header = document.querySelector('.site-header');
   let scheduled = false;
+  let dirty = true;
+  let distance = 0;
   function paint() {
     scheduled = false;
-    const distance = prose.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
-    progress.hidden = distance <= 0;
-    progress.style.top = header.offsetHeight + 'px';
-    bar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, window.scrollY / Math.max(1, distance))) + ')';
+    const y = window.scrollY;
+    if (dirty) {
+      distance = prose.getBoundingClientRect().bottom + y - window.innerHeight;
+      const top = header.offsetHeight;
+      progress.hidden = distance <= 0;
+      progress.style.top = top + 'px';
+      dirty = false;
+    }
+    if (distance > 0) bar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, y / distance)) + ')';
   }
   function schedule() {
     if (!scheduled) { scheduled = true; requestAnimationFrame(paint); }
   }
-  window.addEventListener('scroll', schedule, {passive: true});
-  window.addEventListener('resize', schedule);
-  if (window.ResizeObserver) new ResizeObserver(schedule).observe(reader);
-  paint();
+  function invalidate() {
+    dirty = true;
+    schedule();
+  }
+  if (window.ResizeObserver) {
+    const observer = new ResizeObserver(invalidate);
+    for (const element of [header, reader, prose]) observer.observe(element);
+  }
+  window.addEventListener('scroll', window.ResizeObserver ? schedule : invalidate, {passive: true});
+  window.addEventListener('resize', invalidate);
+  window.addEventListener('pageshow', invalidate);
 
   function enableCopy(button, getText) {
     const label = button.textContent;
@@ -30,7 +44,7 @@
         button.textContent = reader.dataset.copied;
         clearTimeout(timer);
         timer = setTimeout(() => { button.textContent = label; }, 1400);
-      } catch { window.prompt(label, getText()); }
+      } catch (_) { window.prompt(label, getText()); }
     });
     button.hidden = false;
   }
@@ -51,7 +65,10 @@
     enableCopy(copy, () => pre.textContent);
   }
 
+  paint();
   if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
+  const images = reader.querySelectorAll('.post-prose img, .post-cover');
+  if (!images.length) return;
   const dialog = document.createElement('dialog');
   dialog.className = 'post-lightbox';
   const close = document.createElement('button');
@@ -60,7 +77,7 @@
   const full = document.createElement('img');
   dialog.append(close, full);
   dialog.addEventListener('click', event => { if (event.target !== full) dialog.close(); });
-  for (const img of reader.querySelectorAll('.post-prose img, .post-cover')) {
+  for (const img of images) {
     if (img.closest('a, button')) continue;
     const image = img.closest('picture') || img;
     const zoom = document.createElement('button');

@@ -3,5 +3,7 @@ layout: default
 personal_site_page: true
 ---
 {% include locale-context.html %}
+{% include blog-neighbors.html current=article_original %}
 {% include blog-reader-shell.html %}
 <div class="post-progress" aria-hidden="true" hidden><span></span></div>
+{% include blog-ui-templates.html %}

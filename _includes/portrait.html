@@ -1,6 +1,9 @@
 {% if include.author.avatar %}
   {% assign avatar_url = include.author.avatar_fallback | default: include.author.avatar %}
   {% assign portrait_sizes = include.sizes | default: '(max-width: 48rem) 76px, 138px' %}
+  {% if page.layout == 'blog-archive' and include.sizes == nil %}
+    {% assign portrait_sizes = '(max-width: 48rem) 52px, 138px' %}
+  {% endif %}
   {% unless avatar_url contains '://' %}{% assign avatar_url = avatar_url | prepend: '/images/' | relative_url %}{% endunless %}
   <picture>
     {% if include.author.avatar_avif %}

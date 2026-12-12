@@ -8,12 +8,14 @@ layout: site-page
 {% assign years = originals | group_by_exp: "post", "post.date | date: '%Y'" %}
 <div class="blog-archive" data-archive data-index="{{ page.url | append: 'search.json' | relative_url }}?v={{ site.github.build_revision | slice: 0, 12 }}">
   <div class="archive-tools">
+    {% if originals.size > 0 %}
     <div class="archive-categories" data-categories hidden>
       <button type="button" value="" aria-pressed="true">{{ blog.all }}</button>
       {% for category in blog.categories %}
         <button type="button" value="{{ category[0] | escape }}" aria-pressed="false">{{ category[1] | escape }}</button>
       {% endfor %}
     </div>
+    {% endif %}
     <a class="blog-rss" href="{{ feed_url | relative_url }}">{{ blog.subscribe }}</a>
   </div>
   {% if originals.size > 0 %}
